@@ -3,7 +3,7 @@
         "height": 4300,
         "width": 2
     },
-    "activeFile": "tiles.tsx",
+    "activeFile": "mapGamejava.tmx",
     "expandedProjectPaths": [
     ],
     "file.lastUsedOpenFilter": "Tous les Fichiers (*)",
@@ -12,8 +12,8 @@
             "scale": 2,
             "selectedLayer": 2,
             "viewCenter": {
-                "x": 253.5,
-                "y": 329.75
+                "x": 290.5,
+                "y": 312.25
             }
         },
         "objets.tsx": {
@@ -41,9 +41,9 @@
     "project": "javGame.tiled-project",
     "property.type": "string",
     "recentFiles": [
-        "mapGamejava.tmx",
+        "tiles.tsx",
         "objets.tsx",
-        "tiles.tsx"
+        "mapGamejava.tmx"
     ],
     "tileset.lastUsedFormat": "tsx",
     "tileset.tileSize": {

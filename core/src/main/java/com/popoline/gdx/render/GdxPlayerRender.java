@@ -41,6 +41,7 @@ public class GdxPlayerRender extends PlayerRender {
         };
         this.height = walkLeft[0].getHeight();
         this.width = walkLeft[0].getWidth();
+
         TextureRegion[] framesRight = new TextureRegion[walkRight.length];
         TextureRegion[] framesLeft = new TextureRegion[walkLeft.length];
         for (int i = 0; i < walkRight.length; i++) {

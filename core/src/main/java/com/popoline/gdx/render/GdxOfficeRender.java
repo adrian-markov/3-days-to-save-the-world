@@ -6,12 +6,17 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.maps.MapLayer;
 import com.badlogic.gdx.maps.MapObject;
+import com.badlogic.gdx.maps.MapObjects;
 import com.badlogic.gdx.maps.objects.RectangleMapObject;
 import com.badlogic.gdx.maps.tiled.TiledMap;
+import com.badlogic.gdx.maps.tiled.TiledMapTileLayer;
 import com.badlogic.gdx.maps.tiled.TmxMapLoader;
+import com.badlogic.gdx.maps.tiled.objects.TiledMapTileMapObject;
 import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
+import com.badlogic.gdx.math.Intersector;
 import com.badlogic.gdx.math.MathUtils;
 
+import com.badlogic.gdx.math.Rectangle;
 import com.popoline.core.Office;
 import com.popoline.core.objetsBureau.CoffeeMachine;
 import com.popoline.core.objetsBureau.Fontaine;
@@ -81,7 +86,7 @@ public class GdxOfficeRender extends OfficeRender {
 
         // Configuration de la camera
         camera = new OrthographicCamera();
-        camera.setToOrtho(false, Gdx.graphics.getWidth() / 64f, Gdx.graphics.getHeight() / 64f);
+        camera.setToOrtho(false, Gdx.graphics.getWidth(), Gdx.graphics.getHeight() );
         camera.update();
 
         // Chargement du player
@@ -113,7 +118,6 @@ public class GdxOfficeRender extends OfficeRender {
         world = new Office(new GdxInputController(), objetsInteractifs);
         player = world.getPlayer();
         playerRenderer = new GdxPlayerRender(player);
-
     };
 
 
@@ -131,59 +135,66 @@ public class GdxOfficeRender extends OfficeRender {
         camera.position.y = MathUtils.clamp(player.getY() + playerRenderer.getHeight() / 2f, camera.viewportHeight / 2, mapPixelHeight - camera.viewportHeight / 2);
         camera.update();
 
-
         // Dessiner la map
         renderer.setView(camera);
         renderer.render();
 
         // Dessiner les objets dans la map
         drawObjects();
-        // Dessiner le joueur
 
+        // Dessiner le joueur
         batch.setProjectionMatrix(camera.combined);
         batch.begin();
-
-        // dessiner le joueur
         playerRenderer.render(batch, delta);
-
         batch.end();
     }
 
-
+    @Override
     public void drawObjects() {
-        // Récupérer le calque "objets"
         MapLayer objectLayer = map.getLayers().get("objets");
+        if (objectLayer == null) {
+            System.out.println("⚠️ Calque 'objets' introuvable !");
+            return;
+        }
         batch.setProjectionMatrix(camera.combined);
         batch.begin();
         for (MapObject obj : objectLayer.getObjects()) {
-            String classe = obj.getProperties().get("type", String.class);
-            Texture tex = texturesObjects.get(classe);
-            if (tex != null) {
-                Float xProp = obj.getProperties().get("x", Float.class);
-                float x = (xProp != null) ? xProp : 0f;
-                Float yProp = obj.getProperties().get("y", Float.class);
-                float y = (yProp != null) ? yProp : 0f;
-                float width = tex.getWidth();
-                float height = tex.getHeight();
-                if (obj instanceof RectangleMapObject) {
-                    RectangleMapObject rectObj = (RectangleMapObject) obj;
-                    width = rectObj.getRectangle().width;
-                    height = rectObj.getRectangle().height;
+            // Si c’est un TiledMapTileMapObject, on dessine sa texture
+            if (obj instanceof TiledMapTileMapObject) {
+                TiledMapTileMapObject tileObj = (TiledMapTileMapObject) obj;
+                String type = tileObj.getTile().getProperties().get("type", String.class);
+                Texture texture = texturesObjects.get(type);
+                float x = tileObj.getX();
+                float y = tileObj.getY();
+
+                if (texture != null) {
+                    batch.draw(texture, x, y);
+                } else {
+                    System.out.println("⚠️ Pas de texture pour le type : " + type);
                 }
-                batch.draw(tex, x, y, width, height);
-            } else {
-                System.out.println("⚠️ Pas de texture pour la Class : " + classe);
+                // Et on récupère les rectangles de collision du tile (dans le tileset)
+                MapObjects collisions = tileObj.getTile().getObjects();
+                for (MapObject subObj : collisions) {
+                    if (subObj instanceof RectangleMapObject) {
+                        Rectangle rect = ((RectangleMapObject) subObj).getRectangle();
+                        // On ajuste la position du rectangle au placement du tile
+                        rect = new Rectangle(rect.x + x,rect.y + y,rect.width,rect.height);
+                        world.addCollision(rect.x, rect.y, rect.width, rect.height);
+                    }
+                }
             }
         }
+
         batch.end();
     }
+
     @Override
     public void dispose() {
         map.dispose();
         renderer.dispose();
         batch.dispose();
         playerRenderer.dispose();
-        for (Texture tex : texturesObjects.values()) tex.dispose();
+        for (Texture texture : texturesObjects.values()) texture.dispose();
     }
 
     @Override public void show() {}
