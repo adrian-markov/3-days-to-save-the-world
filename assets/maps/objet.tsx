@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tileset version="1.10" tiledversion="1.11.2" name="objet" tilewidth="54" tileheight="54" tilecount="20" columns="0">
+ <grid orientation="orthogonal" width="1" height="1"/>
+ <tile id="1" type="Desk">
+  <image source="objets/desk.png" width="52" height="35"/>
+  <objectgroup draworder="index" id="2">
+   <object id="1" x="1" y="0" width="49" height="34"/>
+  </objectgroup>
+ </tile>
+ <tile id="5" type="Eau">
+  <image source="objets/fontaine.png" width="32" height="48"/>
+  <objectgroup draworder="index" id="2">
+   <object id="1" x="6" y="1" width="19" height="45"/>
+  </objectgroup>
+ </tile>
+ <tile id="7" type="Rick">
+  <image source="objets/rick.png" width="32" height="48"/>
+  <objectgroup draworder="index" id="2">
+   <object id="1" x="4" y="6" width="23" height="35"/>
+  </objectgroup>
+ </tile>
+ <tile id="8" type="Fridge">
+  <image source="objets/Fridge.png" width="21" height="39"/>
+ </tile>
+ <tile id="11" type="Table">
+  <image source="objets/table.png" width="32" height="22"/>
+  <objectgroup draworder="index" id="2">
+   <object id="1" x="0" y="0" width="31" height="22"/>
+  </objectgroup>
+ </tile>
+ <tile id="12" type="Meublemoitier">
+  <image source="objets/meublemoitier.png" width="19" height="16"/>
+  <objectgroup draworder="index" id="2">
+   <object id="1" x="0" y="0" width="19" height="16"/>
+  </objectgroup>
+ </tile>
+ <tile id="14" type="Flower1">
+  <image source="objets/flower.png" width="7" height="9"/>
+  <objectgroup draworder="index" id="2">
+   <object id="1" x="0" y="0" width="7" height="9"/>
+  </objectgroup>
+ </tile>
+ <tile id="15" type="Meublecomplet">
+  <image source="objets/meublecomplet.png" width="19" height="16"/>
+  <objectgroup draworder="index" id="2">
+   <object id="1" x="0" y="0" width="19" height="16"/>
+  </objectgroup>
+ </tile>
+ <tile id="16" type="Sink">
+  <image source="objets/sink.png" width="19" height="19"/>
+  <objectgroup draworder="index" id="2">
+   <object id="1" x="0" y="0" width="19" height="19"/>
+  </objectgroup>
+ </tile>
+ <tile id="17" type="Fenetrelong">
+  <image source="objets/fenetreLong.png" width="30" height="30"/>
+ </tile>
+ <tile id="19" type="Deskj">
+  <image source="objets/deskj.png" width="52" height="35"/>
+  <objectgroup draworder="index" id="2">
+   <object id="1" x="1" y="0" width="49" height="34"/>
+  </objectgroup>
+ </tile>
+ <tile id="20" type="Deskjr">
+  <image source="objets/deskjr.png" width="52" height="35"/>
+  <objectgroup draworder="index" id="2">
+   <object id="1" x="1" y="1" width="49" height="33"/>
+  </objectgroup>
+ </tile>
+ <tile id="21" type="Desk">
+  <image source="objets/desk.png" width="52" height="35"/>
+  <objectgroup draworder="index" id="2">
+   <object id="1" x="0.270175" y="-0.364912" width="49.7298" height="34.3649"/>
+  </objectgroup>
+ </tile>
+ <tile id="22" type="Deskface">
+  <image source="objets/deskface.png" width="54" height="43"/>
+  <objectgroup draworder="index" id="2">
+   <object id="1" x="2" y="1" width="49" height="40"/>
+  </objectgroup>
+ </tile>
+ <tile id="23" type="Deskbroke">
+  <image source="objets/deskbroke.png" width="54" height="43"/>
+  <objectgroup draworder="index" id="2">
+   <object id="1" x="2" y="1" width="49" height="40"/>
+  </objectgroup>
+ </tile>
+ <tile id="24" type="Oven">
+  <image source="objets/oven.png" width="30" height="30"/>
+  <objectgroup draworder="index" id="2">
+   <object id="1" x="3" y="0" width="24" height="29"/>
+  </objectgroup>
+ </tile>
+ <tile id="25" type="Hotte">
+  <image source="objets/hotte.png" width="30" height="30"/>
+ </tile>
+ <tile id="29" type="Etagere">
+  <image source="objets/etagere.png" width="30" height="30"/>
+ </tile>
+ <tile id="30" type="CoffeeMachine">
+  <image source="objets/coffee machine.png" width="32" height="54"/>
+  <objectgroup draworder="index" id="2">
+   <object id="1" x="0" y="0" width="32" height="54"/>
+  </objectgroup>
+ </tile>
+ <tile id="31" type="Flower2">
+  <image source="objets/flower2.png" width="25" height="45"/>
+  <objectgroup draworder="index" id="2">
+   <object id="1" x="5" y="3" width="15" height="38"/>
+  </objectgroup>
+ </tile>
+</tileset>

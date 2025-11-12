@@ -57,7 +57,7 @@ public class GdxOfficeRender extends OfficeRender {
     public void createOffice(){
         // Chargement de la map
         try {
-            map = new TmxMapLoader().load("maps/mapGameJava.tmx");
+            map = new TmxMapLoader().load("maps/mapsbureau.tmx");
         } catch (Exception e) {
             System.err.println("Error loading TmxMapLoader.");
             e.printStackTrace();
@@ -73,15 +73,27 @@ public class GdxOfficeRender extends OfficeRender {
 
         // Configuration des objets
         texturesObjects = new HashMap<>();
-        texturesObjects.put("CoffeeMachine", new Texture(Gdx.files.internal("maps/objets/cafe.png")));
+        texturesObjects.put("CoffeeMachine", new Texture(Gdx.files.internal("maps/objets/coffee machine.png")));
         texturesObjects.put("Desk", new Texture(Gdx.files.internal("maps/objets/desk.png")));
-        texturesObjects.put("MyDesk", new Texture(Gdx.files.internal("maps/objets/deskReturn.png")));
-        texturesObjects.put("Desk1cup", new Texture(Gdx.files.internal("maps/objets/desk1cup.png")));
-        texturesObjects.put("Desk2cup", new Texture(Gdx.files.internal("maps/objets/desk2cup.png")));
-        texturesObjects.put("DeskReturn", new Texture(Gdx.files.internal("maps/objets/deskReturn.png")));
+        texturesObjects.put("MyDesk", new Texture(Gdx.files.internal("maps/objets/deskface.png")));
+        texturesObjects.put("Deskj", new Texture(Gdx.files.internal("maps/objets/deskj.png")));
+        texturesObjects.put("Deskjr", new Texture(Gdx.files.internal("maps/objets/deskjr.png")));
+        texturesObjects.put("Deskface", new Texture(Gdx.files.internal("maps/objets/deskface.png")));
         texturesObjects.put("Eau", new Texture(Gdx.files.internal("maps/objets/fontaine.png")));
         texturesObjects.put("Rick", new Texture(Gdx.files.internal("maps/objets/rick.png")));
         texturesObjects.put("Me", new Texture(Gdx.files.internal("maps/objets/player.png")));
+        texturesObjects.put("Fridge", new Texture(Gdx.files.internal("maps/objets/Fridge.png")));
+        texturesObjects.put("Table", new Texture(Gdx.files.internal("maps/objets/table.png")));
+        texturesObjects.put("Meublemoitier", new Texture(Gdx.files.internal("maps/objets/meublemoitier.png")));
+        texturesObjects.put("Flower1", new Texture(Gdx.files.internal("maps/objets/flower.png")));
+        texturesObjects.put("Meublecomplet", new Texture(Gdx.files.internal("maps/objets/meublecomplet.png")));
+        texturesObjects.put("Fenetrelong", new Texture(Gdx.files.internal("maps/objets/fenetrelong.png")));
+        texturesObjects.put("Sink", new Texture(Gdx.files.internal("maps/objets/sink.png")));
+        texturesObjects.put("Deskbroke", new Texture(Gdx.files.internal("maps/objets/deskbroke.png")));
+        texturesObjects.put("Oven", new Texture(Gdx.files.internal("maps/objets/oven.png")));
+        texturesObjects.put("Hotte", new Texture(Gdx.files.internal("maps/objets/hotte.png")));
+        texturesObjects.put("Etagere", new Texture(Gdx.files.internal("maps/objets/etagere.png")));
+        texturesObjects.put("Flower2", new Texture(Gdx.files.internal("maps/objets/flower2.png")));
 
 
         // Configuration de la camera
@@ -123,10 +135,12 @@ public class GdxOfficeRender extends OfficeRender {
 
     @Override
     public void resize(int width, int height) {
-        camera.viewportWidth = Gdx.graphics.getWidth() / 5f;
-        camera.viewportHeight = Gdx.graphics.getHeight() / 5f;
+        float tilesOnScreenHeight = 15f;
+        camera.viewportHeight = tilesOnScreenHeight * tileHeight; // 15*16 = 240 pixels
+        camera.viewportWidth = camera.viewportHeight * ((float) width / height); // respecter ratio écran
         camera.update();
     }
+
     @Override
     public void render(float delta) {
         world.update(delta);
@@ -166,9 +180,15 @@ public class GdxOfficeRender extends OfficeRender {
                 Texture texture = texturesObjects.get(type);
                 float x = tileObj.getX();
                 float y = tileObj.getY();
+                float width = tileObj.getProperties().containsKey("width") ?
+                    tileObj.getProperties().get("width", Float.class) :
+                    tileWidth; // fallback si non défini
+                float height = tileObj.getProperties().containsKey("height") ?
+                    tileObj.getProperties().get("height", Float.class) :
+                    tileHeight;
 
                 if (texture != null) {
-                    batch.draw(texture, x, y);
+                    batch.draw(texture, x, y, width, height);
                 } else {
                     System.out.println("⚠️ Pas de texture pour le type : " + type);
                 }

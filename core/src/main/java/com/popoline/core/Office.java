@@ -21,7 +21,7 @@ public class Office {
     public Office(InputController input, List<InteractiveObject> objets) {
         this.objects = objets;
         this.input = input;
-        this.player = new Player(50, 50);
+        this.player = new Player(16, 40);
         this.collisions =  new ArrayList<>();
     }
 
