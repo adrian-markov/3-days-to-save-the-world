@@ -8,6 +8,6 @@ import com.popoline.gdx.render.miniJeux.GdxFiltrageGameRender;
 public class Main extends Game {
     @Override
     public void create() {
-        setScreen((Screen) new GdxFiltrageGameRender());
+        setScreen((Screen) new GdxFiltrageGameRender(this));
     }
 }

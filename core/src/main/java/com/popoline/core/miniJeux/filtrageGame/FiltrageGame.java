@@ -53,16 +53,17 @@ public class FiltrageGame implements MiniGameManager {
                 endGame();
             }
             else {
+                Personnage personnage = personnages.get(numPerso);
                 if (!player.isInterview()) {
-                    numPerso += 1;
                     choixQuestion = new ChoixQuestion();
                     player.setInterview(true);
                 }
-                Personnage personnage = personnages.get(numPerso);
                 choixQuestion.placerChoix(input.isLeftPressed(), input.isRightPressed());
                 this.positionChoix = choixQuestion.getPosition();
                 if (input.isEnterPressed()) {
                     player.interroger(personnage, choixQuestion.choisirOption());
+                    numPerso += 1;
+
                 }
             }
         }
@@ -106,7 +107,6 @@ public class FiltrageGame implements MiniGameManager {
                 new Affaire("Crème", "Une crème pour les mains, pour les peaux sensibles j'imagine.", "creme.png")
             ))
         );
-
         personnages.add(new Personnage(
             "Bernard Frite",
             "Oh mince, j’ai encore perdu mon tournevis dans la friteuse...",
@@ -118,7 +118,6 @@ public class FiltrageGame implements MiniGameManager {
                 new Affaire("Casque de chantier", "On dirait qu’il ne le quitte jamais, même à table.", "casque.png")
             ))
         );
-
         personnages.add(new Personnage(
             "Alain Lumix",
             "Bonjour, je suis humain. J’adore manger... euh... des spaghettis, oui, humains aussi.",
@@ -130,7 +129,6 @@ public class FiltrageGame implements MiniGameManager {
                 new Affaire("Lunettes à vision thermique", "Il prétend que c’est pour 'mieux lire dans le noir'.", "lunettes.png")
             ))
         );
-
         personnages.add(new Personnage(
             "Clara Tidy",
             "Un bureau bien rangé, c’est un esprit bien rangé. Le vôtre a l’air... désordonné.",
@@ -142,7 +140,6 @@ public class FiltrageGame implements MiniGameManager {
                 new Affaire("Chronomètre", "Elle mesure combien de temps vous mettez à respirer.", "chrono.png")
             ))
         );
-
         personnages.add(new Personnage(
             "Gérard Pluton",
             "Oui oui, j’aime les trucs humains comme... les chaises et... les fromages.",
@@ -155,7 +152,6 @@ public class FiltrageGame implements MiniGameManager {
                 new Affaire("Carte galactique", "Repliée dans un vieux ticket de métro. Très discret.", "carte.png")
             ))
         );
-
         personnages.add(new Personnage(
             "Nadia Verton",
             "Moi ? Une humaine. J’adore boire de l’eau et... dormir, parfois.",
@@ -168,8 +164,6 @@ public class FiltrageGame implements MiniGameManager {
                 new Affaire("Manuel 'Comment se comporter comme un humain'", "Chapitre 1 : Cligner des yeux. Elle prend des notes.", "manuelHumain.png")
             ))
         );
-
-        // 🧑‍🎤 Humain excentrique, qu’on pourrait croire alien
         personnages.add(new Personnage(
             "Kevin Stardust",
             "La Terre n’est qu’un concert géant, et moi je suis la tête d’affiche, bébé !",

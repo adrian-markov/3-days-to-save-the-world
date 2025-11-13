@@ -1,6 +1,8 @@
 package com.popoline.gdx.render.miniJeux;
 
+import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
@@ -13,6 +15,7 @@ import com.badlogic.gdx.utils.viewport.Viewport;
 import com.popoline.core.miniJeux.filtrageGame.FiltrageGame;
 import com.popoline.gdx.input.GdxInputController;
 import com.popoline.gdx.input.GdxInputControllerFiltrageGame;
+import com.popoline.gdx.render.GdxOfficeRender;
 import com.popoline.globalGraphic.render.miniJeux.FiltrageGameRender;
 import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator;
 
@@ -25,15 +28,19 @@ public class GdxFiltrageGameRender extends FiltrageGameRender {
     private Viewport viewport;
     private BitmapFont font;
     private ShapeRenderer shapeRenderer;
+    private Game game;
 
 
     private static final float VIRTUAL_WIDTH = 256f;
     private static final float VIRTUAL_HEIGHT = 144f;
 
     private GdxLineChoiceRender lineChoiceRender;
-    public GdxFiltrageGameRender() {
+    public GdxFiltrageGameRender(Game game) {
+        this.game = game;
         create();
     }
+
+
     @Override public void create(){
         batch = new SpriteBatch();
         background = new Texture("filtrageGame/fondBureau.png");
@@ -76,6 +83,11 @@ public class GdxFiltrageGameRender extends FiltrageGameRender {
     @Override public void render(float delta) {
         filtrageGame.update();
 
+
+        if (filtrageGame.isFinishGame()) {
+            game.setScreen(new GdxOfficeRender(game)); // passer Game dans le constructeur
+            return; // important pour ne pas continuer à dessiner l'ancien écran
+        }
         Gdx.gl.glClearColor(0, 0, 0, 1);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
         camera.update();
