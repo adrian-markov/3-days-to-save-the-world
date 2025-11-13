@@ -6,4 +6,5 @@ public abstract class InputController {
     public boolean isUpPressed(){return false;};
     public boolean isDownPressed(){return false;};
     public boolean isEPressed(){return false;};
+    public boolean isEnterPressed(){return false;};
 }

@@ -2,6 +2,8 @@ package com.popoline.core.miniJeux.filtrageGame;
 
 import com.popoline.core.ScoreSystem;
 import com.popoline.core.miniJeux.MiniGameManager;
+import com.popoline.globalGraphic.input.InputController;
+import com.popoline.globalGraphic.render.miniJeux.LineChoiceRender;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -12,7 +14,13 @@ public class FiltrageGame implements MiniGameManager {
     private List<Personnage> personnages = new ArrayList<>();
     private PlayerMFiltrage player;
     private boolean finishGame;
-    public FiltrageGame() {
+    private ChoixQuestion choixQuestion;
+    private InputController input;
+    private LineChoiceRender rectangle;
+    private int positionChoix;
+
+    public FiltrageGame(InputController input) {
+        this.input = input;
         startGame();
     }
 
@@ -31,6 +39,7 @@ public class FiltrageGame implements MiniGameManager {
     @Override
     public void startGame() {
         player = new PlayerMFiltrage();
+        choixQuestion = new ChoixQuestion();
         finishGame = false;
         personnages.add(new Personnage(
             "Jean Dupont",
@@ -55,12 +64,19 @@ public class FiltrageGame implements MiniGameManager {
     }
 
     public void update() {
-        for(Personnage personnage:personnages){
-            while (player.isInterview()) {
-                player.interroger(personnage, 0);
+        if (!finishGame) {
+            for (Personnage personnage : personnages) {
+                if (player.isInterview()) {
+                    choixQuestion.placerChoix(input.isLeftPressed(), input.isRightPressed());
+                    this.positionChoix = choixQuestion.getPosition();
+
+                    if (input.isEnterPressed()) {
+                        player.interroger(personnage, choixQuestion.choisirOption(true));
+                    }
+                }
             }
+            finishGame = personnages.stream().allMatch(p -> !player.isInterview());
         }
-        finishGame = true;
     }
 
 
@@ -69,5 +85,9 @@ public class FiltrageGame implements MiniGameManager {
         if (finishGame){
             scoreSystem.addScore(scoreGagnant(),30);
         }
+    }
+
+    public int getPositionChoix() {
+        return positionChoix;
     }
 }

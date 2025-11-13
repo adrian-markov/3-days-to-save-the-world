@@ -26,4 +26,9 @@ public class GdxInputController extends InputController {
     public boolean isEPressed(){
         return Gdx.input.isKeyJustPressed(Input.Keys.E);
     }
+
+    @Override
+    public boolean isEnterPressed(){
+        return Gdx.input.isKeyJustPressed(Input.Keys.ENTER);
+    }
 }

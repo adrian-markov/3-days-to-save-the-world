@@ -11,6 +11,8 @@ import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import com.popoline.core.miniJeux.filtrageGame.FiltrageGame;
+import com.popoline.gdx.input.GdxInputController;
+import com.popoline.gdx.input.GdxInputControllerFiltrageGame;
 import com.popoline.globalGraphic.render.miniJeux.FiltrageGameRender;
 import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator;
 
@@ -28,6 +30,7 @@ public class GdxFiltrageGameRender extends FiltrageGameRender {
     private static final float VIRTUAL_WIDTH = 256f;
     private static final float VIRTUAL_HEIGHT = 144f;
 
+    private GdxLineChoiceRender lineChoiceRender;
     public GdxFiltrageGameRender() {
         create();
     }
@@ -39,7 +42,8 @@ public class GdxFiltrageGameRender extends FiltrageGameRender {
         table.setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest);
         shapeRenderer = new ShapeRenderer();
 
-        filtrageGame = new FiltrageGame();
+        filtrageGame = new FiltrageGame(new GdxInputControllerFiltrageGame());
+        lineChoiceRender = new GdxLineChoiceRender();
 
         camera = new OrthographicCamera();
         viewport = new FitViewport(VIRTUAL_WIDTH, VIRTUAL_HEIGHT, camera);
@@ -70,6 +74,8 @@ public class GdxFiltrageGameRender extends FiltrageGameRender {
 
     };
     @Override public void render(float delta) {
+        filtrageGame.update();
+
         Gdx.gl.glClearColor(0, 0, 0, 1);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
         camera.update();
@@ -97,13 +103,17 @@ public class GdxFiltrageGameRender extends FiltrageGameRender {
         font.draw(batch, "Fouiller", 200, 35);
         font.draw(batch, "Accepter", 70, 15);
         font.draw(batch, "Refuser", 130, 15);
+
         batch.end();
+        lineChoiceRender.placer(filtrageGame.getPositionChoix());
+        lineChoiceRender.drawLine();
     };
 
     @Override public void dispose() {
         batch.dispose();
         background.dispose();
         table.dispose();
+        lineChoiceRender.dispose();
     };
     @Override public void show() {}
     @Override public void pause() {}
