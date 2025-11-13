@@ -25,28 +25,28 @@ public class GdxLineChoiceRender extends LineChoiceRender {
     @Override
     public void placer(int position){
         if(position == 1){
-            this.x1 = 5;
-            this.x2 = 95;
-            this.y = 35;
+            this.x1 = 15;
+            this.x2 = 220;
+            this.y = 80;
         }
-        else if(position == 2){
-            this.x1 = 100;
-            this.x2 = 195;
-            this.y = 35;
+        if(position == 2){
+            this.x1 = 250;
+            this.x2 = 460;
+            this.y = 80;
         }
-        else if(position == 3){
-            this.x1 = 200;
-            this.x2 = 395;
-            this.y = 35;
+        if(position == 3){
+            this.x1 = 500;
+            this.x2 = 600;
+            this.y = 80;
         }
-        else if(position == 4){
-            this.x1 = 70;
-            this.x2 = 125;
+        if(position == 4){
+            this.x1 = 175;
+            this.x2 = 295;
             this.y = 15;
         }
-        else if(position == 5){
-            this.x1 = 130;
-            this.x2 = 225;
+        if(position == 5){
+            this.x1 = 325;
+            this.x2 = 430;
             this.y = 15;
         }
     };

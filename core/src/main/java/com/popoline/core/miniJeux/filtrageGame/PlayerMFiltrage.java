@@ -19,29 +19,27 @@ public class PlayerMFiltrage {
     public void fouiller(Personnage personnage) {
         for (Affaire affaire : personnage.getAffaires()) {
             System.out.println(affaire.getName());
+            System.out.println(affaire.getDescription());
         }
     }
 
     public void interroger(Personnage personnage, int choix) {
         if (choix == 1) {
-            message = "Donne ton nom";
             personnage.repondre();
         }
         if(choix == 2){
-            message = "T'as quoi sur toi?";
-            fouiller(personnage);
+            System.out.println(personnage.getIdentityCard().getName());
+            System.out.println(personnage.getIdentityCard().getBirthdate());
+            System.out.println(personnage.getIdentityCard().getExpiraton());
         }
         if(choix == 3){
-            message = "Carte d'identity stp";
-            personnage.getIdentityCard();
+            fouiller(personnage);
         }
         if(choix == 4){
-            message = "Laisser passer";
             laisserPasser(personnage);
             interview = false;
         }
         if(choix == 5){
-            message = "Accés refusé";
             interview = false;
         }
     }
@@ -56,5 +54,9 @@ public class PlayerMFiltrage {
 
     public boolean isInterview() {
         return interview;
+    }
+
+    public void setInterview(boolean interview) {
+        this.interview = interview;
     }
 }

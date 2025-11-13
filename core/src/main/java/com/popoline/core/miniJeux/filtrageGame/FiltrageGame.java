@@ -18,6 +18,7 @@ public class FiltrageGame implements MiniGameManager {
     private InputController input;
     private LineChoiceRender rectangle;
     private int positionChoix;
+    private int numPerso = 0;
 
     public FiltrageGame(InputController input) {
         this.input = input;
@@ -65,17 +66,23 @@ public class FiltrageGame implements MiniGameManager {
 
     public void update() {
         if (!finishGame) {
-            for (Personnage personnage : personnages) {
-                if (player.isInterview()) {
-                    choixQuestion.placerChoix(input.isLeftPressed(), input.isRightPressed());
-                    this.positionChoix = choixQuestion.getPosition();
-
-                    if (input.isEnterPressed()) {
-                        player.interroger(personnage, choixQuestion.choisirOption(true));
-                    }
+            if(numPerso == personnages.size()){
+                finishGame = true;
+                endGame();
+            }
+            else {
+                if (!player.isInterview()) {
+                    numPerso += 1;
+                    choixQuestion = new ChoixQuestion();
+                    player.setInterview(true);
+                }
+                Personnage personnage = personnages.get(numPerso);
+                choixQuestion.placerChoix(input.isLeftPressed(), input.isRightPressed());
+                this.positionChoix = choixQuestion.getPosition();
+                if (input.isEnterPressed()) {
+                    player.interroger(personnage, choixQuestion.choisirOption());
                 }
             }
-            finishGame = personnages.stream().allMatch(p -> !player.isInterview());
         }
     }
 
@@ -89,5 +96,9 @@ public class FiltrageGame implements MiniGameManager {
 
     public int getPositionChoix() {
         return positionChoix;
+    }
+
+    public boolean isFinishGame() {
+        return finishGame;
     }
 }
