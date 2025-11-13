@@ -13,9 +13,26 @@ public class FiltrageGame implements MiniGameManager {
     private PlayerMFiltrage player;
     private boolean finishGame;
     public FiltrageGame() {
+        startGame();
+    }
+
+    public String scoreGagnant(){
+        if (player.getPassAlien()>player.getPassHumain()){
+            return "Alien";
+        }
+        else if (player.getPassAlien()<player.getPassHumain()){
+            return "Humain";
+        }
+        else{
+            return "Flemmard";
+        }
+    }
+
+    @Override
+    public void startGame() {
         player = new PlayerMFiltrage();
         finishGame = false;
-      personnages.add(new Personnage(
+        personnages.add(new Personnage(
             "Jean Dupont",
             "Bonjour que me voulez vous ?",
             false,
@@ -37,22 +54,11 @@ public class FiltrageGame implements MiniGameManager {
         );
     }
 
-    public String scoreGagnant(){
-        if (player.getPassAlien()>player.getPassHumain()){
-            return "Alien";
-        }
-        else if (player.getPassAlien()<player.getPassHumain()){
-            return "Humain";
-        }
-        else{
-            return "Flemmard";
-        }
-    }
-
-    @Override
-    public void startGame() {
+    public void update() {
         for(Personnage personnage:personnages){
-            player.interroger(personnage,0);
+            while (player.isInterview()) {
+                player.interroger(personnage, 0);
+            }
         }
         finishGame = true;
     }

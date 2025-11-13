@@ -1,0 +1,112 @@
+package com.popoline.gdx.render.miniJeux;
+
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.graphics.Color;
+import com.badlogic.gdx.graphics.GL20;
+import com.badlogic.gdx.graphics.OrthographicCamera;
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.BitmapFont;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
+import com.badlogic.gdx.utils.viewport.FitViewport;
+import com.badlogic.gdx.utils.viewport.Viewport;
+import com.popoline.core.miniJeux.filtrageGame.FiltrageGame;
+import com.popoline.globalGraphic.render.miniJeux.FiltrageGameRender;
+import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator;
+
+
+public class GdxFiltrageGameRender extends FiltrageGameRender {
+    private SpriteBatch batch;
+    private Texture background, table;
+    private FiltrageGame filtrageGame;
+    private OrthographicCamera camera;
+    private Viewport viewport;
+    private BitmapFont font;
+    private ShapeRenderer shapeRenderer;
+
+
+    private static final float VIRTUAL_WIDTH = 256f;
+    private static final float VIRTUAL_HEIGHT = 144f;
+
+    public GdxFiltrageGameRender() {
+        create();
+    }
+    @Override public void create(){
+        batch = new SpriteBatch();
+        background = new Texture("filtrageGame/fondBureau.png");
+        background.setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest);
+        table = new Texture("filtrageGame/table.png");
+        table.setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest);
+        shapeRenderer = new ShapeRenderer();
+
+        filtrageGame = new FiltrageGame();
+
+        camera = new OrthographicCamera();
+        viewport = new FitViewport(VIRTUAL_WIDTH, VIRTUAL_HEIGHT, camera);
+        viewport.apply();
+
+        camera.position.set(VIRTUAL_WIDTH / 2f, VIRTUAL_HEIGHT / 2f, 0);
+        camera.update();
+
+        FreeTypeFontGenerator generator = new FreeTypeFontGenerator(Gdx.files.internal("filtrageGame/font/arial.ttf"));
+        FreeTypeFontGenerator.FreeTypeFontParameter parameter = new FreeTypeFontGenerator.FreeTypeFontParameter();
+        parameter.size = 12;
+        parameter.color = Color.WHITE;
+        parameter.shadowOffsetX = 0;
+        parameter.shadowOffsetY = 0;
+        parameter.borderWidth = 0;
+        parameter.minFilter = Texture.TextureFilter.Nearest;
+        parameter.magFilter = Texture.TextureFilter.Nearest;
+
+        font = generator.generateFont(parameter);
+        generator.dispose();
+
+
+    };
+
+
+    @Override public void resize(int width, int height) {
+        viewport.update(width, height);
+
+    };
+    @Override public void render(float delta) {
+        Gdx.gl.glClearColor(0, 0, 0, 1);
+        Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
+        camera.update();
+        batch.setProjectionMatrix(camera.combined);
+        shapeRenderer.setProjectionMatrix(camera.combined);
+
+
+        batch.begin();
+        batch.draw(background, 0, 0);
+        batch.draw(table, 0, 0);
+        batch.end();
+
+        Gdx.gl.glEnable(GL20.GL_BLEND);
+        Gdx.gl.glBlendFunc(GL20.GL_SRC_ALPHA, GL20.GL_ONE_MINUS_SRC_ALPHA);
+        shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
+        shapeRenderer.setColor(0, 0, 0, 0.6f);
+        shapeRenderer.rect(0, 0, VIRTUAL_WIDTH, 40);
+        shapeRenderer.end();
+
+        Gdx.gl.glDisable(GL20.GL_BLEND);
+
+        batch.begin();
+        font.draw(batch, "Qui êtes-vous?", 5, 35);
+        font.draw(batch, "Carte d'identité", 100, 35);
+        font.draw(batch, "Fouiller", 200, 35);
+        font.draw(batch, "Accepter", 70, 15);
+        font.draw(batch, "Refuser", 130, 15);
+        batch.end();
+    };
+
+    @Override public void dispose() {
+        batch.dispose();
+        background.dispose();
+        table.dispose();
+    };
+    @Override public void show() {}
+    @Override public void pause() {}
+    @Override public void resume() {}
+    @Override public void hide() {}
+}

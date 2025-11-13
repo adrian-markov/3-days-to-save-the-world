@@ -18,8 +18,9 @@ public class Personnage {
         this.affaires = affaires;
     }
 
-    public void repondre(int questionNum){
-        System.out.println(reponses.get(questionNum));
+    public void repondre(){
+        System.out.println("Je suis "+this.name+". "+this.phrase);
+
     }
 
     //Getters
