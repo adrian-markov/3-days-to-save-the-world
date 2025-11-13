@@ -3,15 +3,30 @@
         "height": 4300,
         "width": 2
     },
-    "activeFile": "mapsbureau.tmx",
+    "activeFile": "objet.tsx",
     "expandedProjectPaths": [
         "."
     ],
     "fileStates": {
+        "Bureau1.tsx": {
+            "dynamicWrapping": false,
+            "scaleInDock": 1,
+            "scaleInEditor": 1
+        },
         "Tileset.tsx": {
             "dynamicWrapping": false,
             "scaleInDock": 1,
             "scaleInEditor": 3
+        },
+        "bureau directeur.tsx": {
+            "dynamicWrapping": false,
+            "scaleInDock": 1,
+            "scaleInEditor": 1
+        },
+        "bureau.tsx": {
+            "dynamicWrapping": false,
+            "scaleInDock": 1,
+            "scaleInEditor": 1
         },
         "fridge.tsx": {
             "dynamicWrapping": false,
@@ -33,11 +48,11 @@
             "expandedObjectLayers": [
                 4
             ],
-            "scale": 2,
+            "scale": 3,
             "selectedLayer": 2,
             "viewCenter": {
-                "x": 885.5,
-                "y": 119.75
+                "x": 1153,
+                "y": 175
             }
         },
         "objet.tsx": {
@@ -56,7 +71,8 @@
             "scaleInEditor": 3
         }
     },
-    "last.imagePath": "C:/Users/sleep/Documents/Java/T-JAV-501-PAR_21/assets",
+    "last.externalTilesetPath": "//wsl.localhost/Ubuntu/home/adria/T-JAV-501-PAR_21/assets/maps",
+    "last.imagePath": "C:/Users/adria/Pictures",
     "map.fixedSize": true,
     "map.height": 16,
     "map.lastUsedFormat": "tmx",
@@ -73,13 +89,17 @@
     "property.type": "object",
     "recentFiles": [
         "Tileset.tsx",
-        "objet.tsx",
         "mapsbureau.tmx",
+        "objet.tsx",
+        "Bureau1.tsx",
+        "bureau.tsx",
+        "bureau directeur.tsx",
         "fridge.tsx",
         "tileset2.tsx",
         "tileset3.tsx",
         "mainmap.tmx"
     ],
+    "tileset.lastUsedFilter": "Fichiers de jeu de tuiles Tiled (*.tsx *.xml)",
     "tileset.lastUsedFormat": "tsx",
     "tileset.tileSize": {
         "height": 16,

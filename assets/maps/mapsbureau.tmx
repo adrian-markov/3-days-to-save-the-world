@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="81" height="15" tilewidth="16" tileheight="16" infinite="0" nextlayerid="5" nextobjectid="107">
+<map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="81" height="15" tilewidth="16" tileheight="16" infinite="0" nextlayerid="5" nextobjectid="124">
  <tileset firstgid="1" source="Tileset.tsx"/>
  <tileset firstgid="145" source="objet.tsx"/>
  <tileset firstgid="179" source="tileset3.tsx"/>
+ <tileset firstgid="215" source="Bureau1.tsx"/>
  <layer id="2" name="ground" width="81" height="15">
   <data encoding="base64" compression="zlib">
-   eJzt08EJADEIBVFj+i8oW92SGgbFwDz4Vw8DRjCrYVl4dwIbcjbkbMjthmXh3Qm+hmXh3QlsyNmQsyF3Hp4N2a4pDf1lzoacDTkbRvyvuVAf
+   eJztk8sNgDAMxULYfyBYBAQSs0BXwGn60bNk9fYOVmrGWBL0irtXgJTRGz6fJ3wpMzSkUmZo2PoO1wS94u4dIGVP0DvfpaghRw05asjZBrY0PAKktO7w10IvDfWXOWrIUUOOGpq9OnwYaw==
   </data>
  </layer>
  <layer id="1" name="background" width="81" height="15">
@@ -54,6 +55,9 @@
   <object id="100" gid="174" x="825" y="56" width="30" height="30"/>
   <object id="102" gid="176" x="695" y="220" width="32.3333" height="57"/>
   <object id="104" gid="176" x="935.167" y="219.5" width="32.3333" height="57"/>
+  <object id="110" gid="177" x="1135.33" y="194.667" width="256" height="144"/>
+  <object id="122" gid="178" x="1014" y="142.667" width="100" height="100"/>
+  <object id="123" gid="178" x="1110" y="141.667" width="100" height="100"/>
  </objectgroup>
  <layer id="3" name="foreground" width="81" height="15">
   <data encoding="base64" compression="zlib">
