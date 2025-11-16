@@ -30,7 +30,7 @@ public class GdxListObjetRender extends ListObjetsRender {
             }
         }
     }
-
+    @Override
     public void drawObjects() {
         float x = 0;
         for (Texture texture : textures) {
@@ -41,7 +41,7 @@ public class GdxListObjetRender extends ListObjetsRender {
         }
 
     }
-
+    @Override
     public void dispose() {
         for (Texture tex : textures) {
             tex.dispose();
