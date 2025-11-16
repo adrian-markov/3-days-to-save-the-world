@@ -18,15 +18,21 @@ public class GdxPersonnageRender extends PersonnageRender {
     public GdxPersonnageRender(Personnage newPrsonnage, Batch sharedBatch){
         this.personnage = newPrsonnage;
         this.batch = sharedBatch;
-        createPlayerRender();
+        createPersonnageRender();
     }
 
     @Override
-    public void createPlayerRender(){
+    public void createPersonnageRender(){
         float delta = Gdx.graphics.getDeltaTime();
         texture = new Texture(personnage.getIdentityCard().getPhoto());
         x = -texture.getWidth();
         y = 25;
+        targetX = (256f - texture.getWidth()) / 2f;
+        isEntering = true;
+    };
+
+    @Override
+    public void render(float delta) {
         if (isEntering) {
             x += speed * delta;
             if (x >= targetX) {
@@ -34,14 +40,10 @@ public class GdxPersonnageRender extends PersonnageRender {
                 isEntering = false;
             }
         }
-    };
-
-    @Override
-    public void render() {
         batch.draw(texture, x, y);
     }
     @Override
     public void dispose() {
-        if (texture != null) texture.dispose();
+        batch.dispose();
     }
 }

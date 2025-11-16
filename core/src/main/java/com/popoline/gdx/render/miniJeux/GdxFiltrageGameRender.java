@@ -30,7 +30,7 @@ public class GdxFiltrageGameRender extends FiltrageGameRender {
     private Game game;
     private GdxPersonnageRender personnageRender;
     private Personnage personnage;
-
+    private int currentNumPero;
 
     private static final float VIRTUAL_WIDTH = 256f;
     private static final float VIRTUAL_HEIGHT = 144f;
@@ -72,6 +72,8 @@ public class GdxFiltrageGameRender extends FiltrageGameRender {
 
         font = generator.generateFont(parameter);
         generator.dispose();
+
+        currentNumPero = filtrageGame.getNumPerso();
     };
 
 
@@ -82,13 +84,14 @@ public class GdxFiltrageGameRender extends FiltrageGameRender {
     @Override public void render(float delta) {
         filtrageGame.update();
 
-        if (personnageRender == null) {
+        if (personnageRender == null || filtrageGame.getNumPerso()!= currentNumPero) {
             personnageRender = new GdxPersonnageRender(filtrageGame.getCurrentPersonnage(), batch);
+            currentNumPero = filtrageGame.getNumPerso();
         }
 
         if (filtrageGame.isFinishGame()) {
-            game.setScreen(new GdxOfficeRender(game)); // passer Game dans le constructeur
-            return; // important pour ne pas continuer à dessiner l'ancien écran
+            game.setScreen(new GdxOfficeRender(game));
+            return;
         }
         Gdx.gl.glClearColor(0, 0, 0, 1);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
@@ -99,6 +102,9 @@ public class GdxFiltrageGameRender extends FiltrageGameRender {
 
         batch.begin();
         batch.draw(background, 0, 0);
+        if (personnageRender != null) {
+            personnageRender.render(delta);
+        }
         batch.draw(table, 0, 0);
         batch.end();
 
@@ -117,9 +123,6 @@ public class GdxFiltrageGameRender extends FiltrageGameRender {
         font.draw(batch, "Fouiller", 200, 35);
         font.draw(batch, "Accepter", 70, 15);
         font.draw(batch, "Refuser", 130, 15);
-        if (personnageRender != null) {
-            personnageRender.render();
-        }
         batch.end();
         lineChoiceRender.placer(filtrageGame.getPositionChoix());
         lineChoiceRender.drawLine();
