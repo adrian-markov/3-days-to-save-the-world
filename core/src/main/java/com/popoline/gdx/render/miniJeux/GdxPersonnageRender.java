@@ -14,12 +14,14 @@ public class GdxPersonnageRender extends PersonnageRender {
     private float targetX, targetY;
     private float speed = 300f;
     private boolean isEntering = true;
+    private boolean isGoingOut = false;
 
-    public GdxPersonnageRender(Personnage newPrsonnage, Batch sharedBatch){
-        this.personnage = newPrsonnage;
+    public GdxPersonnageRender(Personnage newPersonnage, Batch sharedBatch){
+        this.personnage = newPersonnage;
         this.batch = sharedBatch;
         createPersonnageRender();
     }
+
 
     @Override
     public void createPersonnageRender(){
@@ -40,10 +42,32 @@ public class GdxPersonnageRender extends PersonnageRender {
                 isEntering = false;
             }
         }
+
+        if (isGoingOut) {
+            targetX = 256f + texture.getWidth(); ;
+            x += speed * delta;
+            if (x >= targetX) {
+                isGoingOut = false;
+            }
+        }
+
         batch.draw(texture, x, y);
     }
     @Override
     public void dispose() {
         batch.dispose();
     }
+
+    public void setIsGoingOut(boolean isGoingOut) {
+        this.isGoingOut = isGoingOut;
+    }
+
+    public boolean isGoingOut() {
+        return isGoingOut;
+    }
+
+    public boolean isEntering() {
+        return isEntering;
+    }
+
 }

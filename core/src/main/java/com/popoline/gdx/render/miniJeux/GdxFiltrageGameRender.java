@@ -83,12 +83,21 @@ public class GdxFiltrageGameRender extends FiltrageGameRender {
     };
     @Override public void render(float delta) {
         filtrageGame.update();
-
-        if (personnageRender == null || filtrageGame.getNumPerso()!= currentNumPero) {
+        if (personnageRender == null) {
             personnageRender = new GdxPersonnageRender(filtrageGame.getCurrentPersonnage(), batch);
             currentNumPero = filtrageGame.getNumPerso();
         }
 
+        if (!filtrageGame.getIsInterview() && !personnageRender.isGoingOut() && !personnageRender.isEntering()) {
+            personnageRender.setIsGoingOut(true);
+        }
+
+        if (!personnageRender.isEntering() && !personnageRender.isGoingOut()) {
+            if (filtrageGame.getNumPerso() != currentNumPero) {
+                personnageRender = new GdxPersonnageRender(filtrageGame.getCurrentPersonnage(), batch);
+                currentNumPero = filtrageGame.getNumPerso();
+            }
+        }
         if (filtrageGame.isFinishGame()) {
             game.setScreen(new GdxOfficeRender(game));
             return;

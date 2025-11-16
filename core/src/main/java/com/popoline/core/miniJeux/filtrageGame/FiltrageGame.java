@@ -190,5 +190,8 @@ public class FiltrageGame implements MiniGameManager {
         return numPerso;
     }
 
+    public boolean getIsInterview(){
+        return this.player.isInterview();
+    }
 
 }
