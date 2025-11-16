@@ -2,7 +2,6 @@ package com.popoline.gdx.render.miniJeux;
 
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
@@ -13,7 +12,7 @@ import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import com.popoline.core.miniJeux.filtrageGame.FiltrageGame;
-import com.popoline.gdx.input.GdxInputController;
+import com.popoline.core.miniJeux.filtrageGame.Personnage;
 import com.popoline.gdx.input.GdxInputControllerFiltrageGame;
 import com.popoline.gdx.render.GdxOfficeRender;
 import com.popoline.globalGraphic.render.miniJeux.FiltrageGameRender;
@@ -29,6 +28,8 @@ public class GdxFiltrageGameRender extends FiltrageGameRender {
     private BitmapFont font;
     private ShapeRenderer shapeRenderer;
     private Game game;
+    private GdxPersonnageRender personnageRender;
+    private Personnage personnage;
 
 
     private static final float VIRTUAL_WIDTH = 256f;
@@ -71,8 +72,6 @@ public class GdxFiltrageGameRender extends FiltrageGameRender {
 
         font = generator.generateFont(parameter);
         generator.dispose();
-
-
     };
 
 
@@ -83,6 +82,9 @@ public class GdxFiltrageGameRender extends FiltrageGameRender {
     @Override public void render(float delta) {
         filtrageGame.update();
 
+        if (personnageRender == null) {
+            personnageRender = new GdxPersonnageRender(filtrageGame.getCurrentPersonnage(), batch);
+        }
 
         if (filtrageGame.isFinishGame()) {
             game.setScreen(new GdxOfficeRender(game)); // passer Game dans le constructeur
@@ -115,7 +117,9 @@ public class GdxFiltrageGameRender extends FiltrageGameRender {
         font.draw(batch, "Fouiller", 200, 35);
         font.draw(batch, "Accepter", 70, 15);
         font.draw(batch, "Refuser", 130, 15);
-
+        if (personnageRender != null) {
+            personnageRender.render();
+        }
         batch.end();
         lineChoiceRender.placer(filtrageGame.getPositionChoix());
         lineChoiceRender.drawLine();
@@ -126,6 +130,7 @@ public class GdxFiltrageGameRender extends FiltrageGameRender {
         background.dispose();
         table.dispose();
         lineChoiceRender.dispose();
+
     };
     @Override public void show() {}
     @Override public void pause() {}
