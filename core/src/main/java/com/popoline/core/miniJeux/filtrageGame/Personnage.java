@@ -9,6 +9,7 @@ public class Personnage {
     private boolean isAlien;
     private IdentityCard identityCard;
     private List<Affaire> affaires;
+    private boolean isAcceted;
 
     public Personnage(String name, String phrase, boolean isAlien, IdentityCard identityCard, List<Affaire> affaires) {
         this.name = name;
@@ -16,6 +17,7 @@ public class Personnage {
         this.isAlien = isAlien;
         this.identityCard = identityCard;
         this.affaires = affaires;
+        this.isAcceted = false;
     }
 
     public void repondre(){
@@ -41,5 +43,11 @@ public class Personnage {
     }
     public List<Affaire> getAffaires() {
         return this.affaires;
+    }
+    public boolean isAcceted() {
+        return this.isAcceted;
+    }
+    public void setAcceted(boolean isAcceted) {
+        this.isAcceted = isAcceted;
     }
 }

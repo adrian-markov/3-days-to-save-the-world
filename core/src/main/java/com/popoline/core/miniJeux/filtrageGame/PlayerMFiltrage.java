@@ -14,6 +14,7 @@ public class PlayerMFiltrage {
         } else {
             this.passHumain++;
         }
+        personnage.setAcceted(true);
     }
 
     public void fouiller(Personnage personnage) {
@@ -41,6 +42,7 @@ public class PlayerMFiltrage {
         }
         if(choix == 5){
             interview = false;
+            personnage.setAcceted(false);
         }
     }
 

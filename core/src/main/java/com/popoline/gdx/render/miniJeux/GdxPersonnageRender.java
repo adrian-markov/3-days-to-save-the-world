@@ -44,10 +44,19 @@ public class GdxPersonnageRender extends PersonnageRender {
         }
 
         if (isGoingOut) {
-            targetX = 256f + texture.getWidth(); ;
-            x += speed * delta;
-            if (x >= targetX) {
-                isGoingOut = false;
+            if(personnage.isAcceted()) {
+                targetX = 256f + texture.getWidth();
+                x += speed * delta;
+                if (x >= targetX) {
+                    isGoingOut = false;
+                }
+            }
+            else {
+                targetX = -texture.getWidth();
+                x -= speed * delta;
+                if (x <= targetX) {
+                    isGoingOut = false;
+                }
             }
         }
 
