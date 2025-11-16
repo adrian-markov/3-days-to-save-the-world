@@ -5,7 +5,6 @@ import java.util.List;
 public class PlayerMFiltrage {
     private int passHumain;
     private int passAlien;
-    private String message;
     private boolean interview = true;
 
     public void laisserPasser(Personnage personnage) {
@@ -61,4 +60,5 @@ public class PlayerMFiltrage {
     public void setInterview(boolean interview) {
         this.interview = interview;
     }
+
 }

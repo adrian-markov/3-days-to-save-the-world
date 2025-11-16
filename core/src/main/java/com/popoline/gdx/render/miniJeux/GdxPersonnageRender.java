@@ -42,7 +42,6 @@ public class GdxPersonnageRender extends PersonnageRender {
                 isEntering = false;
             }
         }
-
         if (isGoingOut) {
             if(personnage.isAcceted()) {
                 targetX = 256f + texture.getWidth();
@@ -64,6 +63,7 @@ public class GdxPersonnageRender extends PersonnageRender {
     }
     @Override
     public void dispose() {
+
         batch.dispose();
     }
 

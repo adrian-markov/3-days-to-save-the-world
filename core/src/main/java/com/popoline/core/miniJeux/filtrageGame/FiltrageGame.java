@@ -19,6 +19,9 @@ public class FiltrageGame implements MiniGameManager {
     private LineChoiceRender rectangle;
     private int positionChoix;
     private int numPerso = 0;
+    private boolean selected;
+    private boolean isFouiller = false;
+
 
     public FiltrageGame(InputController input) {
         this.input = input;
@@ -42,8 +45,8 @@ public class FiltrageGame implements MiniGameManager {
         player = new PlayerMFiltrage();
         choixQuestion = new ChoixQuestion();
         creationPersonnages();
-
         finishGame = false;
+        selected = false;
     }
 
     public void update() {
@@ -58,12 +61,19 @@ public class FiltrageGame implements MiniGameManager {
                     choixQuestion = new ChoixQuestion();
                     player.setInterview(true);
                     numPerso += 1;
-
                 }else {
                     choixQuestion.placerChoix(input.isLeftPressed(), input.isRightPressed());
                     this.positionChoix = choixQuestion.getPosition();
-                    if (input.isEnterPressed()) {
+                    if (input.isEnterPressed() && !isFouiller) {
                         player.interroger(personnage, choixQuestion.choisirOption());
+                        int choix = choixQuestion.choisirOption();
+                        selected = true;
+                        if (choix == 3) {
+                            isFouiller = true;
+                        }
+                    }
+                    if (input.isBackSpacePressed()) {
+                        isFouiller = false;
                     }
                 }
             }
@@ -194,4 +204,11 @@ public class FiltrageGame implements MiniGameManager {
         return this.player.isInterview();
     }
 
+    public boolean getSelected(){
+        return this.selected;
+    }
+
+    public boolean isFouiller() {
+        return isFouiller;
+    }
 }

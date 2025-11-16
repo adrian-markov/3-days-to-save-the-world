@@ -11,12 +11,16 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
+import com.popoline.core.miniJeux.filtrageGame.Affaire;
 import com.popoline.core.miniJeux.filtrageGame.FiltrageGame;
 import com.popoline.core.miniJeux.filtrageGame.Personnage;
 import com.popoline.gdx.input.GdxInputControllerFiltrageGame;
 import com.popoline.gdx.render.GdxOfficeRender;
 import com.popoline.globalGraphic.render.miniJeux.FiltrageGameRender;
 import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator;
+
+import java.util.ArrayList;
+import java.util.List;
 
 
 public class GdxFiltrageGameRender extends FiltrageGameRender {
@@ -29,8 +33,9 @@ public class GdxFiltrageGameRender extends FiltrageGameRender {
     private ShapeRenderer shapeRenderer;
     private Game game;
     private GdxPersonnageRender personnageRender;
-    private Personnage personnage;
     private int currentNumPero;
+    private List<Affaire> currentObjects;
+    private GdxListObjetRender listObjetRender;
 
     private static final float VIRTUAL_WIDTH = 256f;
     private static final float VIRTUAL_HEIGHT = 144f;
@@ -86,6 +91,8 @@ public class GdxFiltrageGameRender extends FiltrageGameRender {
         if (personnageRender == null) {
             personnageRender = new GdxPersonnageRender(filtrageGame.getCurrentPersonnage(), batch);
             currentNumPero = filtrageGame.getNumPerso();
+            listObjetRender = new GdxListObjetRender(filtrageGame.getCurrentPersonnage().getAffaires(), batch);
+
         }
 
         if (!filtrageGame.getIsInterview() && !personnageRender.isGoingOut() && !personnageRender.isEntering()) {
@@ -96,6 +103,8 @@ public class GdxFiltrageGameRender extends FiltrageGameRender {
             if (filtrageGame.getNumPerso() != currentNumPero) {
                 personnageRender = new GdxPersonnageRender(filtrageGame.getCurrentPersonnage(), batch);
                 currentNumPero = filtrageGame.getNumPerso();
+                listObjetRender = new GdxListObjetRender(filtrageGame.getCurrentPersonnage().getAffaires(), batch);
+
             }
         }
         if (filtrageGame.isFinishGame()) {
@@ -107,7 +116,6 @@ public class GdxFiltrageGameRender extends FiltrageGameRender {
         camera.update();
         batch.setProjectionMatrix(camera.combined);
         shapeRenderer.setProjectionMatrix(camera.combined);
-
 
         batch.begin();
         batch.draw(background, 0, 0);
@@ -125,16 +133,23 @@ public class GdxFiltrageGameRender extends FiltrageGameRender {
         shapeRenderer.end();
 
         Gdx.gl.glDisable(GL20.GL_BLEND);
+        lineChoiceRender.placer(filtrageGame.getPositionChoix());
 
         batch.begin();
-        font.draw(batch, "Qui êtes-vous?", 5, 35);
-        font.draw(batch, "Carte d'identité", 100, 35);
-        font.draw(batch, "Fouiller", 200, 35);
-        font.draw(batch, "Accepter", 70, 15);
-        font.draw(batch, "Refuser", 130, 15);
+        if(filtrageGame.isFouiller()){
+            listObjetRender.drawObjects();
+        }else {
+            font.draw(batch, "Qui êtes-vous?", 5, 35);
+            font.draw(batch, "Carte d'identité", 100, 35);
+            font.draw(batch, "Fouiller", 200, 35);
+            font.draw(batch, "Accepter", 70, 15);
+            font.draw(batch, "Refuser", 130, 15);
+        }
         batch.end();
-        lineChoiceRender.placer(filtrageGame.getPositionChoix());
-        lineChoiceRender.drawLine();
+        if(!filtrageGame.isFouiller()){
+            lineChoiceRender.drawLine();
+        }
+
     };
 
     @Override public void dispose() {
@@ -142,7 +157,9 @@ public class GdxFiltrageGameRender extends FiltrageGameRender {
         background.dispose();
         table.dispose();
         lineChoiceRender.dispose();
-
+        personnageRender.dispose();
+        font.dispose();
+        listObjetRender.dispose();
     };
     @Override public void show() {}
     @Override public void pause() {}

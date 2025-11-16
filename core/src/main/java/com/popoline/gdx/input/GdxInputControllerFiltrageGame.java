@@ -26,4 +26,9 @@ public class GdxInputControllerFiltrageGame extends InputController {
     public boolean isEnterPressed(){
         return Gdx.input.isKeyJustPressed(Input.Keys.ENTER);
     }
+
+    @Override
+    public boolean isBackSpacePressed(){
+        return Gdx.input.isKeyJustPressed(Input.Keys.BACKSPACE);
+    }
 }
