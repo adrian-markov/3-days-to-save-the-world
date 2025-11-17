@@ -26,12 +26,13 @@ public class IdentityCard {
         return photo;
     }
 
-    public LocalDate getExpiraton() {
-        return expiraton;
+    public String getExpiraton() {
+        return "Exp : "+ expiraton.toString();
     }
 
-    public LocalDate getBirthdate() {
-        return birthdate;
+
+    public String getBirthdate() {
+        return "Birth : "+ birthdate.toString();
     }
 
 }

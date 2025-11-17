@@ -25,10 +25,9 @@ public class GdxPersonnageRender extends PersonnageRender {
 
     @Override
     public void createPersonnageRender(){
-        float delta = Gdx.graphics.getDeltaTime();
-        texture = new Texture(personnage.getIdentityCard().getPhoto());
+        texture = new Texture(personnage.getImage());
         x = -texture.getWidth();
-        y = 25;
+        y = 0;
         targetX = (256f - texture.getWidth()) / 2f;
         isEntering = true;
     };

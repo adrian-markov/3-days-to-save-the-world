@@ -36,7 +36,7 @@ public class GdxFiltrageGameRender extends FiltrageGameRender {
     private int currentNumPero;
     private List<Affaire> currentObjects;
     private GdxListObjetRender listObjetRender;
-
+    private GdxCarteIdentiteRender carteRender;
     private static final float VIRTUAL_WIDTH = 256f;
     private static final float VIRTUAL_HEIGHT = 144f;
 
@@ -92,7 +92,7 @@ public class GdxFiltrageGameRender extends FiltrageGameRender {
             personnageRender = new GdxPersonnageRender(filtrageGame.getCurrentPersonnage(), batch);
             currentNumPero = filtrageGame.getNumPerso();
             listObjetRender = new GdxListObjetRender(filtrageGame.getCurrentPersonnage().getAffaires(), batch);
-
+            carteRender = new GdxCarteIdentiteRender(batch, filtrageGame.getCurrentPersonnage());
         }
 
         if (!filtrageGame.getIsInterview() && !personnageRender.isGoingOut() && !personnageRender.isEntering()) {
@@ -104,7 +104,7 @@ public class GdxFiltrageGameRender extends FiltrageGameRender {
                 personnageRender = new GdxPersonnageRender(filtrageGame.getCurrentPersonnage(), batch);
                 currentNumPero = filtrageGame.getNumPerso();
                 listObjetRender = new GdxListObjetRender(filtrageGame.getCurrentPersonnage().getAffaires(), batch);
-
+                carteRender = new GdxCarteIdentiteRender(batch, filtrageGame.getCurrentPersonnage());
             }
         }
         if (filtrageGame.isFinishGame()) {
@@ -140,6 +140,8 @@ public class GdxFiltrageGameRender extends FiltrageGameRender {
             listObjetRender.drawObjects();
         } else if (filtrageGame.isQuestioning()) {
             font.draw(batch, filtrageGame.getCurrentResonse(),1,30);
+        } else if (filtrageGame.isLookingId()) {
+            carteRender.drawIdentityCard();
         } else {
             font.draw(batch, "Qui êtes-vous?", 5, 35);
             font.draw(batch, "Carte d'identité", 100, 35);
@@ -151,8 +153,6 @@ public class GdxFiltrageGameRender extends FiltrageGameRender {
         if(!filtrageGame.isFouiller() && !filtrageGame.isQuestioning()){
             lineChoiceRender.drawLine();
         }
-        System.out.println(filtrageGame.isQuestioning());
-
     };
 
     @Override public void dispose() {
@@ -163,6 +163,7 @@ public class GdxFiltrageGameRender extends FiltrageGameRender {
         personnageRender.dispose();
         font.dispose();
         listObjetRender.dispose();
+        carteRender.dispose();
     };
     @Override public void show() {}
     @Override public void pause() {}

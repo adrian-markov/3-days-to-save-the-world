@@ -10,9 +10,11 @@ public class Personnage {
     private IdentityCard identityCard;
     private List<Affaire> affaires;
     private boolean isAcceted;
+    private String image;
 
-    public Personnage(String name, String phrase, boolean isAlien, IdentityCard identityCard, List<Affaire> affaires) {
+    public Personnage(String name, String image, String phrase, boolean isAlien, IdentityCard identityCard, List<Affaire> affaires) {
         this.name = name;
+        this.image = image;
         this.phrase = phrase;
         this.isAlien = isAlien;
         this.identityCard = identityCard;
@@ -49,5 +51,8 @@ public class Personnage {
     }
     public void setAcceted(boolean isAcceted) {
         this.isAcceted = isAcceted;
+    }
+    public String getImage() {
+        return this.image;
     }
 }

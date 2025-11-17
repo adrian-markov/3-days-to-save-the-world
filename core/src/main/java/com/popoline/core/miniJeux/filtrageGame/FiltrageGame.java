@@ -22,6 +22,7 @@ public class FiltrageGame implements MiniGameManager {
     private boolean selected;
     private boolean isFouiller = false;
     private boolean isQuestioning = false;
+    private boolean isLookingId = false;
     private String currentResponce;
 
     public FiltrageGame(InputController input) {
@@ -76,10 +77,14 @@ public class FiltrageGame implements MiniGameManager {
                         if (choix == 1){
                             isQuestioning = true;
                         }
+                        if(choix == 2){
+                            isLookingId = true;
+                        }
                     }
                     if (input.isBackSpacePressed()) {
                         isFouiller = false;
                         isQuestioning = false;
+                        isLookingId = false;
                     }
                 }
             }
@@ -97,9 +102,10 @@ public class FiltrageGame implements MiniGameManager {
     public void creationPersonnages() {
         personnages.add(new Personnage(
             "Jean Dupont",
+            "filtrageGame/personnages/perso4.png",
             "Bonjour que me voulez vous ?",
             false,
-            new IdentityCard("Jean Dupont", "filtrageGame/personnages/perso4.png", LocalDate.of(2030, 5, 15), LocalDate.of(1995, 8, 21)),
+            new IdentityCard("Jean Dupont", "filtrageGame/personnageCarteId/perso4.png", LocalDate.of(2030, 5, 15), LocalDate.of(1995, 8, 21)),
             List.of(
                 new Affaire("Carnet", "Un simple carnet avec des formules mathématiques dessus, c'est trop compliqué pour vous...", "filtrageGame/objets/carnet.png"),
                 new Affaire("Pastilles", "C'est toujours bien d'avoir l'haleine fraîche", "filtrageGame/objets/pastille.png")
@@ -108,18 +114,21 @@ public class FiltrageGame implements MiniGameManager {
 
         personnages.add(new Personnage(
             "Marine Portier",
+            "filtrageGame/personnages/perso3.png",
             "J'espère que ce ne sera pas long...",
             true,
-            new IdentityCard("Marina Portiera", "filtrageGame/personnages/perso3.png", LocalDate.of(2027, 10, 1), LocalDate.of(1945, 1, 3)),
+            new IdentityCard("Marina Portiera", "filtrageGame/personnageCarteId/perso3.png", LocalDate.of(2027, 10, 1), LocalDate.of(1945, 1, 3)),
             List.of(
                 new Affaire("Clé USB", "Une clé USB ? Elle doit sûrement contenir plein de secrets.", "filtrageGame/objets/cleUsb.png")
             ))
+
         );
         personnages.add(new Personnage(
             "Bernard Frite",
+            "filtrageGame/personnages/perso1.png",
             "Oh mince, j’ai encore perdu mon tournevis dans la friteuse...",
             false,
-            new IdentityCard("Bernard Frite", "filtrageGame/personnages/perso1.png", LocalDate.of(2033, 8, 22), LocalDate.of(1972, 3, 19)),
+            new IdentityCard("Bernard Frite", "filtrageGame/personnageCarteId/perso1.png", LocalDate.of(2033, 8, 22), LocalDate.of(1972, 3, 19)),
             List.of(
                 new Affaire("Tournevis", "Toujours utile, même pour les frites apparemment.", "filtrageGame/objets/tournevis.png"),
                 new Affaire("Ticket de fast-food", "Daté de 2012. Il le garde 'au cas où'.", "filtrageGame/objets/ticket.png")
@@ -127,9 +136,10 @@ public class FiltrageGame implements MiniGameManager {
         );
         personnages.add(new Personnage(
             "Alain Lumix",
+            "filtrageGame/personnages/perso2.png",
             "Bonjour, je suis humain. J’adore manger... euh... des spaghettis, oui, humains aussi.",
             true,
-            new IdentityCard("Alan Lumix", "filtrageGame/personnages/perso2.png", LocalDate.of(2031, 4, 10), LocalDate.of(1994, 6, 30)),
+            new IdentityCard("Alan Lumix", "filtrageGame/personnageCarteId/perso2.png", LocalDate.of(2031, 4, 10), LocalDate.of(1994, 6, 30)),
             List.of(
                 new Affaire("Fourchette électrique", "Elle vibre et émet de la lumière bleue. Très discret.", "filtrageGame/objets/pastille.png"),
                 new Affaire("Boîte de piles", "Il dit que c’est son 'en-cas préféré'.", "filtrageGame/objets/pastille.png"),
@@ -138,9 +148,10 @@ public class FiltrageGame implements MiniGameManager {
         );
         personnages.add(new Personnage(
             "Clara Tidy",
+            "filtrageGame/personnages/perso2.png",
             "Un bureau bien rangé, c’est un esprit bien rangé. Le vôtre a l’air... désordonné.",
             false,
-            new IdentityCard("Clara Tidy", "filtrageGame/personnages/perso2.png", LocalDate.of(2032, 12, 1), LocalDate.of(1990, 7, 2)),
+            new IdentityCard("Clara Tidy", "filtrageGame/personnageCarteId/perso2.png", LocalDate.of(2032, 12, 1), LocalDate.of(1990, 7, 2)),
             List.of(
                 new Affaire("Lingette désinfectante", "Elle en a un paquet pour chaque poche.", "filtrageGame/objets/pastille.png"),
                 new Affaire("Marqueur", "Chaque objet est étiqueté, même ses étiquettes.", "filtrageGame/objets/pastille.png"),
@@ -149,9 +160,10 @@ public class FiltrageGame implements MiniGameManager {
         );
         personnages.add(new Personnage(
             "Gérard Pluton",
+            "filtrageGame/personnages/perso2.png",
             "Oui oui, j’aime les trucs humains comme... les chaises et... les fromages.",
             true,
-            new IdentityCard("Gerard Plouton", "filtrageGame/personnages/perso2.png", LocalDate.of(2035, 9, 9), LocalDate.of(1988, 1, 5)),
+            new IdentityCard("Gerard Plouton", "filtrageGame/personnageCarteId/perso2.png", LocalDate.of(2035, 9, 9), LocalDate.of(1988, 1, 5)),
             List.of(
                 new Affaire("Guide touristique de la Terre", "Très utilisé, avec des passages sur 'comment saluer un humain'.", "filtrageGame/objets/pastille.png"),
                 new Affaire("Télécommande", "Un seul bouton, marqué 'Retour'.", "filtrageGame/objets/pastille.png"),
@@ -161,9 +173,10 @@ public class FiltrageGame implements MiniGameManager {
         );
         personnages.add(new Personnage(
             "Nadia Verton",
+            "filtrageGame/personnages/perso2.png",
             "Moi ? Une humaine. J’adore boire de l’eau et... dormir, parfois.",
             true,
-            new IdentityCard("Nadia Vertonne", "filtrageGame/personnages/perso2.png", LocalDate.of(2030, 11, 11), LocalDate.of(1995, 3, 22)),
+            new IdentityCard("Nadia Vertonne", "filtrageGame/personnageCarteId/perso2.png", LocalDate.of(2030, 11, 11), LocalDate.of(1995, 3, 22)),
             List.of(
                 new Affaire("Boîte d’air comprimé", "Elle dit que c’est son 'snack préféré'.", "filtrageGame/objets/pastille.png"),
                 new Affaire("Gants en argent", "Elle prétend que c’est pour éviter les microbes... ou les radiations.", "filtrageGame/objets/pastille.png"),
@@ -173,9 +186,10 @@ public class FiltrageGame implements MiniGameManager {
         );
         personnages.add(new Personnage(
             "Kevin Stardust",
+            "filtrageGame/personnages/perso2.png",
             "La Terre n’est qu’un concert géant, et moi je suis la tête d’affiche, bébé !",
             false,
-            new IdentityCard("Kevin Stardust", "filtrageGame/personnages/perso2.png", LocalDate.of(2034, 2, 14), LocalDate.of(2000, 9, 12)),
+            new IdentityCard("Kevin Stardust", "filtrageGame/personnageCarteId/perso2.png", LocalDate.of(2034, 2, 14), LocalDate.of(2000, 9, 12)),
             List.of(
                 new Affaire("Micro doré", "Il chante dedans même quand personne ne l’écoute.", "filtrageGame/objets/pastille.png"),
                 new Affaire("Paillettes", "Beaucoup trop de paillettes.", "filtrageGame/objets/pastille.png"),
@@ -223,5 +237,8 @@ public class FiltrageGame implements MiniGameManager {
 
     public String getCurrentResonse(){
         return currentResponce;
+    }
+    public boolean isLookingId(){
+        return isLookingId;
     }
 }
