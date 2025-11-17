@@ -138,7 +138,9 @@ public class GdxFiltrageGameRender extends FiltrageGameRender {
         batch.begin();
         if(filtrageGame.isFouiller()){
             listObjetRender.drawObjects();
-        }else {
+        } else if (filtrageGame.isQuestioning()) {
+            font.draw(batch, filtrageGame.getCurrentResonse(),1,30);
+        } else {
             font.draw(batch, "Qui êtes-vous?", 5, 35);
             font.draw(batch, "Carte d'identité", 100, 35);
             font.draw(batch, "Fouiller", 200, 35);
@@ -146,9 +148,10 @@ public class GdxFiltrageGameRender extends FiltrageGameRender {
             font.draw(batch, "Refuser", 130, 15);
         }
         batch.end();
-        if(!filtrageGame.isFouiller()){
+        if(!filtrageGame.isFouiller() && !filtrageGame.isQuestioning()){
             lineChoiceRender.drawLine();
         }
+        System.out.println(filtrageGame.isQuestioning());
 
     };
 

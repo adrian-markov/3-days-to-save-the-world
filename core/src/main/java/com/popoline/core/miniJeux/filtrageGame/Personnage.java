@@ -21,7 +21,7 @@ public class Personnage {
     }
 
     public void repondre(){
-        System.out.println("Je suis "+this.name+". "+this.phrase);
+        this.phrase = "Je suis "+this.name+". \n"+this.phrase;
 
     }
 

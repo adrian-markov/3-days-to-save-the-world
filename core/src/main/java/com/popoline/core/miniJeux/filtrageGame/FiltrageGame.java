@@ -21,7 +21,8 @@ public class FiltrageGame implements MiniGameManager {
     private int numPerso = 0;
     private boolean selected;
     private boolean isFouiller = false;
-
+    private boolean isQuestioning = false;
+    private String currentResponce;
 
     public FiltrageGame(InputController input) {
         this.input = input;
@@ -57,6 +58,7 @@ public class FiltrageGame implements MiniGameManager {
             }
             else {
                 Personnage personnage = personnages.get(numPerso);
+                currentResponce = personnage.getPhrase();
                 if (!player.isInterview()) {
                     choixQuestion = new ChoixQuestion();
                     player.setInterview(true);
@@ -71,9 +73,13 @@ public class FiltrageGame implements MiniGameManager {
                         if (choix == 3) {
                             isFouiller = true;
                         }
+                        if (choix == 1){
+                            isQuestioning = true;
+                        }
                     }
                     if (input.isBackSpacePressed()) {
                         isFouiller = false;
+                        isQuestioning = false;
                     }
                 }
             }
@@ -86,14 +92,6 @@ public class FiltrageGame implements MiniGameManager {
         if (finishGame){
             scoreSystem.addScore(scoreGagnant(),30);
         }
-    }
-
-    public int getPositionChoix() {
-        return positionChoix;
-    }
-
-    public boolean isFinishGame() {
-        return finishGame;
     }
 
     public void creationPersonnages() {
@@ -187,6 +185,13 @@ public class FiltrageGame implements MiniGameManager {
     }
 
     //Getters
+    public int getPositionChoix() {
+        return positionChoix;
+    }
+
+    public boolean isFinishGame() {
+        return finishGame;
+    }
 
     public Personnage getCurrentPersonnage() {
         if (numPerso >= personnages.size()) return personnages.get(personnages.size() - 1);
@@ -210,5 +215,13 @@ public class FiltrageGame implements MiniGameManager {
 
     public boolean isFouiller() {
         return isFouiller;
+    }
+
+    public boolean isQuestioning(){
+        return isQuestioning;
+    }
+
+    public String getCurrentResonse(){
+        return currentResponce;
     }
 }
