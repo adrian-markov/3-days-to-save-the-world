@@ -1,12 +1,12 @@
 package com.popoline.gdx.render;
 
 import com.badlogic.gdx.Gdx;
-import com.badlogic.gdx.graphics.Color;                 // ⭐ AJOUT
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
-import com.badlogic.gdx.graphics.g2d.GlyphLayout;      // (déjà importé en bas dans ton code, à garder)
+import com.badlogic.gdx.graphics.g2d.GlyphLayout;
 import com.badlogic.gdx.maps.MapLayer;
 import com.badlogic.gdx.maps.MapObject;
 import com.badlogic.gdx.maps.MapObjects;
@@ -28,7 +28,7 @@ import com.popoline.globalGraphic.render.OfficeRender;
 import com.popoline.globalGraphic.render.PlayerRender;
 import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.g2d.GlyphLayout;
-import com.badlogic.gdx.utils.Align;                    // ⭐ AJOUT
+import com.badlogic.gdx.utils.Align;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -111,12 +111,12 @@ public class GdxOfficeRender extends OfficeRender {
 
         // Chargement du player & rendu
         batch = new SpriteBatch();
-        font = new BitmapFont();                               // police par défaut
-        layout = new GlyphLayout();                            // ⭐ pour mesurer / wrap le texte
+        font = new BitmapFont();
+        layout = new GlyphLayout();
 
-        // ⭐ Création d'une petite texture unie qui servira de fond de boîte de dialogue
+
         Pixmap pm = new Pixmap(1, 1, Pixmap.Format.RGBA8888);
-        pm.setColor(0f, 0f, 0f, 0.7f); // noir avec ~70% d'opacité
+        pm.setColor(0f, 0f, 0f, 0.7f);
         pm.fill();
         dialogBg = new Texture(pm);
         pm.dispose();

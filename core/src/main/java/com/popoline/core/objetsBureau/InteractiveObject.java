@@ -13,13 +13,13 @@ public abstract class InteractiveObject {
         System.out.println(message);
     }
 
-    // distance d’interaction (tu peux ajuster 48 → 32/64)
+
     public boolean isPlayerClose(float playerX, float playerY) {
         float distance = 16f;
         return Math.abs(playerX - x) < distance && Math.abs(playerY - y) < distance;
     }
 
-    // ⬇⬇⬇ nouveau : pour pouvoir afficher le texte en jeu
+
     public String getMessage() {
         return message;
     }
