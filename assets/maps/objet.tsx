@@ -109,10 +109,10 @@
    <object id="1" x="5" y="3" width="15" height="38"/>
   </objectgroup>
  </tile>
- <tile id="32">
-  <image source="C:/Users/adria/Pictures/pixil-frame-0_2.png" width="256" height="144"/>
+ <tile id="32" type="Bureauboss">
+  <image source="objets/bureauboss.png" width="256" height="144"/>
  </tile>
- <tile id="33">
-  <image source="C:/Users/adria/Pictures/sexy canap.png" width="100" height="100"/>
+ <tile id="33" type="Sexycanap">
+  <image source="objets/sexy canap.png" width="100" height="100"/>
  </tile>
 </tileset>

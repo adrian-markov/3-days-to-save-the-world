@@ -3,10 +3,11 @@
         "height": 4300,
         "width": 2
     },
-    "activeFile": "objet.tsx",
+    "activeFile": "mapsbureau.tmx",
     "expandedProjectPaths": [
         "."
     ],
+    "file.lastUsedOpenFilter": "Tous les Fichiers (*)",
     "fileStates": {
         "Bureau1.tsx": {
             "dynamicWrapping": false,
@@ -51,8 +52,8 @@
             "scale": 3,
             "selectedLayer": 2,
             "viewCenter": {
-                "x": 1153,
-                "y": 175
+                "x": 985.8333333333333,
+                "y": 119.83333333333334
             }
         },
         "objet.tsx": {
@@ -72,7 +73,7 @@
         }
     },
     "last.externalTilesetPath": "//wsl.localhost/Ubuntu/home/adria/T-JAV-501-PAR_21/assets/maps",
-    "last.imagePath": "C:/Users/adria/Pictures",
+    "last.imagePath": "//wsl.localhost/Ubuntu/home/adria/T-JAV-501-PAR_21/assets/maps/objets",
     "map.fixedSize": true,
     "map.height": 16,
     "map.lastUsedFormat": "tmx",
@@ -89,8 +90,8 @@
     "property.type": "object",
     "recentFiles": [
         "Tileset.tsx",
-        "mapsbureau.tmx",
         "objet.tsx",
+        "mapsbureau.tmx",
         "Bureau1.tsx",
         "bureau.tsx",
         "bureau directeur.tsx",

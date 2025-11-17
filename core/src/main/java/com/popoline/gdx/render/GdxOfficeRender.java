@@ -94,6 +94,8 @@ public class GdxOfficeRender extends OfficeRender {
         texturesObjects.put("Hotte", new Texture(Gdx.files.internal("maps/objets/hotte.png")));
         texturesObjects.put("Etagere", new Texture(Gdx.files.internal("maps/objets/etagere.png")));
         texturesObjects.put("Flower2", new Texture(Gdx.files.internal("maps/objets/flower2.png")));
+        texturesObjects.put("Bureauboss", new Texture(Gdx.files.internal("maps/objets/bureauboss.png")));
+        texturesObjects.put("Sexycanap", new Texture(Gdx.files.internal("maps/objets/sexy canap.png")));
 
 
         // Configuration de la camera
