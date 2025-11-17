@@ -7,38 +7,43 @@ public class Player {
     private float speed = 100;
     private boolean facingRight = true;
     private boolean moving = false;
+
     public Player(float startX, float startY) {
         this.x = startX;
         this.y = startY;
     }
 
     public void move(boolean left, boolean right, boolean up, boolean down, float delta) {
-            moving = false;
-            if (left) {
-                x -= speed * delta;
-                facingRight = false;
-                moving = true;
-            }
-            if (right) {
-                x += speed * delta;
-                facingRight = true;
-                moving = true;
-            }
-            if (up) {
-                y += speed * delta;
-                moving = true;
-            }
-            if (down) {
-                y -= speed * delta;
-                moving = true;
-            }
-    }
-
-    public void interact(InteractiveObject objet, boolean buttonEIsClick){
-        if(objet.isPlayerClose(x,y) && buttonEIsClick){
-            objet.interaction();
+        moving = false;
+        if (left) {
+            x -= speed * delta;
+            facingRight = false;
+            moving = true;
+        }
+        if (right) {
+            x += speed * delta;
+            facingRight = true;
+            moving = true;
+        }
+        if (up) {
+            y += speed * delta;
+            moving = true;
+        }
+        if (down) {
+            y -= speed * delta;
+            moving = true;
         }
     }
+
+    // ⬇⬇⬇ ICI le changement important
+    public boolean interact(InteractiveObject objet, boolean buttonEIsClick){
+        if (objet.isPlayerClose(x, y) && buttonEIsClick) {
+            objet.interaction();      // console
+            return true;              // interaction réussie
+        }
+        return false;
+    }
+
     public float getX() {
         return x;
     }

@@ -1,21 +1,21 @@
 package com.popoline.gdx.render;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.graphics.Color;                 // ⭐ AJOUT
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.graphics.g2d.BitmapFont;
+import com.badlogic.gdx.graphics.g2d.GlyphLayout;      // (déjà importé en bas dans ton code, à garder)
 import com.badlogic.gdx.maps.MapLayer;
 import com.badlogic.gdx.maps.MapObject;
 import com.badlogic.gdx.maps.MapObjects;
 import com.badlogic.gdx.maps.objects.RectangleMapObject;
 import com.badlogic.gdx.maps.tiled.TiledMap;
-import com.badlogic.gdx.maps.tiled.TiledMapTileLayer;
 import com.badlogic.gdx.maps.tiled.TmxMapLoader;
 import com.badlogic.gdx.maps.tiled.objects.TiledMapTileMapObject;
 import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
-import com.badlogic.gdx.math.Intersector;
 import com.badlogic.gdx.math.MathUtils;
-
 import com.badlogic.gdx.math.Rectangle;
 import com.popoline.core.Office;
 import com.popoline.core.objetsBureau.CoffeeMachine;
@@ -26,6 +26,9 @@ import com.popoline.core.personnage.Player;
 import com.popoline.gdx.input.GdxInputController;
 import com.popoline.globalGraphic.render.OfficeRender;
 import com.popoline.globalGraphic.render.PlayerRender;
+import com.badlogic.gdx.graphics.Pixmap;
+import com.badlogic.gdx.graphics.g2d.GlyphLayout;
+import com.badlogic.gdx.utils.Align;                    // ⭐ AJOUT
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -41,7 +44,9 @@ public class GdxOfficeRender extends OfficeRender {
     private PlayerRender playerRenderer;
     private SpriteBatch batch;
     private Office world;
-
+    private BitmapFont font;
+    private GlyphLayout layout;     // pour mesurer le texte
+    private Texture dialogBg;       // texture de fond de la boîte de dialogue
 
     private int mapWidthInTiles;
     private int mapHeightInTiles;
@@ -53,8 +58,9 @@ public class GdxOfficeRender extends OfficeRender {
     public GdxOfficeRender() {
         createOffice();
     }
+
     @Override
-    public void createOffice(){
+    public void createOffice() {
         // Chargement de la map
         try {
             map = new TmxMapLoader().load("maps/mapsbureau.tmx");
@@ -62,6 +68,7 @@ public class GdxOfficeRender extends OfficeRender {
             System.err.println("Error loading TmxMapLoader.");
             e.printStackTrace();
         }
+
         renderer = new OrthogonalTiledMapRenderer(map, 1f);
         mapWidthInTiles = map.getProperties().get("width", Integer.class);
         mapHeightInTiles = map.getProperties().get("height", Integer.class);
@@ -71,7 +78,7 @@ public class GdxOfficeRender extends OfficeRender {
         mapPixelWidth = mapWidthInTiles * tileWidth;
         mapPixelHeight = mapHeightInTiles * tileHeight;
 
-        // Configuration des objets
+        // Configuration des objets (textures)
         texturesObjects = new HashMap<>();
         texturesObjects.put("CoffeeMachine", new Texture(Gdx.files.internal("maps/objets/coffee machine.png")));
         texturesObjects.put("Desk", new Texture(Gdx.files.internal("maps/objets/desk.png")));
@@ -97,25 +104,52 @@ public class GdxOfficeRender extends OfficeRender {
         texturesObjects.put("Bureauboss", new Texture(Gdx.files.internal("maps/objets/bureauboss.png")));
         texturesObjects.put("Sexycanap", new Texture(Gdx.files.internal("maps/objets/sexy canap.png")));
 
-
-        // Configuration de la camera
+        // Configuration de la caméra
         camera = new OrthographicCamera();
-        camera.setToOrtho(false, Gdx.graphics.getWidth(), Gdx.graphics.getHeight() );
+        camera.setToOrtho(false, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
         camera.update();
 
-        // Chargement du player
+        // Chargement du player & rendu
         batch = new SpriteBatch();
+        font = new BitmapFont();                               // police par défaut
+        layout = new GlyphLayout();                            // ⭐ pour mesurer / wrap le texte
 
+        // ⭐ Création d'une petite texture unie qui servira de fond de boîte de dialogue
+        Pixmap pm = new Pixmap(1, 1, Pixmap.Format.RGBA8888);
+        pm.setColor(0f, 0f, 0f, 0.7f); // noir avec ~70% d'opacité
+        pm.fill();
+        dialogBg = new Texture(pm);
+        pm.dispose();
 
-        //Ajouter dans une liste d'objets interactive nos objets du jeu
+        // ➜ Ajouter dans une liste d'objets interactifs nos objets du jeu
         List<InteractiveObject> objetsInteractifs = new ArrayList<>();
         MapLayer objectLayer = map.getLayers().get("objets");
+
         if (objectLayer != null) {
             for (MapObject obj : objectLayer.getObjects()) {
+
+                if (!(obj instanceof TiledMapTileMapObject)) {
+                    continue; // on ne gère que les objets basés sur des tiles
+                }
+
+                TiledMapTileMapObject tileObj = (TiledMapTileMapObject) obj;
+
+                // 1) Essayer de lire le type sur l'objet
                 String type = obj.getProperties().get("type", String.class);
-                Float x = obj.getProperties().get("x", Float.class);
-                Float y = obj.getProperties().get("y", Float.class);
-                if (type == null) continue;
+                // 2) Si null, essayer sur le tile (comme pour le rendu)
+                if (type == null) {
+                    type = tileObj.getTile().getProperties().get("type", String.class);
+                }
+
+                float x = tileObj.getX();
+                float y = tileObj.getY();
+
+                System.out.println("Création objet interactif : type=" + type + " x=" + x + " y=" + y);
+
+                if (type == null) {
+                    continue;
+                }
+
                 switch (type) {
                     case "CoffeeMachine":
                         objetsInteractifs.add(new CoffeeMachine(x, y));
@@ -125,15 +159,21 @@ public class GdxOfficeRender extends OfficeRender {
                         break;
                     case "Eau":
                         objetsInteractifs.add(new Fontaine(x, y));
+                        break;
+                    default:
+                        System.out.println("Type interactif non géré : " + type);
+                        break;
                 }
             }
         }
+
+        System.out.println("Nombre d'objets interactifs : " + objetsInteractifs.size());
+
         // Monde du jeu
         world = new Office(new GdxInputController(), objetsInteractifs);
         player = world.getPlayer();
         playerRenderer = new GdxPlayerRender(player);
-    };
-
+    }
 
     @Override
     public void resize(int width, int height) {
@@ -146,9 +186,18 @@ public class GdxOfficeRender extends OfficeRender {
     @Override
     public void render(float delta) {
         world.update(delta);
-        // Deplacement de la camera pour suivre le joueur
-        camera.position.x = MathUtils.clamp(player.getX() + playerRenderer.getWidth() / 2f, camera.viewportWidth / 2, mapPixelWidth - camera.viewportWidth / 2);
-        camera.position.y = MathUtils.clamp(player.getY() + playerRenderer.getHeight() / 2f, camera.viewportHeight / 2, mapPixelHeight - camera.viewportHeight / 2);
+
+        // Déplacement de la caméra pour suivre le joueur
+        camera.position.x = MathUtils.clamp(
+            player.getX() + playerRenderer.getWidth() / 2f,
+            camera.viewportWidth / 2,
+            mapPixelWidth - camera.viewportWidth / 2
+        );
+        camera.position.y = MathUtils.clamp(
+            player.getY() + playerRenderer.getHeight() / 2f,
+            camera.viewportHeight / 2,
+            mapPixelHeight - camera.viewportHeight / 2
+        );
         camera.update();
 
         // Dessiner la map
@@ -158,10 +207,43 @@ public class GdxOfficeRender extends OfficeRender {
         // Dessiner les objets dans la map
         drawObjects();
 
-        // Dessiner le joueur
+        // Dessiner le joueur + la boîte de dialogue
         batch.setProjectionMatrix(camera.combined);
         batch.begin();
+
         playerRenderer.render(batch, delta);
+
+        // ⭐ AFFICHAGE DE LA BOÎTE DE DIALOGUE D’INTERACTION
+        if (world.getInteractionTimer() > 0f) {
+            String msg = world.getInteractionMessage();
+            if (msg != null && !msg.isEmpty()) {
+
+                // largeur max disponible (marges à gauche/droite)
+                float margin = 20f;
+                float padding = 10f;
+                float maxTextWidth = camera.viewportWidth - margin * 2f;
+
+                // calcul de la taille réelle du texte (avec wrap si nécessaire)
+                layout.setText(font, msg, Color.WHITE, maxTextWidth, Align.left, true);
+                float boxWidth = layout.width + padding * 2f;
+                float boxHeight = layout.height + padding * 2f;
+
+                // position de la boîte : centrée horizontalement, en bas de l'écran
+                float boxX = camera.position.x - camera.viewportWidth / 2f + (camera.viewportWidth - boxWidth) / 2f;
+                float boxY = camera.position.y - camera.viewportHeight / 2f + margin;
+
+                // dessiner le fond semi-transparent
+                batch.setColor(1f, 1f, 1f, 1f);
+                batch.draw(dialogBg, boxX, boxY, boxWidth, boxHeight);
+
+                // dessiner le texte
+                font.setColor(Color.WHITE);
+                font.draw(batch, layout,
+                    boxX + padding,
+                    boxY + boxHeight - padding); // texte en haut de la boîte
+            }
+        }
+
         batch.end();
     }
 
@@ -172,8 +254,10 @@ public class GdxOfficeRender extends OfficeRender {
             System.out.println("⚠️ Calque 'objets' introuvable !");
             return;
         }
+
         batch.setProjectionMatrix(camera.combined);
         batch.begin();
+
         for (MapObject obj : objectLayer.getObjects()) {
             // Si c’est un TiledMapTileMapObject, on dessine sa texture
             if (obj instanceof TiledMapTileMapObject) {
@@ -182,25 +266,26 @@ public class GdxOfficeRender extends OfficeRender {
                 Texture texture = texturesObjects.get(type);
                 float x = tileObj.getX();
                 float y = tileObj.getY();
-                float width = tileObj.getProperties().containsKey("width") ?
-                    tileObj.getProperties().get("width", Float.class) :
-                    tileWidth; // fallback si non défini
-                float height = tileObj.getProperties().containsKey("height") ?
-                    tileObj.getProperties().get("height", Float.class) :
-                    tileHeight;
+                float width = tileObj.getProperties().containsKey("width")
+                    ? tileObj.getProperties().get("width", Float.class)
+                    : tileWidth; // fallback si non défini
+                float height = tileObj.getProperties().containsKey("height")
+                    ? tileObj.getProperties().get("height", Float.class)
+                    : tileHeight;
 
                 if (texture != null) {
                     batch.draw(texture, x, y, width, height);
                 } else {
                     System.out.println("⚠️ Pas de texture pour le type : " + type);
                 }
+
                 // Et on récupère les rectangles de collision du tile (dans le tileset)
                 MapObjects collisions = tileObj.getTile().getObjects();
                 for (MapObject subObj : collisions) {
                     if (subObj instanceof RectangleMapObject) {
                         Rectangle rect = ((RectangleMapObject) subObj).getRectangle();
                         // On ajuste la position du rectangle au placement du tile
-                        rect = new Rectangle(rect.x + x,rect.y + y,rect.width,rect.height);
+                        rect = new Rectangle(rect.x + x, rect.y + y, rect.width, rect.height);
                         world.addCollision(rect.x, rect.y, rect.width, rect.height);
                     }
                 }
@@ -216,6 +301,8 @@ public class GdxOfficeRender extends OfficeRender {
         renderer.dispose();
         batch.dispose();
         playerRenderer.dispose();
+        font.dispose();
+        if (dialogBg != null) dialogBg.dispose();         // ⭐ AJOUT
         for (Texture texture : texturesObjects.values()) texture.dispose();
     }
 
