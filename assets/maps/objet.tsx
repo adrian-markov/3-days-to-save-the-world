@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<tileset version="1.10" tiledversion="1.11.2" name="objet" tilewidth="256" tileheight="144" tilecount="22" columns="0">
+<tileset version="1.10" tiledversion="1.11.2" name="objet" tilewidth="256" tileheight="144" tilecount="23" columns="0">
  <grid orientation="orthogonal" width="1" height="1"/>
  <tile id="1" type="Desk">
   <image source="objets/desk.png" width="52" height="35"/>
@@ -114,5 +114,11 @@
  </tile>
  <tile id="33" type="Sexycanap">
   <image source="objets/sexy canap.png" width="100" height="100"/>
+ </tile>
+ <tile id="34">
+  <image source="objets/table ronde.png" width="64" height="29"/>
+  <objectgroup draworder="index" id="2">
+   <object id="1" x="5" y="0" width="54" height="29"/>
+  </objectgroup>
  </tile>
 </tileset>
