@@ -22,10 +22,10 @@ public class GdxMenuRender extends MenuRender {
     }
 
     @Override
-    public void afficherMenu() {
+    public void afficherMenu(float widthScreen, float heightScreen) {
         shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
         shapeRenderer.setColor(Color.LIGHT_GRAY);
-        shapeRenderer.rect(80, 200, 200, 60);
+        shapeRenderer.rect(0, heightScreen-60, widthScreen,heightScreen/6);
         shapeRenderer.end();
         batch.begin();
         font.draw(batch, "Jour: " + dayManager.getDay(), 100, 230);

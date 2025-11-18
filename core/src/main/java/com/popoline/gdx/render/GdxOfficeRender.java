@@ -261,7 +261,7 @@ public class GdxOfficeRender extends OfficeRender {
 
         batch.end();
         //Dessiner le menu
-        menuRender.afficherMenu();
+        menuRender.afficherMenu(Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
     }
 
     @Override
