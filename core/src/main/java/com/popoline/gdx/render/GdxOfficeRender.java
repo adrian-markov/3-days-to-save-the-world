@@ -19,6 +19,7 @@ import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Rectangle;
 
 import com.popoline.core.Office;
+import com.popoline.core.ScoreSystem;
 import com.popoline.core.miniJeux.DayManager;
 import com.popoline.core.objetsBureau.CoffeeMachine;
 import com.popoline.core.objetsBureau.Fontaine;
@@ -54,6 +55,7 @@ public class GdxOfficeRender extends OfficeRender {
     private Texture dialogBg;       // texture de fond de la boîte de dialogue
     private MenuRender menuRender;
     private DayManager dayManager;
+    private ScoreSystem  scoreSystem;
 
     private int mapWidthInTiles;
     private int mapHeightInTiles;
@@ -182,8 +184,8 @@ public class GdxOfficeRender extends OfficeRender {
         player = world.getPlayer();
         playerRenderer = new GdxPlayerRender(player);
         dayManager = new DayManager();
-        menuRender = new GdxMenuRender(font, batch, dayManager);
-
+        scoreSystem = new ScoreSystem();
+        menuRender = new GdxMenuRender(batch, dayManager, camera);
     }
 
     @Override
@@ -261,7 +263,7 @@ public class GdxOfficeRender extends OfficeRender {
 
         batch.end();
         //Dessiner le menu
-        menuRender.afficherMenu(Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+        menuRender.afficherMenu();
     }
 
     @Override

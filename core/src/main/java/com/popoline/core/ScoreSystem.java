@@ -16,4 +16,14 @@ public class ScoreSystem {
             scoreFlemmard+=points;
         }
     }
+
+    public int getScoreGentil() {
+        return scoreGentil;
+    }
+    public int getScoreMechant() {
+        return scoreMechant;
+    }
+    public int getScoreFlemmard() {
+        return scoreFlemmard;
+    }
 }
