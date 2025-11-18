@@ -4,9 +4,7 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import com.badlogic.gdx.graphics.g2d.BitmapFont;
-import com.badlogic.gdx.graphics.g2d.GlyphLayout;
+import com.badlogic.gdx.graphics.g2d.*;
 import com.badlogic.gdx.maps.MapLayer;
 import com.badlogic.gdx.maps.MapObject;
 import com.badlogic.gdx.maps.MapObjects;
@@ -20,12 +18,14 @@ import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Rectangle;
 import com.popoline.core.Office;
+import com.popoline.core.miniJeux.DayManager;
 import com.popoline.core.objetsBureau.CoffeeMachine;
 import com.popoline.core.objetsBureau.Fontaine;
 import com.popoline.core.objetsBureau.InteractiveObject;
 import com.popoline.core.objetsBureau.MonBureau;
 import com.popoline.core.personnage.Player;
 import com.popoline.gdx.input.GdxInputController;
+import com.popoline.globalGraphic.render.MenuRender;
 import com.popoline.globalGraphic.render.OfficeRender;
 import com.popoline.globalGraphic.render.PlayerRender;
 import com.badlogic.gdx.graphics.Pixmap;
@@ -41,6 +41,8 @@ public class GdxOfficeRender extends OfficeRender {
     private OrthogonalTiledMapRenderer renderer;
     private OrthographicCamera camera;
 
+    BitmapFontCache cache;
+
     private HashMap<String, Texture> texturesObjects = new HashMap<>();
     private Player player;
     private PlayerRender playerRenderer;
@@ -49,6 +51,8 @@ public class GdxOfficeRender extends OfficeRender {
     private BitmapFont font;
     private GlyphLayout layout;     // pour mesurer le texte
     private Texture dialogBg;       // texture de fond de la boîte de dialogue
+    private MenuRender menuRender;
+    private DayManager dayManager;
 
     private int mapWidthInTiles;
     private int mapHeightInTiles;
@@ -56,6 +60,8 @@ public class GdxOfficeRender extends OfficeRender {
     private int tileHeight;
     private float mapPixelWidth;
     private float mapPixelHeight;
+
+
 
     public GdxOfficeRender() {
         createOffice();
@@ -79,7 +85,6 @@ public class GdxOfficeRender extends OfficeRender {
 
         mapPixelWidth = mapWidthInTiles * tileWidth;
         mapPixelHeight = mapHeightInTiles * tileHeight;
-
         // Configuration des objets (textures)
         texturesObjects = new HashMap<>();
         texturesObjects.put("CoffeeMachine", new Texture(Gdx.files.internal("maps/objets/coffee machine.png")));
@@ -116,8 +121,7 @@ public class GdxOfficeRender extends OfficeRender {
         batch = new SpriteBatch();
         font = new BitmapFont();
         layout = new GlyphLayout();
-
-
+        //Charegement des écritures
         Pixmap pm = new Pixmap(1, 1, Pixmap.Format.RGBA8888);
         pm.setColor(0f, 0f, 0f, 0.7f);
         pm.fill();
@@ -176,6 +180,7 @@ public class GdxOfficeRender extends OfficeRender {
         world = new Office(new GdxInputController(), objetsInteractifs);
         player = world.getPlayer();
         playerRenderer = new GdxPlayerRender(player);
+        dayManager = new DayManager();
     }
 
     @Override
@@ -209,7 +214,6 @@ public class GdxOfficeRender extends OfficeRender {
         // Dessiner la map
         renderer.setView(camera);
         renderer.render();
-
         // Dessiner les objets dans la map
         drawObjects();
         // Dessiner les colisions des murs
@@ -252,6 +256,11 @@ public class GdxOfficeRender extends OfficeRender {
             }
         }
 
+        batch.end();
+        //Dessiner le menu
+        menuRender = new GdxMenuRender(font, batch ,dayManager);
+        batch.begin();
+        menuRender.afficherMenu();
         batch.end();
     }
 
@@ -334,14 +343,13 @@ public class GdxOfficeRender extends OfficeRender {
         }
     }
 
-
-
     @Override
     public void dispose() {
         map.dispose();
         renderer.dispose();
         batch.dispose();
         playerRenderer.dispose();
+        menuRender.dispose();
         font.dispose();
         if (dialogBg != null) dialogBg.dispose();         // ⭐ AJOUT
         for (Texture texture : texturesObjects.values()) texture.dispose();
