@@ -15,9 +15,18 @@ public class Office {
     private final DayManager dayManager = new DayManager();
     private final List<Rect> collisions;
 
-    // ⬇⬇⬇ pour l’affichage du message en jeu
+    // pour l’affichage du message en jeu
     private String interactionMessage = "";
     private float interactionTimer = 0f; // en secondes
+
+    // --- Missions ---
+
+    private boolean missionCafeActive = false;
+    private boolean missionCafeTerminee = false;
+
+
+    private boolean missionBureauActive = false;
+    private boolean missionBureauTerminee = false;
 
     public Office(InputController input, List<InteractiveObject> objets) {
         this.objects = objets;
@@ -43,42 +52,56 @@ public class Office {
         for (InteractiveObject objet : objects) {
             boolean interacted = player.interact(objet, input.isEPressed());
             if (interacted) {
-                interactionMessage = objet.getMessage();
-                interactionTimer = 2f; // afficher pendant 2 secondes
+
+                interactionMessage = "";
+                interactionTimer = 0f;
+
+
+                objet.interaction(this);
+
+
+                if (interactionMessage == null || interactionMessage.isEmpty()) {
+                    startInteraction(objet.getMessage(), 3f); // 2 secondes
+                }
             }
         }
 
         // collisions
         Rect playerRect = new Rect(player.getX(), player.getY(), 32, 3);
-        for (Rect rect : collisions){
-            if (playerRect.overlaps(rect)){
+        for (Rect rect : collisions) {
+            if (playerRect.overlaps(rect)) {
                 player.setPosition(oldX, oldY);
                 break;
             }
         }
 
-        // décrémenter le timer
+
         if (interactionTimer > 0f) {
             interactionTimer -= delta;
             if (interactionTimer < 0f) interactionTimer = 0f;
         }
     }
 
-    public void addCollision(float x, float y, float width, float height){
+    public void addCollision(float x, float y, float width, float height) {
         collisions.add(new Rect(x, y, width, height));
     }
 
-    public void endDay(){
+    public void endDay() {
         dayManager.passDay();
         dayManager.crashDayMission();
     }
 
     public static class Rect {
         public float x, y, width, height;
-        public Rect(float x, float y, float width, float height){
-            this.x = x; this.y = y; this.width = width; this.height = height;
+
+        public Rect(float x, float y, float width, float height) {
+            this.x = x;
+            this.y = y;
+            this.width = width;
+            this.height = height;
         }
-        public boolean overlaps(Rect other){
+
+        public boolean overlaps(Rect other) {
             return x < other.x + other.width && x + width > other.x &&
                 y < other.y + other.height && y + height > other.y;
         }
@@ -88,7 +111,17 @@ public class Office {
         return player;
     }
 
-    // ⬇⬇⬇ getters pour le rendu
+    // Affichage des messages
+
+    public void startInteraction(String msg) {
+        startInteraction(msg, 3f);
+    }
+
+    public void startInteraction(String msg, float duration) {
+        this.interactionMessage = (msg != null) ? msg : "";
+        this.interactionTimer = duration;
+    }
+
     public String getInteractionMessage() {
         return interactionMessage;
     }
@@ -96,4 +129,40 @@ public class Office {
     public float getInteractionTimer() {
         return interactionTimer;
     }
+
+    // Missions
+
+    public void setMissionCafeActive(boolean active) {
+        this.missionCafeActive = active;
+    }
+
+    public boolean isMissionCafeActive() {
+        return missionCafeActive;
+    }
+
+    public void setMissionCafeTerminee(boolean terminee) {
+        this.missionCafeTerminee = terminee;
+    }
+
+    public boolean isMissionCafeTerminee() {
+        return missionCafeTerminee;
+    }
+
+
+    public void setMissionBureauActive(boolean active) {
+        this.missionBureauActive = active;
+    }
+
+    public boolean isMissionBureauActive() {
+        return missionBureauActive;
+    }
+
+    public void setMissionBureauTerminee(boolean terminee) {
+        this.missionBureauTerminee = terminee;
+    }
+
+    public boolean isMissionBureauTerminee() {
+        return missionBureauTerminee;
+    }
 }
+
