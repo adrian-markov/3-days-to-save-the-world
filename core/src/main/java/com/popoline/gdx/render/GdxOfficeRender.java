@@ -17,6 +17,7 @@ import com.badlogic.gdx.maps.tiled.objects.TiledMapTileMapObject;
 import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Rectangle;
+
 import com.popoline.core.Office;
 import com.popoline.core.miniJeux.DayManager;
 import com.popoline.core.objetsBureau.CoffeeMachine;
@@ -181,6 +182,8 @@ public class GdxOfficeRender extends OfficeRender {
         player = world.getPlayer();
         playerRenderer = new GdxPlayerRender(player);
         dayManager = new DayManager();
+        menuRender = new GdxMenuRender(font, batch, dayManager);
+
     }
 
     @Override
@@ -258,10 +261,7 @@ public class GdxOfficeRender extends OfficeRender {
 
         batch.end();
         //Dessiner le menu
-        menuRender = new GdxMenuRender(font, batch ,dayManager);
-        batch.begin();
         menuRender.afficherMenu();
-        batch.end();
     }
 
     @Override

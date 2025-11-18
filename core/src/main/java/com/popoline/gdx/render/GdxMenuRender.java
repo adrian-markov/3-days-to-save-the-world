@@ -1,44 +1,41 @@
 package com.popoline.gdx.render;
 
 import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
-import com.badlogic.gdx.graphics.g2d.BitmapFontCache;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.popoline.core.miniJeux.DayManager;
 import com.popoline.globalGraphic.render.MenuRender;
 
 public class GdxMenuRender extends MenuRender {
-    private final BitmapFont font;
-    private final BitmapFontCache cache;
-    private final DayManager dayManager;
-    private final Batch batch;
-    private int lastDay = Integer.MIN_VALUE;
+    private  BitmapFont font;
+    private  DayManager dayManager;
+    private  SpriteBatch batch;
+    private ShapeRenderer shapeRenderer;
 
-    public GdxMenuRender(BitmapFont font, Batch batch, DayManager dayManager) {
+    public GdxMenuRender(BitmapFont font, SpriteBatch batch, DayManager dayManager) {
         this.font = font;
         this.batch = batch;
-        this.dayManager = dayManager ;
-        this.cache = font.newFontCache();
+        this.dayManager = dayManager;
+        this.shapeRenderer = new ShapeRenderer();
         font.setColor(Color.BLACK);
-        updateCacheIfNeeded();
     }
 
     @Override
     public void afficherMenu() {
-        updateCacheIfNeeded();
-        cache.draw(batch);
-    }
-
-    private void updateCacheIfNeeded() {
-        int day = dayManager.getDay();
-        if (day != lastDay) {
-            lastDay = day;
-            cache.clear();
-            cache.setText("Jour: " + day, 100, 230);
-        }
+        shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
+        shapeRenderer.setColor(Color.LIGHT_GRAY);
+        shapeRenderer.rect(80, 200, 200, 60);
+        shapeRenderer.end();
+        batch.begin();
+        font.draw(batch, "Jour: " + dayManager.getDay(), 100, 230);
+        batch.end();
     }
 
     @Override
     public void dispose() {
+        batch.dispose();
+        font.dispose();
+        shapeRenderer.dispose();
     }
 }
