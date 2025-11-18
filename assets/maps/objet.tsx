@@ -115,8 +115,8 @@
  <tile id="33" type="Sexycanap">
   <image source="objets/sexy canap.png" width="100" height="100"/>
  </tile>
- <tile id="34">
-  <image source="objets/table ronde.png" width="64" height="29"/>
+ <tile id="34" type="TableRonde">
+  <image source="objets/tableRonde.png" width="64" height="29"/>
   <objectgroup draworder="index" id="2">
    <object id="1" x="5" y="0" width="54" height="29"/>
   </objectgroup>

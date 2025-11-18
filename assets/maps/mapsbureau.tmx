@@ -74,7 +74,7 @@
   <object id="140" gid="2147483827" x="90" y="203.333" width="64" height="29"/>
   <object id="141" gid="178" x="59.4167" y="123.167" width="100" height="100"/>
   <object id="142" gid="178" x="-2.75" y="123.833" width="100" height="100"/>
-  <object id="144" gid="162" x="148.5" y="70" width="74" height="75.5"/>
+  <object id="144" gid="162" x="152.5" y="47.125" width="70" height="52.625"/>
  </objectgroup>
  <layer id="3" name="foreground" width="81" height="15">
   <data encoding="base64" compression="zlib">
