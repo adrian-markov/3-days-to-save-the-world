@@ -12,6 +12,8 @@ import com.badlogic.gdx.maps.MapObject;
 import com.badlogic.gdx.maps.MapObjects;
 import com.badlogic.gdx.maps.objects.RectangleMapObject;
 import com.badlogic.gdx.maps.tiled.TiledMap;
+import com.badlogic.gdx.maps.tiled.TiledMapTile;
+import com.badlogic.gdx.maps.tiled.TiledMapTileLayer;
 import com.badlogic.gdx.maps.tiled.TmxMapLoader;
 import com.badlogic.gdx.maps.tiled.objects.TiledMapTileMapObject;
 import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
@@ -207,6 +209,8 @@ public class GdxOfficeRender extends OfficeRender {
 
         // Dessiner les objets dans la map
         drawObjects();
+        // Dessiner les colisions des murs
+        createCollisionWall();
 
         // Dessiner le joueur + la boîte de dialogue
         batch.setProjectionMatrix(camera.combined);
@@ -295,6 +299,39 @@ public class GdxOfficeRender extends OfficeRender {
 
         batch.end();
     }
+
+    public void createCollisionWall() {
+        TiledMapTileLayer wallLayer = (TiledMapTileLayer) map.getLayers().get("ground");
+
+        int width = wallLayer.getWidth();
+        int height = wallLayer.getHeight();
+
+        for (int x = 0; x < width; x++) {
+            for (int y = 0; y < height; y++) {
+                TiledMapTileLayer.Cell cell = wallLayer.getCell(x, y);
+                if (cell == null) continue;
+                TiledMapTile tile = cell.getTile();
+                if (tile == null) continue;
+                MapObjects collisions = tile.getObjects();
+                for (MapObject subWall : collisions) {
+                    if (subWall instanceof RectangleMapObject) {
+                        Rectangle rect = ((RectangleMapObject) subWall).getRectangle();
+                        float tileX = x * wallLayer.getTileWidth();
+                        float tileY = y * wallLayer.getTileHeight();
+                        Rectangle worldRect = new Rectangle(
+                            rect.x + tileX,
+                            rect.y + tileY,
+                            rect.width,
+                            rect.height
+                        );
+                        world.addCollision(worldRect.x, worldRect.y, worldRect.width, worldRect.height);
+                    }
+                }
+            }
+        }
+    }
+
+
 
     @Override
     public void dispose() {

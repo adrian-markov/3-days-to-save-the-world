@@ -111,9 +111,18 @@
  </tile>
  <tile id="32" type="Bureauboss">
   <image source="objets/bureauboss.png" width="256" height="144"/>
+  <objectgroup draworder="index" id="2">
+   <object id="1" x="95" y="66.4545" width="66" height="26.5455"/>
+   <object id="6" x="129.273" y="55.0909" width="30.5455" height="32.7273">
+    <ellipse/>
+   </object>
+  </objectgroup>
  </tile>
  <tile id="33" type="Sexycanap">
   <image source="objets/sexy canap.png" width="100" height="100"/>
+  <objectgroup draworder="index" id="2">
+   <object id="1" x="34" y="39" width="49" height="31"/>
+  </objectgroup>
  </tile>
  <tile id="34" type="TableRonde">
   <image source="objets/tableRonde.png" width="64" height="29"/>

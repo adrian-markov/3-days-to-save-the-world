@@ -7,7 +7,7 @@
  <tileset firstgid="252" source="entree.tsx"/>
  <layer id="2" name="ground" width="81" height="15">
   <data encoding="base64" compression="zlib">
-   eJztlkEKgCAQRWf0/heqixQFnSSqgRYSocLMhOFfPFwo/8tDRSYivjle4AyhMG+FV4/kLgakmT063C5m5QiHeuBQfw5jwtNfLBAq1ljg1SO5qwG7AtnD+AFePVa5cGjrMHIZOIRDj9wabzkG+i/icDKgV4dk6BB3Ge9hC7n428BhC7knbPSHlg==
+   eJztllEKgCAQRFe9/4XqIkVBJ4lK6EMiVNjZMJyPhx/KjDxUdCLibo4XXAZfmEdh1RNzFwBpZo8Ot4tZOdKhHjrUn8OQ8PQXCviKNQisemLuCmBXEPcwfoBVDyqXDrEOgytDh3RokVvjLccg/2UC0atDATrkXeZ72EIu/zZ02ELuCWuCiUI=
   </data>
  </layer>
  <layer id="1" name="background" width="81" height="15">

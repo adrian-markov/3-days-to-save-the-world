@@ -49,7 +49,7 @@ public class Office {
         }
 
         // collisions
-        Rect playerRect = new Rect(player.getX(), player.getY(), 32, 3);
+        Rect playerRect = new Rect(player.getX(), player.getY(), 20, 3);
         for (Rect rect : collisions){
             if (playerRect.overlaps(rect)){
                 player.setPosition(oldX, oldY);
