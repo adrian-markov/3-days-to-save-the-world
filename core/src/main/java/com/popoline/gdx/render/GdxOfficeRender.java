@@ -189,7 +189,10 @@ public class GdxOfficeRender extends OfficeRender {
     @Override
     public void render(float delta) {
         world.update(delta);
-
+        //Fait en sorte que le perso ne sorte pas de l'écran
+        float clampedX = MathUtils.clamp(player.getX(), 0, mapPixelWidth - playerRenderer.getWidth());
+        float clampedY = MathUtils.clamp(player.getY(), 0, mapPixelHeight - playerRenderer.getHeight());
+        player.setPosition(clampedX, clampedY);
         // Déplacement de la caméra pour suivre le joueur
         camera.position.x = MathUtils.clamp(
             player.getX() + playerRenderer.getWidth() / 2f,
