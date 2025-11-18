@@ -1,6 +1,7 @@
 package com.popoline.core.objetsBureau;
 
 import com.popoline.core.Office;
+import com.popoline.core.Tuto;
 
 public class Rick extends InteractiveObject {
 
@@ -12,14 +13,16 @@ public class Rick extends InteractiveObject {
     @Override
     public void interaction(Office world) {
 
-        boolean cafeActive   = world.isMissionCafeActive();
-        boolean cafeDone     = world.isMissionCafeTerminee();
-        boolean bureauActif  = world.isMissionBureauActive();
-        boolean bureauDone   = world.isMissionBureauTerminee();
+        Tuto tuto = world.getTuto();
+
+        boolean cafeActive   = tuto.isMissionCafeActive();
+        boolean cafeDone     = tuto.isMissionCafeTerminee();
+        boolean bureauActif  = tuto.isMissionBureauActive();
+        boolean bureauDone   = tuto.isMissionBureauTerminee();
 
         // 1) Aucune mission du café encore donnée
         if (!cafeActive && !cafeDone) {
-            world.setMissionCafeActive(true);
+            tuto.setMissionCafeActive(true);
             world.startInteraction(
                 "Yo, j'ai une mission pour toi : va prendre un café à la machine, puis reviens me voir."
             );
@@ -34,7 +37,7 @@ public class Rick extends InteractiveObject {
 
         // 3) Café terminé, mission bureau pas encore donnée
         if (cafeDone && !bureauActif && !bureauDone) {
-            world.setMissionBureauActive(true);
+            tuto.setMissionBureauActive(true);
             world.startInteraction(
                 "Nice, merci pour le café ! Maintenant, va à ton bureau et personnalise-le un peu. " +
                     "Ajoute ta touche perso."
@@ -58,4 +61,5 @@ public class Rick extends InteractiveObject {
         world.startInteraction(message);
     }
 }
+
 

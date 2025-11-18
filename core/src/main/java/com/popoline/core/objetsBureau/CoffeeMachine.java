@@ -1,6 +1,7 @@
 package com.popoline.core.objetsBureau;
 
 import com.popoline.core.Office;
+import com.popoline.core.Tuto;
 
 public class CoffeeMachine extends InteractiveObject {
 
@@ -11,19 +12,25 @@ public class CoffeeMachine extends InteractiveObject {
 
     @Override
     public void interaction(Office world) {
-        if (world.isMissionCafeActive() && !world.isMissionCafeTerminee()) {
 
-            world.setMissionCafeTerminee(true);
+        Tuto tuto = world.getTuto();
+
+        // Mission café en cours, pas encore validée
+        if (tuto.isMissionCafeActive() && !tuto.isMissionCafeTerminee()) {
+            tuto.setMissionCafeTerminee(true);
             world.startInteraction("Tu prends un bon café bien chaud. Retourne voir Rick !");
+            return;
         }
 
-        else if (world.isMissionCafeTerminee()) {
-            world.startInteraction("Tu as déjà ton café, pas besoin d'en reprendre tout de suite.");
+        // Mission café déjà terminée
+        if (tuto.isMissionCafeTerminee()) {
+            world.startInteraction("Tu as déjà ton café, ça suffit pour l'instant.");
+            return;
         }
-        // Aucune mission en cours :
-        else {
-            world.startInteraction(message); // "Une machine à café toute simple."
-        }
+
+        // Pas de mission liée au café
+        world.startInteraction(message);
     }
 }
+
 

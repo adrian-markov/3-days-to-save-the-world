@@ -15,24 +15,19 @@ public class Office {
     private final DayManager dayManager = new DayManager();
     private final List<Rect> collisions;
 
+    // Tuto / missions
+    private final Tuto tuto;
+
     // pour l’affichage du message en jeu
     private String interactionMessage = "";
     private float interactionTimer = 0f; // en secondes
-
-    // --- Missions ---
-
-    private boolean missionCafeActive = false;
-    private boolean missionCafeTerminee = false;
-
-
-    private boolean missionBureauActive = false;
-    private boolean missionBureauTerminee = false;
 
     public Office(InputController input, List<InteractiveObject> objets) {
         this.objects = objets;
         this.input = input;
         this.player = new Player(16, 40);
         this.collisions = new ArrayList<>();
+        this.tuto = new Tuto();      // ✅ gestion des missions déportée ici
     }
 
     public void update(float delta) {
@@ -52,16 +47,17 @@ public class Office {
         for (InteractiveObject objet : objects) {
             boolean interacted = player.interact(objet, input.isEPressed());
             if (interacted) {
-
+                // reset de l'ancien message
                 interactionMessage = "";
                 interactionTimer = 0f;
 
-
+                // on laisse l'objet gérer l'interaction avec accès au monde
                 objet.interaction(this);
 
-
+                // fallback : si l'objet n'a pas défini de message via startInteraction(),
+                // on garde l'ancien comportement qui affiche getMessage()
                 if (interactionMessage == null || interactionMessage.isEmpty()) {
-                    startInteraction(objet.getMessage(), 3f); // 2 secondes
+                    startInteraction(objet.getMessage()); // utilise la durée par défaut
                 }
             }
         }
@@ -75,7 +71,7 @@ public class Office {
             }
         }
 
-
+        // décrémenter le timer d'affichage du message
         if (interactionTimer > 0f) {
             interactionTimer -= delta;
             if (interactionTimer < 0f) interactionTimer = 0f;
@@ -95,10 +91,7 @@ public class Office {
         public float x, y, width, height;
 
         public Rect(float x, float y, float width, float height) {
-            this.x = x;
-            this.y = y;
-            this.width = width;
-            this.height = height;
+            this.x = x; this.y = y; this.width = width; this.height = height;
         }
 
         public boolean overlaps(Rect other) {
@@ -111,10 +104,11 @@ public class Office {
         return player;
     }
 
-    // Affichage des messages
+    // --- API pour l'affichage des messages d'interaction ---
 
     public void startInteraction(String msg) {
-        startInteraction(msg, 3f);
+        // tu peux changer ici la durée par défaut
+        startInteraction(msg, 4f); // ex: 4 secondes
     }
 
     public void startInteraction(String msg, float duration) {
@@ -130,39 +124,8 @@ public class Office {
         return interactionTimer;
     }
 
-    // Missions
-
-    public void setMissionCafeActive(boolean active) {
-        this.missionCafeActive = active;
-    }
-
-    public boolean isMissionCafeActive() {
-        return missionCafeActive;
-    }
-
-    public void setMissionCafeTerminee(boolean terminee) {
-        this.missionCafeTerminee = terminee;
-    }
-
-    public boolean isMissionCafeTerminee() {
-        return missionCafeTerminee;
-    }
-
-
-    public void setMissionBureauActive(boolean active) {
-        this.missionBureauActive = active;
-    }
-
-    public boolean isMissionBureauActive() {
-        return missionBureauActive;
-    }
-
-    public void setMissionBureauTerminee(boolean terminee) {
-        this.missionBureauTerminee = terminee;
-    }
-
-    public boolean isMissionBureauTerminee() {
-        return missionBureauTerminee;
+    // --- Accès au tuto / missions ---
+    public Tuto getTuto() {
+        return tuto;
     }
 }
-
