@@ -9,14 +9,14 @@ import java.util.List;
 public class SnakeGame {
 
     private int gridWidth, gridHeight;
-    private List<int[]> snake; // chaque int[] = {x, y} d'une partie du serpent
-    private int[] food;        // {x, y}
+    private List<int[]> snake;
+    private int[] food;
     private Direction direction = Direction.RIGHT;
     private boolean growing = false;
     private int level = 1;
     private int applesEaten = 0;
     private float moveTimer = 0f;
-    private float moveDelay = 0.5f; // vitesse initiale (séc/step)
+    private float moveDelay = 0.5f;
     private boolean gameOver = false;
     private boolean won = false;
 
@@ -97,11 +97,11 @@ public class SnakeGame {
         if (newX == food[0] && newY == food[1]) {
             growing = true;
             applesEaten++;
-            if (applesEaten >= 5) { // 5 pommes = niveau supérieur
+            if (applesEaten >= 5) {
                 level++;
                 applesEaten = 0;
-                moveDelay *= 0.9f; // accélérer serpent
-                if (level > 3) {   // après niveau 3 = victoire
+                moveDelay *= 0.9f;
+                if (level > 3) {
                     won = true;
                 }
             }
@@ -120,7 +120,7 @@ public class SnakeGame {
             (this.direction == Direction.DOWN && newDir == Direction.UP) ||
             (this.direction == Direction.LEFT && newDir == Direction.RIGHT) ||
             (this.direction == Direction.RIGHT && newDir == Direction.LEFT)) {
-            return; // pas de demi-tour
+            return;
         }
         this.direction = newDir;
     }
