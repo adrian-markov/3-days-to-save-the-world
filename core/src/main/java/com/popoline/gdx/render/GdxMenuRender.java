@@ -66,7 +66,6 @@ public class GdxMenuRender extends MenuRender {
         fontLarge.getData().setScale(0.5f);
         fontSmall.getData().setScale(0.5f);
         clickPos = camera.unproject(new Vector3(Gdx.input.getX(), Gdx.input.getY(), 0));
-
     }
 
     @Override
@@ -90,6 +89,7 @@ public class GdxMenuRender extends MenuRender {
         }
     }
 
+    @Override
     public void gestionMenu(){
         if (Gdx.input.justTouched()) {
             Vector3 clickPos = camera.unproject(new Vector3(Gdx.input.getX(), Gdx.input.getY(), 0));
@@ -103,15 +103,15 @@ public class GdxMenuRender extends MenuRender {
             }
         }
     }
-
+    @Override
     public void menuOuvert() {
         batch.draw(this.lettreOuverte, boxX + 5, 5);
         batch.draw(this.feuille, camera.position.x - (float) this.feuille.getWidth() / 2, camera.position.y - (float) this.feuille.getHeight() / 2);
         fontLarge.draw(batch, "Jour: " + dayManager.getDay(), camera.position.x - 28, camera.viewportHeight - 30);
 
-        fontSmall.draw(batch, "Alien : " + scoreSystem.getScoreMechant(), camera.position.x - (float) this.feuille.getWidth() / 2 + 10, camera.viewportHeight - 50);
-        fontSmall.draw(batch, "Humain : " + scoreSystem.getScoreGentil(), camera.position.x - (float) this.feuille.getWidth() / 2 + 10, camera.viewportHeight - 70);
-        fontSmall.draw(batch, "Flemmard : " + scoreSystem.getScoreFlemmard(), camera.position.x - (float) this.feuille.getWidth() / 2 + 10, camera.viewportHeight - 90);
+        fontSmall.draw(batch, "Alien : ", camera.position.x - (float) this.feuille.getWidth() / 2 + 10, camera.viewportHeight - 50);
+        fontSmall.draw(batch, "Humain : ", camera.position.x - (float) this.feuille.getWidth() / 2 + 10, camera.viewportHeight - 70);
+        fontSmall.draw(batch, "Flemmard : ", camera.position.x - (float) this.feuille.getWidth() / 2 + 10, camera.viewportHeight - 90);
 
         fontLarge.draw(batch, "Missions", camera.position.x - 32, camera.viewportHeight - 110);
         for (int i = 0; i < dayManager.getMissions().size(); i++) {
@@ -123,7 +123,7 @@ public class GdxMenuRender extends MenuRender {
             }
         }
     }
-
+    @Override
     public void menuFermer(){
         batch.draw(this.lettreFermee,boxX+5,5);
     }
@@ -135,6 +135,7 @@ public class GdxMenuRender extends MenuRender {
         fontLarge.dispose();
         shapeRenderer.dispose();
     }
+    @Override
     public void barreAlienRender(){
         shapeRenderer.setProjectionMatrix(camera.combined);
         barreAlien.setProjectionMatrix(camera.combined);
@@ -158,7 +159,7 @@ public class GdxMenuRender extends MenuRender {
         barreAlien.rect(x, y, (float) (scoreSystem.getScoreMechant()*0.80), 2);
         barreAlien.end();
     }
-
+    @Override
     public void barreHumainRender(){
         shapeRenderer.setProjectionMatrix(camera.combined);
         barreHumain.setProjectionMatrix(camera.combined);
@@ -184,6 +185,7 @@ public class GdxMenuRender extends MenuRender {
 
     }
 
+    @Override
     public void barreFlemmardRender(){
         shapeRenderer.setProjectionMatrix(camera.combined);
         barreFlemmard.setProjectionMatrix(camera.combined);
