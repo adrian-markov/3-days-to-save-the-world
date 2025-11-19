@@ -1,5 +1,6 @@
 package com.popoline.gdx.render;
 
+import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.OrthographicCamera;
@@ -63,10 +64,13 @@ public class GdxOfficeRender extends OfficeRender {
     private int tileHeight;
     private float mapPixelWidth;
     private float mapPixelHeight;
+    private Game game;
 
 
 
     public GdxOfficeRender() {
+    public GdxOfficeRender(Game game) {
+        this.game = game;
         createOffice();
     }
 

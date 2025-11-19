@@ -1,0 +1,7 @@
+package com.popoline.globalGraphic.render.miniJeux;
+
+public abstract class LineChoiceRender {
+    public void drawLine(){};
+    public void placer(int position){};
+    public void dispose(){};
+}

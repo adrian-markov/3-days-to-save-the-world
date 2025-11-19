@@ -9,17 +9,22 @@ public class Personnage {
     private boolean isAlien;
     private IdentityCard identityCard;
     private List<Affaire> affaires;
+    private boolean isAcceted;
+    private String image;
 
-    public Personnage(String name, String phrase, boolean isAlien, IdentityCard identityCard, List<Affaire> affaires) {
+    public Personnage(String name, String image, String phrase, boolean isAlien, IdentityCard identityCard, List<Affaire> affaires) {
         this.name = name;
+        this.image = image;
         this.phrase = phrase;
         this.isAlien = isAlien;
         this.identityCard = identityCard;
         this.affaires = affaires;
+        this.isAcceted = false;
     }
 
-    public void repondre(int questionNum){
-        System.out.println(reponses.get(questionNum));
+    public void repondre(){
+        this.phrase = "Je suis "+this.name+". \n"+this.phrase;
+
     }
 
     //Getters
@@ -40,5 +45,14 @@ public class Personnage {
     }
     public List<Affaire> getAffaires() {
         return this.affaires;
+    }
+    public boolean isAcceted() {
+        return this.isAcceted;
+    }
+    public void setAcceted(boolean isAcceted) {
+        this.isAcceted = isAcceted;
+    }
+    public String getImage() {
+        return this.image;
     }
 }

@@ -1,0 +1,35 @@
+{
+    "activeFile": "mapsbureau.tmx",
+    "expandedProjectPaths": [
+    ],
+    "file.lastUsedOpenFilter": "Tous les Fichiers (*)",
+    "fileStates": {
+        "Tileset.tsx": {
+            "scaleInDock": 1
+        },
+        "mapsbureau.tmx": {
+            "scale": 1.5,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 698.6666666666667,
+                "y": 142.99999999999997
+            }
+        },
+        "objet.tsx": {
+            "scaleInDock": 1
+        },
+        "tileset3.tsx": {
+            "scaleInDock": 1
+        }
+    },
+    "openFiles": [
+        "mapsbureau.tmx"
+    ],
+    "project": "",
+    "recentFiles": [
+        "mapsbureau.tmx",
+        "tiles.tsx",
+        "objets.tsx",
+        "mapGamejava.tmx"
+    ]
+}
