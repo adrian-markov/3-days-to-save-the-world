@@ -7,8 +7,9 @@ public class Amelioration {
     private int benusValeur;
     private boolean isBought;
     private int cout;
+    private int ajoutBug;
 
-    public  Amelioration(String titre, String description, float bonusVitesse, int benusValeur, int cout)
+    public  Amelioration(String titre, String description, float bonusVitesse, int benusValeur, int ajoutBug, int cout)
     {
         this.titre=titre;
         this.description=description;
@@ -16,6 +17,7 @@ public class Amelioration {
         this.benusValeur=benusValeur;
         this.cout=cout;
         this.isBought=false;
+        this.ajoutBug=ajoutBug;
     }
 
     //Getters
@@ -36,6 +38,9 @@ public class Amelioration {
     }
     public int getCout() {
         return cout;
+    }
+    public int getajoutBug() {
+        return ajoutBug;
     }
 
     //Setters

@@ -1,30 +1,28 @@
 package com.popoline.core.miniJeux.virusGame;
 
+import java.util.Random;
+
 public class Bug {
     private float posX;
     private float posY;
     private boolean isClear;
     private static int valeur;
     private static float vitesseAffichage;
+    private Random rand;
 
-    public Bug() {
+    public Bug(float widthScreen, float heighScreen) {
         valeur = 1;
         vitesseAffichage = 200;
+        posX = rand.nextFloat(widthScreen);
+        posY = rand.nextFloat(heighScreen);
     }
 
     public float getPosX() {
         return posX;
     }
-    public void setPosX(float posX) {
-        this.posX = posX;
-    }
 
     public float getPosY() {
         return posY;
-    }
-
-    public void setPosY(float posY) {
-        this.posY = posY;
     }
 
     public boolean isClear() {
@@ -40,7 +38,7 @@ public class Bug {
     }
 
     public static void setValeur(int valeur) {
-        this.valeur = valeur;
+        valeur = valeur;
     }
 
     public static float getVitesseAffichage() {
@@ -48,7 +46,7 @@ public class Bug {
     }
 
     public static void setVitesseAffichage(float vitesseAffichage) {
-        this.vitesseAffichage = vitesseAffichage;
+        vitesseAffichage = vitesseAffichage;
     }
 
 }

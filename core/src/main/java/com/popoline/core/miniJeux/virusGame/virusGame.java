@@ -15,7 +15,8 @@ public class virusGame implements MiniGameManager {
         player = new PLayerVirusGame();
         bugs = new ArrayList<Bug>();
         ameliorations = new ArrayList<Amelioration>();
-        startGame();
+        nbBug = 10;
+        createAmelioration();
     }
     public boolean gagner(){
         return true;
@@ -23,23 +24,46 @@ public class virusGame implements MiniGameManager {
 
     @Override
     public void startGame() {
-
+        if(nbBug==0){
+            endGame();
+        }
+        if (player.getScoreBug() > 2000){
+            endGame();
+        };
     }
 
     @Override
     public void endGame() {
-        if(nbBug==0){
-            gagner();
-        }
-        if (player.getScoreBug() > 2000){
-            gagner();
-        };
-
+        gagner();
     }
 
-    private void createBug() {
-        bugs.add(new Bug());
+    private void createBug(float widthScreen, float heighScreen) {
+        for (int i = 1; i == nbBug; i++) {
+            bugs.add(new Bug(widthScreen, heighScreen));
+        }
     }
     private void createAmelioration() {
+        ameliorations.addAll(
+            List.of(
+             new Amelioration("Un truc en plus", "valeur bug + 20 & + 50 bugs",0, 20,50,25),
+             new Amelioration("Encore plus de virus", "+200 bugs", 0,0,200,300),
+             new Amelioration("De la vitesse !", "vitesse apparition + 100ms", 100,0,0, 60),
+             new Amelioration("Toujours plus de bug !", "valeur bugs + 20 & +300 bugs",0,0,300,600), new Amelioration("On va tout casser", "vitesse apparition + 200ms & + 500 bugs", 200,0,500,1000)
+            )
+        );
+    }
+
+    //Getters
+
+    public List<Amelioration> getAmeliorations() {
+        return ameliorations;
+    }
+
+    public  PLayerVirusGame getPlayer() {
+        return player;
+    }
+
+    public List<Bug> getBugs() {
+        return bugs;
     }
 }
