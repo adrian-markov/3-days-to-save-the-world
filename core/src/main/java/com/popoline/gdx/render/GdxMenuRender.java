@@ -21,6 +21,10 @@ public class GdxMenuRender extends MenuRender {
     private  DayManager dayManager;
     private  SpriteBatch batch;
     private ShapeRenderer shapeRenderer;
+    private ShapeRenderer barreAlien;
+    private ShapeRenderer barreHumain;
+    private ShapeRenderer barreFlemmard;
+    private ShapeRenderer barreBlanche;
     private OrthographicCamera camera;
     private ScoreSystem scoreSystem;
     private Texture lettreFermee;
@@ -30,10 +34,11 @@ public class GdxMenuRender extends MenuRender {
     private Vector3 clickPos;
     private float boxX, boxY = 0;
     private float posMissionY;
+
     public GdxMenuRender(SpriteBatch batch, DayManager dayManager, OrthographicCamera camera) {
         FreeTypeFontGenerator generator = new FreeTypeFontGenerator(Gdx.files.internal("fonts/Minecraft.ttf"));
-
         FreeTypeFontGenerator.FreeTypeFontParameter paramSmall = new FreeTypeFontGenerator.FreeTypeFontParameter();
+
         paramSmall.size = 16;
         paramSmall.characters = FreeTypeFontGenerator.DEFAULT_CHARS;
         fontSmall = generator.generateFont(paramSmall);
@@ -46,6 +51,10 @@ public class GdxMenuRender extends MenuRender {
         this.batch = batch;
         this.dayManager = dayManager;
         this.shapeRenderer = new ShapeRenderer();
+        this.barreAlien = new ShapeRenderer();
+        this.barreHumain = new ShapeRenderer();
+        this.barreFlemmard = new ShapeRenderer();
+        this.barreBlanche = new ShapeRenderer();
         this.camera = camera;
         this.scoreSystem = new ScoreSystem();
         this.lettreFermee = new Texture("menu/lettreFermee.png");
@@ -66,13 +75,19 @@ public class GdxMenuRender extends MenuRender {
         boxY = camera.position.y + camera.viewportHeight / 2f- (camera.viewportHeight / 6);
         posMissionY = camera.viewportHeight - 130;
         gestionMenu();
-        batch.begin();
         if(isOpen){
+            batch.begin();
             menuOuvert();
+            batch.end();
+            barreAlienRender();
+            barreHumainRender();
+            barreFlemmardRender();
         }else{
+            batch.begin();
             menuFermer();
+            batch.end();
+
         }
-        batch.end();
     }
 
     public void gestionMenu(){
@@ -119,5 +134,77 @@ public class GdxMenuRender extends MenuRender {
         fontSmall.dispose();
         fontLarge.dispose();
         shapeRenderer.dispose();
+    }
+    public void barreAlienRender(){
+        shapeRenderer.setProjectionMatrix(camera.combined);
+        barreAlien.setProjectionMatrix(camera.combined);
+        barreBlanche.setProjectionMatrix(camera.combined);
+
+        float x = camera.position.x;
+        float y = camera.position.y + camera.viewportHeight / 2 - 50;
+
+        shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
+        shapeRenderer.setColor(Color.BLACK);
+        shapeRenderer.rect(x - 1, y - 1, 82, 4);
+        shapeRenderer.end();
+
+        barreBlanche.begin(ShapeRenderer.ShapeType.Filled);
+        barreBlanche.setColor(Color.WHITE);
+        barreBlanche.rect(x, y,80, 2);
+        barreBlanche.end();
+
+        barreAlien.begin(ShapeRenderer.ShapeType.Filled);
+        barreAlien.setColor(Color.OLIVE);
+        barreAlien.rect(x, y, (float) (scoreSystem.getScoreMechant()*0.80), 2);
+        barreAlien.end();
+    }
+
+    public void barreHumainRender(){
+        shapeRenderer.setProjectionMatrix(camera.combined);
+        barreHumain.setProjectionMatrix(camera.combined);
+        barreBlanche.setProjectionMatrix(camera.combined);
+
+        float x = camera.position.x;
+        float y = camera.position.y + camera.viewportHeight / 2 - 70;
+
+        shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
+        shapeRenderer.setColor(Color.BLACK);
+        shapeRenderer.rect(x - 1, y - 1, 82, 4);
+        shapeRenderer.end();
+
+        barreBlanche.begin(ShapeRenderer.ShapeType.Filled);
+        barreBlanche.setColor(Color.WHITE);
+        barreBlanche.rect(x, y,80, 2);
+        barreBlanche.end();
+
+        barreAlien.begin(ShapeRenderer.ShapeType.Filled);
+        barreAlien.setColor(Color.FIREBRICK);
+        barreAlien.rect(x, y, (float) (scoreSystem.getScoreGentil()*0.80), 2);
+        barreAlien.end();
+
+    }
+
+    public void barreFlemmardRender(){
+        shapeRenderer.setProjectionMatrix(camera.combined);
+        barreFlemmard.setProjectionMatrix(camera.combined);
+        barreBlanche.setProjectionMatrix(camera.combined);
+
+        float x = camera.position.x;
+        float y = camera.position.y + camera.viewportHeight / 2 - 90;
+
+        shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
+        shapeRenderer.setColor(Color.BLACK);
+        shapeRenderer.rect(x - 1, y - 1, 82, 4);
+        shapeRenderer.end();
+
+        barreBlanche.begin(ShapeRenderer.ShapeType.Filled);
+        barreBlanche.setColor(Color.WHITE);
+        barreBlanche.rect(x, y,80, 2);
+        barreBlanche.end();
+
+        barreFlemmard.begin(ShapeRenderer.ShapeType.Filled);
+        barreFlemmard.setColor(Color.GOLDENROD);
+        barreFlemmard.rect(x, y, (float) (scoreSystem.getScoreFlemmard()*0.80), 2);
+        barreFlemmard.end();
     }
 }
