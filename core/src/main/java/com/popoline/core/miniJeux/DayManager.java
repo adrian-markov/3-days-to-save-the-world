@@ -8,7 +8,10 @@ public class DayManager {
     private List<Mission> missions;
 
     public DayManager() {
-        this.missions = new ArrayList<>();
+        this.missions = new ArrayList<>(List.of(
+            new Mission("mission1", "chercher du café", 1),
+            new Mission("mission2", "personnaliser son bureau", 1)
+        ));
     }
 
     public void addMission(List<Mission> mission) {
