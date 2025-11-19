@@ -9,13 +9,14 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Office {
+    private InteractiveObject lastInteracted;
     private final Player player;
     private final List<InteractiveObject> objects;
     private final InputController input;
     private final DayManager dayManager = new DayManager();
     private final List<Rect> collisions;
 
-    // ⬇⬇⬇ pour l’affichage du message en jeu
+    // Pour l’affichage du message en jeu
     private String interactionMessage = "";
     private float interactionTimer = 0f; // en secondes
 
@@ -30,7 +31,7 @@ public class Office {
         float oldX = player.getX();
         float oldY = player.getY();
 
-        // déplacement
+        // Déplacement
         player.move(
             input.isLeftPressed(),
             input.isRightPressed(),
@@ -39,16 +40,17 @@ public class Office {
             delta
         );
 
-        // interactions
+        // Interactions
         for (InteractiveObject objet : objects) {
             boolean interacted = player.interact(objet, input.isEPressed());
             if (interacted) {
                 interactionMessage = objet.getMessage();
                 interactionTimer = 2f; // afficher pendant 2 secondes
+                lastInteracted = objet; // Met à jour le dernier objet interactif
             }
         }
 
-        // collisions
+        // Collisions
         Rect playerRect = new Rect(player.getX(), player.getY(), 20, 3);
         for (Rect rect : collisions){
             if (playerRect.overlaps(rect)){
@@ -57,7 +59,7 @@ public class Office {
             }
         }
 
-        // décrémenter le timer
+        // Décrémenter le timer
         if (interactionTimer > 0f) {
             interactionTimer -= delta;
             if (interactionTimer < 0f) interactionTimer = 0f;
@@ -88,12 +90,21 @@ public class Office {
         return player;
     }
 
-    // ⬇⬇⬇ getters pour le rendu
+    // Getters pour le rendu
     public String getInteractionMessage() {
         return interactionMessage;
     }
 
     public float getInteractionTimer() {
         return interactionTimer;
+    }
+
+    // Getter et setter pour le dernier objet interacté
+    public InteractiveObject getLastInteracted() {
+        return lastInteracted;
+    }
+
+    public void setLastInteracted(InteractiveObject obj) {
+        lastInteracted = obj;
     }
 }

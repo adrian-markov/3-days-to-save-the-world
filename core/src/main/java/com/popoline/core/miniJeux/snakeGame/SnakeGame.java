@@ -1,203 +1,138 @@
 package com.popoline.core.miniJeux.snakeGame;
 
-import java.awt.*;
-import java.awt.event.*;
+import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Input;
+import com.badlogic.gdx.math.MathUtils;
 import java.util.ArrayList;
-import java.util.Random;
-import javax.swing.*;
+import java.util.List;
 
-public class SnakeGame extends JPanel implements ActionListener, KeyListener {
-    private class Tile {
-        int x;
-        int y;
+public class SnakeGame {
 
-        Tile(int x, int y) {
-            this.x = x;
-            this.y = y;
+    private int gridWidth, gridHeight;
+    private List<int[]> snake; // chaque int[] = {x, y} d'une partie du serpent
+    private int[] food;        // {x, y}
+    private Direction direction = Direction.RIGHT;
+    private boolean growing = false;
+    private int level = 1;
+    private int applesEaten = 0;
+    private float moveTimer = 0f;
+    private float moveDelay = 0.5f; // vitesse initiale (séc/step)
+    private boolean gameOver = false;
+    private boolean won = false;
+
+    public SnakeGame(int width, int height) {
+        this.gridWidth = width;
+        this.gridHeight = height;
+        initGame();
+    }
+
+    private void initGame() {
+        snake = new ArrayList<>();
+        snake.add(new int[]{gridWidth / 2, gridHeight / 2});
+        spawnFood();
+        direction = Direction.RIGHT;
+        growing = false;
+        level = 1;
+        applesEaten = 0;
+        moveTimer = 0f;
+        moveDelay = 0.5f;
+        gameOver = false;
+        won = false;
+    }
+
+    private void spawnFood() {
+        food = new int[]{MathUtils.random(gridWidth - 1), MathUtils.random(gridHeight - 1)};
+    }
+
+    public void update(float delta) {
+        if (gameOver || won) return;
+
+        moveTimer += delta;
+        handleInput(); // gestion des touches
+
+        if (moveTimer >= moveDelay) {
+            moveSnake();
+            moveTimer = 0f;
         }
     }
 
-    int boardWidth;
-    int boardHeight;
-    int tileSize = 25;
-
-    //Snake
-    Tile snakeHead;
-    ArrayList<Tile> snakeBody;
-
-    //Food
-    Tile food;
-    Random random;
-
-    //game logic
-    Timer gameLoop;
-    int velocityX;
-    int velocityY;
-    boolean gameOver = false;
-
-    // Levels
-    int level = 1;
-    int foodsEaten = 0;
-    final int foodsPerLevel = 5;
-    final int maxLevel = 3;
-
-    SnakeGame(int boardWidth, int boardHeight){
-        this.boardWidth =(boardWidth);
-        this.boardHeight = (boardHeight);
-        setPreferredSize(new Dimension(this.boardWidth,this.boardHeight));
-        setBackground(Color.black);
-        addKeyListener(this);
-        setFocusable(true);
-
-        snakeHead = new Tile(5,5);
-        snakeBody = new ArrayList<Tile>();
-
-        food = new Tile(10,10);
-        random = new Random();
-        placeFood();
-
-        velocityX = 1;
-        velocityY = 0;
-
-        // vitesse initiale
-        gameLoop = new Timer (200, this);
-        gameLoop.start();
+    private void handleInput() {
+        if (Gdx.input.isKeyJustPressed(Input.Keys.UP) && direction != Direction.DOWN)
+            direction = Direction.UP;
+        else if (Gdx.input.isKeyJustPressed(Input.Keys.DOWN) && direction != Direction.UP)
+            direction = Direction.DOWN;
+        else if (Gdx.input.isKeyJustPressed(Input.Keys.LEFT) && direction != Direction.RIGHT)
+            direction = Direction.LEFT;
+        else if (Gdx.input.isKeyJustPressed(Input.Keys.RIGHT) && direction != Direction.LEFT)
+            direction = Direction.RIGHT;
     }
 
-    public void paintComponent(Graphics g){
-        super.paintComponent(g);
-        draw(g);
-    }
+    private void moveSnake() {
+        int[] head = snake.get(0);
+        int newX = head[0];
+        int newY = head[1];
 
-    public void draw(Graphics g){
-        //Grid
-        for (int i = 0; i < boardWidth/tileSize; i++){
-            g.drawLine (i*tileSize,0,i*tileSize,boardHeight);
-            g.drawLine(0, i*tileSize,boardWidth,i*tileSize);
+        switch(direction) {
+            case UP: newY += 1; break;
+            case DOWN: newY -= 1; break;
+            case LEFT: newX -= 1; break;
+            case RIGHT: newX += 1; break;
         }
 
-        //Food
-        g.setColor(Color.green);
-        g.fill3DRect(food.x*tileSize, food.y*tileSize, tileSize, tileSize, true);
-
-        //Snake
-        g.setColor(Color.white);
-        g.fill3DRect(snakeHead.x*tileSize, snakeHead.y*tileSize, tileSize, tileSize, true);
-
-        //Snake Body
-        for (Tile part : snakeBody) {
-            g.fill3DRect(part.x * tileSize, part.y * tileSize, tileSize, tileSize, true);
+        // Collision avec mur
+        if (newX < 0 || newX >= gridWidth || newY < 0 || newY >= gridHeight) {
+            gameOver = true;
+            return;
         }
 
-        // Score & level
-        g.setFont(new Font("Arial", Font.PLAIN, 16));
-        g.setColor(Color.white);
-        if (gameOver) {
-            g.setColor(Color.red);
-            g.drawString("Game Over! Score: " + snakeBody.size(), tileSize, tileSize);
-        }
-        else if (level > maxLevel) {
-            g.setColor(Color.cyan);
-            g.drawString("You Win! Final Score: " + snakeBody.size(), tileSize, tileSize);
-        }
-        else {
-            g.drawString("Score: " + snakeBody.size() + "  Level: " + level, tileSize, tileSize);
-        }
-    }
-    public void placeFood(){
-        food.x = random.nextInt(boardWidth/tileSize);
-        food.y = random.nextInt(boardHeight/tileSize);
-    }
-
-    public void move() {
-        if (gameOver || level > maxLevel) return;
-
-        //eat food
-        if (collision(snakeHead, food)) {
-            snakeBody.add(new Tile(food.x, food.y));
-            placeFood();
-            foodsEaten++;
-
-            // Vérifie si on change de niveau
-            if (foodsEaten >= foodsPerLevel) {
-                levelUp();
-            }
-        }
-
-            //move snake body
-            for (int i = snakeBody.size() - 1; i >= 0; i--) {
-                Tile snakePart = snakeBody.get(i);
-                if (i == 0) { //right before the head
-                    snakePart.x = snakeHead.x;
-                    snakePart.y = snakeHead.y;
-                }
-                else {
-                    Tile prevSnakePart = snakeBody.get(i - 1);
-                    snakePart.x = prevSnakePart.x;
-                    snakePart.y = prevSnakePart.y;
-                }
-            }
-            //move snake head
-            snakeHead.x += velocityX;
-            snakeHead.y += velocityY;
-
-            // collisions
-            for (Tile part : snakeBody) {
-                if (collision(snakeHead, part)) {
-                    gameOver = true;
-                    return;
-                }
-            }
-            // borders
-            if (snakeHead.x * tileSize < 0 || snakeHead.x * tileSize > boardWidth || //passed left border or right border
-                snakeHead.y * tileSize < 0 || snakeHead.y * tileSize > boardHeight) { //passed top border or bottom border
+        for (int[] part : snake) {
+            if (part[0] == newX && part[1] == newY) {
                 gameOver = true;
+                return;
             }
         }
 
-    private void levelUp() {
-        foodsEaten = 0;
-        level++;
-        if (level <= maxLevel) {
-            int newDelay = Math.max(50, 150 - (level - 1) * 30); // diminue le délai à chaque niveau
-            gameLoop.setDelay(newDelay);
+        snake.add(0, new int[]{newX, newY});
+
+        if (newX == food[0] && newY == food[1]) {
+            growing = true;
+            applesEaten++;
+            if (applesEaten >= 5) { // 5 pommes = niveau supérieur
+                level++;
+                applesEaten = 0;
+                moveDelay *= 0.9f; // accélérer serpent
+                if (level > 3) {   // après niveau 3 = victoire
+                    won = true;
+                }
+            }
+            spawnFood();
+        }
+
+        if (!growing) {
+            snake.remove(snake.size() - 1);
+        } else {
+            growing = false;
         }
     }
 
-    public boolean collision(Tile t1, Tile t2) {
-        return t1.x == t2.x && t1.y == t2.y;
-    }
-    @Override
-    public void actionPerformed(ActionEvent e) {
-        move();
-        repaint();
+    public void setDirection(Direction newDir) {
+        if ((this.direction == Direction.UP && newDir == Direction.DOWN) ||
+            (this.direction == Direction.DOWN && newDir == Direction.UP) ||
+            (this.direction == Direction.LEFT && newDir == Direction.RIGHT) ||
+            (this.direction == Direction.RIGHT && newDir == Direction.LEFT)) {
+            return; // pas de demi-tour
+        }
+        this.direction = newDir;
     }
 
-    @Override
-    public void keyPressed(KeyEvent e) {
-        if (e.getKeyCode() == KeyEvent.VK_UP && velocityY != 1) {
-            velocityX = 0;
-            velocityY = -1;
-        }
-        else if (e.getKeyCode() == KeyEvent.VK_DOWN && velocityY != -1) {
-            velocityX = 0;
-            velocityY = 1;
-        }
-        else if (e.getKeyCode() == KeyEvent.VK_LEFT && velocityX != 1) {
-            velocityX = -1;
-            velocityY = 0;
-        }
-        else if (e.getKeyCode() == KeyEvent.VK_RIGHT && velocityX != -1) {
-            velocityX = 1;
-            velocityY = 0;
-        }
-    }
+    public List<int[]> getSnake() { return snake; }
+    public int[] getFood() { return food; }
+    public int getLevel() { return level; }
+    public int getGridWidth() { return gridWidth; }
+    public int getGridHeight() { return gridHeight; }
+    public int getApplesEaten() {return applesEaten; }
+    public boolean isGameOver() { return gameOver; }
+    public boolean isWon() { return won; }
 
-    @Override
-    public void keyTyped(KeyEvent e) {
-    }
-
-    @Override
-    public void keyReleased(KeyEvent e) {
-    }
+    public enum Direction { UP, DOWN, LEFT, RIGHT }
 }

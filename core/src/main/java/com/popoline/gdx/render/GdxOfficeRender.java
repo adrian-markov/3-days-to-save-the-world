@@ -52,8 +52,8 @@ public class GdxOfficeRender extends OfficeRender {
     private SpriteBatch batch;
     private Office world;
     private BitmapFont font;
-    private GlyphLayout layout;     // pour mesurer le texte
-    private Texture dialogBg;       // texture de fond de la boîte de dialogue
+    private GlyphLayout layout;
+    private Texture dialogBg;
     private MenuRender menuRender;
     private DayManager dayManager;
     private ScoreSystem  scoreSystem;
@@ -67,9 +67,10 @@ public class GdxOfficeRender extends OfficeRender {
     private Game game;
 
 
+    private boolean showMiniGameMenu = false;
 
     public GdxOfficeRender(Game game) {
-        this.game = this.game;
+        this.game = game;
         createOffice();
     }
 
@@ -91,6 +92,7 @@ public class GdxOfficeRender extends OfficeRender {
 
         mapPixelWidth = mapWidthInTiles * tileWidth;
         mapPixelHeight = mapHeightInTiles * tileHeight;
+
         // Configuration des objets (textures)
         texturesObjects = new HashMap<>();
         texturesObjects.put("CoffeeMachine", new Texture(Gdx.files.internal("maps/objets/coffee machine.png")));
@@ -140,10 +142,7 @@ public class GdxOfficeRender extends OfficeRender {
 
         if (objectLayer != null) {
             for (MapObject obj : objectLayer.getObjects()) {
-
-                if (!(obj instanceof TiledMapTileMapObject)) {
-                    continue; // on ne gère que les objets basés sur des tiles
-                }
+                if (!(obj instanceof TiledMapTileMapObject)) continue;
 
                 TiledMapTileMapObject tileObj = (TiledMapTileMapObject) obj;
 
@@ -194,8 +193,8 @@ public class GdxOfficeRender extends OfficeRender {
     @Override
     public void resize(int width, int height) {
         float tilesOnScreenHeight = 15f;
-        camera.viewportHeight = tilesOnScreenHeight * tileHeight; // 15*16 = 240 pixels
-        camera.viewportWidth = camera.viewportHeight * ((float) width / height); // respecter ratio écran
+        camera.viewportHeight = tilesOnScreenHeight * tileHeight;
+        camera.viewportWidth = camera.viewportHeight * ((float) width / height);
         camera.update();
     }
 
@@ -233,17 +232,40 @@ public class GdxOfficeRender extends OfficeRender {
 
         playerRenderer.render(batch, delta);
 
-        // ⭐ AFFICHAGE DE LA BOÎTE DE DIALOGUE D’INTERACTION
         if (world.getInteractionTimer() > 0f) {
             String msg = world.getInteractionMessage();
             if (msg != null && !msg.isEmpty()) {
+                drawDialogue(msg);
+            }
+        }
 
+        if (world.getLastInteracted() instanceof MonBureau) {
+            // Activer le menu si pas déjà
+            if (!showMiniGameMenu) showMiniGameMenu = true;
+            if (showMiniGameMenu) {
+                font.setColor(Color.WHITE);
+                font.draw(batch, "1. Jouer à Snake", camera.position.x - 100, camera.position.y + 20);
+                font.draw(batch, "2. Annuler", camera.position.x - 100, camera.position.y - 10);
+
+                if (Gdx.input.isKeyJustPressed(com.badlogic.gdx.Input.Keys.NUM_1)) {
+                    showMiniGameMenu = false;
+                    game.setScreen(new GdxSnakeGameRender(game)); // lancer Snake
+                } else if (Gdx.input.isKeyJustPressed(com.badlogic.gdx.Input.Keys.NUM_2) ||
+                    Gdx.input.isKeyJustPressed(com.badlogic.gdx.Input.Keys.ESCAPE)) {
+                    showMiniGameMenu = false; // annuler
+                }
+            }
+        }
+
+        batch.end();
+
+        menuRender.afficherMenu(Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+    }
                 // largeur max disponible (marges à gauche/droite)
                 float margin = 20f;
                 float padding = 10f;
                 float maxTextWidth = camera.viewportWidth - margin * 2f;
 
-                // calcul de la taille réelle du texte (avec wrap si nécessaire)
                 layout.setText(font, msg, Color.WHITE, maxTextWidth, Align.left, true);
                 float boxWidth = layout.width + padding * 2f;
                 float boxHeight = layout.height + padding * 2f;
@@ -286,6 +308,7 @@ public class GdxOfficeRender extends OfficeRender {
                 TiledMapTileMapObject tileObj = (TiledMapTileMapObject) obj;
                 String type = tileObj.getTile().getProperties().get("type", String.class);
                 Texture texture = texturesObjects.get(type);
+
                 float x = tileObj.getX();
                 float y = tileObj.getY();
                 float width = tileObj.getProperties().containsKey("width")
@@ -313,7 +336,6 @@ public class GdxOfficeRender extends OfficeRender {
                 }
             }
         }
-
         batch.end();
     }
 
@@ -356,7 +378,7 @@ public class GdxOfficeRender extends OfficeRender {
         playerRenderer.dispose();
         menuRender.dispose();
         font.dispose();
-        if (dialogBg != null) dialogBg.dispose();         // ⭐ AJOUT
+        if (dialogBg != null) dialogBg.dispose();
         for (Texture texture : texturesObjects.values()) texture.dispose();
     }
 
