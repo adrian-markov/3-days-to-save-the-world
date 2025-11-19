@@ -1,4 +1,4 @@
-package com.popoline.gdx.render.miniJeux;
+package com.popoline.gdx.render.miniJeux.filtrageGame;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
@@ -7,7 +7,7 @@ import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator;
 import com.popoline.core.miniJeux.filtrageGame.Personnage;
-import com.popoline.globalGraphic.render.miniJeux.CarteIdentiteRender;
+import com.popoline.globalGraphic.render.miniJeux.filtrageGame.CarteIdentiteRender;
 
 public class GdxCarteIdentiteRender extends CarteIdentiteRender {
     private Batch batch;

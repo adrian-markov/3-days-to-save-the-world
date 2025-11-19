@@ -1,6 +1,4 @@
-package com.popoline.globalGraphic.render.miniJeux;
-
-import com.popoline.core.miniJeux.filtrageGame.Personnage;
+package com.popoline.globalGraphic.render.miniJeux.filtrageGame;
 
 public abstract class PersonnageRender {
     public void createPersonnageRender(){};

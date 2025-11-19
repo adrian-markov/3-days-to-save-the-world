@@ -1,10 +1,10 @@
-package com.popoline.gdx.render.miniJeux;
+package com.popoline.gdx.render.miniJeux.filtrageGame;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
-import com.popoline.globalGraphic.render.miniJeux.LineChoiceRender;
+import com.popoline.globalGraphic.render.miniJeux.filtrageGame.LineChoiceRender;
 
 public class GdxLineChoiceRender extends LineChoiceRender {
     private float x1,y,x2;

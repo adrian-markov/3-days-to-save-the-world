@@ -1,10 +1,9 @@
-package com.popoline.gdx.render.miniJeux;
+package com.popoline.gdx.render.miniJeux.filtrageGame;
 
-import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Batch;
 import com.popoline.core.miniJeux.filtrageGame.Personnage;
-import com.popoline.globalGraphic.render.miniJeux.PersonnageRender;
+import com.popoline.globalGraphic.render.miniJeux.filtrageGame.PersonnageRender;
 
 public class GdxPersonnageRender extends PersonnageRender {
     private Personnage personnage;

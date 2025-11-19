@@ -1,4 +1,4 @@
-package com.popoline.gdx.render.miniJeux;
+package com.popoline.gdx.render.miniJeux.filtrageGame;
 
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
@@ -13,13 +13,11 @@ import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import com.popoline.core.miniJeux.filtrageGame.Affaire;
 import com.popoline.core.miniJeux.filtrageGame.FiltrageGame;
-import com.popoline.core.miniJeux.filtrageGame.Personnage;
 import com.popoline.gdx.input.GdxInputControllerFiltrageGame;
 import com.popoline.gdx.render.GdxOfficeRender;
-import com.popoline.globalGraphic.render.miniJeux.FiltrageGameRender;
+import com.popoline.globalGraphic.render.miniJeux.filtrageGame.FiltrageGameRender;
 import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator;
 
-import java.util.ArrayList;
 import java.util.List;
 
 
