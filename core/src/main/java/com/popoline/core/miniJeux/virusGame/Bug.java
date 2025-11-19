@@ -11,10 +11,11 @@ public class Bug {
     private Random rand;
 
     public Bug(float widthScreen, float heighScreen) {
+        rand = new Random();
         valeur = 1;
         vitesseAffichage = 200;
-        posX = rand.nextFloat(widthScreen);
-        posY = rand.nextFloat(heighScreen);
+        posX = rand.nextFloat() * widthScreen;
+        posY = rand.nextFloat() * heighScreen;
     }
 
     public float getPosX() {
@@ -38,7 +39,7 @@ public class Bug {
     }
 
     public static void setValeur(int valeur) {
-        valeur = valeur;
+        Bug.valeur = valeur;
     }
 
     public static float getVitesseAffichage() {
@@ -46,7 +47,7 @@ public class Bug {
     }
 
     public static void setVitesseAffichage(float vitesseAffichage) {
-        vitesseAffichage = vitesseAffichage;
+        Bug.vitesseAffichage = vitesseAffichage;
     }
 
 }

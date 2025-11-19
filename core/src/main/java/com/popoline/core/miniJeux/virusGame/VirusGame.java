@@ -1,21 +1,24 @@
 package com.popoline.core.miniJeux.virusGame;
 
 import com.popoline.core.miniJeux.MiniGameManager;
+import com.popoline.gdx.render.miniJeux.virusGame.GdxVirusRender;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class virusGame implements MiniGameManager {
+public class VirusGame implements MiniGameManager {
     private int nbBug;
     private PLayerVirusGame player;
     private List<Bug> bugs;
     private List<Amelioration> ameliorations;
+    private List<GdxVirusRender> virusList ;
 
-    public virusGame() {
+    public VirusGame() {
         player = new PLayerVirusGame();
         bugs = new ArrayList<Bug>();
         ameliorations = new ArrayList<Amelioration>();
-        nbBug = 10;
+        virusList = new ArrayList<>();
+        nbBug = 90;
         createAmelioration();
     }
     public boolean gagner(){
@@ -37,12 +40,12 @@ public class virusGame implements MiniGameManager {
         gagner();
     }
 
-    private void createBug(float widthScreen, float heighScreen) {
-        for (int i = 1; i == nbBug; i++) {
+    public void createBug(float widthScreen, float heighScreen) {
+        for (int i = 0; i < nbBug; i++) {
             bugs.add(new Bug(widthScreen, heighScreen));
         }
     }
-    private void createAmelioration() {
+    public void createAmelioration() {
         ameliorations.addAll(
             List.of(
              new Amelioration("Un truc en plus", "valeur bug + 20 & + 50 bugs",0, 20,50,25),
