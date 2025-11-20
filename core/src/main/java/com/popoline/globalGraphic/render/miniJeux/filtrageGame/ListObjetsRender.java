@@ -1,6 +1,4 @@
-package com.popoline.globalGraphic.render.miniJeux;
-
-import com.badlogic.gdx.graphics.Texture;
+package com.popoline.globalGraphic.render.miniJeux.filtrageGame;
 
 public abstract class ListObjetsRender {
     public void drawObjects() {};

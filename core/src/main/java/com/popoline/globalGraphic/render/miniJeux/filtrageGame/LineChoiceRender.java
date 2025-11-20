@@ -1,4 +1,4 @@
-package com.popoline.globalGraphic.render.miniJeux;
+package com.popoline.globalGraphic.render.miniJeux.filtrageGame;
 
 public abstract class LineChoiceRender {
     public void drawLine(){};

@@ -3,7 +3,7 @@ package com.popoline.core.miniJeux.filtrageGame;
 import com.popoline.core.ScoreSystem;
 import com.popoline.core.miniJeux.MiniGameManager;
 import com.popoline.globalGraphic.input.InputController;
-import com.popoline.globalGraphic.render.miniJeux.LineChoiceRender;
+import com.popoline.globalGraphic.render.miniJeux.filtrageGame.LineChoiceRender;
 
 import java.time.LocalDate;
 import java.util.ArrayList;

@@ -1,4 +1,4 @@
-package com.popoline.globalGraphic.render.miniJeux;
+package com.popoline.globalGraphic.render.miniJeux.filtrageGame;
 import com.badlogic.gdx.Screen;
 
 public abstract class FiltrageGameRender implements Screen {

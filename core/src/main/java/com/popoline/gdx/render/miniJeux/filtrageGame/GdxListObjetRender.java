@@ -1,11 +1,11 @@
-package com.popoline.gdx.render.miniJeux;
+package com.popoline.gdx.render.miniJeux.filtrageGame;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Batch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.popoline.core.miniJeux.filtrageGame.Affaire;
-import com.popoline.globalGraphic.render.miniJeux.ListObjetsRender;
+import com.popoline.globalGraphic.render.miniJeux.filtrageGame.ListObjetsRender;
 
 import java.util.ArrayList;
 import java.util.List;
