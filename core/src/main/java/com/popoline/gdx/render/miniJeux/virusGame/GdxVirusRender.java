@@ -7,6 +7,7 @@ import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.popoline.core.miniJeux.virusGame.Bug;
 import com.popoline.core.miniJeux.virusGame.PLayerVirusGame;
 import com.popoline.core.miniJeux.virusGame.VirusGame;
+import com.popoline.core.personnage.Player;
 
 public class GdxVirusRender {
     private ShapeRenderer shapeRenderer;
@@ -24,20 +25,20 @@ public class GdxVirusRender {
             shapeRenderer.setColor(Color.WHITE);
         }
         else{
-            shapeRenderer.setColor(0,0,0,1);
+            shapeRenderer.setColor(Color.OLIVE);
         }
-        shapeRenderer.rect(bug.getPosX(), bug.getPosY(), 20,20);
+        shapeRenderer.rect(bug.getPosX(), bug.getPosY(), 10,10);
         shapeRenderer.end();
     }
 
     public void cliquer(float posXSouris, float posYSouris, PLayerVirusGame player , VirusGame virusGame){
-        System.out.println("Souris écran : " + Gdx.input.getX() + ", " + Gdx.input.getY());
-        System.out.println("Souris monde : " + posXSouris + ", " + posYSouris);
         if (!bug.isClear() && (posXSouris >= bug.getPosX() && posXSouris <= (bug.getPosX() + 20)) && (posYSouris >= bug.getPosY() && posYSouris <= (bug.getPosY() + 20))) {
 
             bug.isClicked();
             player.clique(bug);
             virusGame.removeVirus();
+            System.out.println("Score : "+player.getScoreBug());
+            System.out.println("Nb bug : "+virusGame.getNbBug());
         }
     }
 

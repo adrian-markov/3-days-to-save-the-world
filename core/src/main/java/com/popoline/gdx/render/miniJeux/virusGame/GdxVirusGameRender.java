@@ -2,8 +2,10 @@ package com.popoline.gdx.render.miniJeux.virusGame;
 
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
+import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
@@ -23,17 +25,15 @@ public class GdxVirusGameRender extends VirusGameRender {
     private List<GdxVirusRender> currentVirusList;
     private OrthographicCamera camera;
     private Viewport viewport;
+    private ShapeRenderer shapeRenderer;
     private float timer = 0f;
     private int currentVirusIndex = 0;
-    private static final float VIRTUAL_WIDTH = Gdx.graphics.getWidth();
-    private static final float VIRTUAL_HEIGHT = Gdx.graphics.getHeight();
-
-
+    private static final float VIRTUAL_WIDTH = 256f;
+    private static final float VIRTUAL_HEIGHT = 144f;
     public GdxVirusGameRender(Game game) {
         this.game = game;
         create();
     }
-
 
     @Override
     public void create() {
@@ -43,29 +43,36 @@ public class GdxVirusGameRender extends VirusGameRender {
 
         camera.position.set(VIRTUAL_WIDTH / 2f, VIRTUAL_HEIGHT / 2f, 0);
         camera.update();
-        this.virusGame = new VirusGame();
+        virusGame = new VirusGame();
+        virusGame.createBug(viewport.getWorldWidth() - 50, viewport.getWorldHeight());
 
-        this.virusGame.createBug(viewport.getWorldWidth(),viewport.getWorldHeight());
         virusList = new ArrayList<>();
         currentVirusList = new ArrayList<>();
-        for(Bug bug : virusGame.getBugs()){
+        for (Bug bug : virusGame.getBugs()) {
             virusList.add(new GdxVirusRender(bug));
         }
+
+        shapeRenderer = new ShapeRenderer();
     }
 
     @Override
-    public void show(){}
-
-    @Override
     public void render(float delta) {
-
+        Gdx.gl.glClearColor(1,91,192,1);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
+
+        float worldWidth = viewport.getWorldWidth();
+        float worldHeight = viewport.getWorldHeight();
+
         virusGame.startGame();
+        camera.update();
+        shapeRenderer.setProjectionMatrix(camera.combined);
+
+        shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
+        shapeRenderer.setColor(Color.OLIVE);
+        shapeRenderer.rect(0, 0, worldWidth - 50, worldHeight);
+        shapeRenderer.end();
 
         timer += delta;
-        if (currentVirusIndex > virusList.size()) {
-            currentVirusIndex = virusList.size();
-        }
         if (timer >= 1f && currentVirusIndex < virusList.size()) {
             currentVirusList.add(virusList.get(currentVirusIndex));
             currentVirusIndex++;
@@ -85,25 +92,24 @@ public class GdxVirusGameRender extends VirusGameRender {
         }
     }
 
-    public void dispose(){
-        for(GdxVirusRender virusRender : virusList){
-            virusRender.dispose();
-        }
-        for (GdxVirusRender virusRender : virusList){
-            virusRender.dispose();
-        }
-    }
-
     @Override
     public void resize(int width, int height) {
         viewport.update(width, height);
-        camera.position.set(camera.viewportWidth / 2, camera.viewportHeight / 2, 0);
-        camera.update();
     }
+
     @Override
-    public void pause() {}
-    @Override
-    public void resume() {}
-    @Override
-    public void hide() {}
+    public void dispose() {
+        for (GdxVirusRender virusRender : virusList) {
+            virusRender.dispose();
+        }
+        for (GdxVirusRender virusRender : currentVirusList) {
+            virusRender.dispose();
+        }
+        shapeRenderer.dispose();
+    }
+
+    @Override public void show() {}
+    @Override public void pause() {}
+    @Override public void resume() {}
+    @Override public void hide() {}
 }

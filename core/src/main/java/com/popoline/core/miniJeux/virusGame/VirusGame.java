@@ -74,4 +74,7 @@ public class VirusGame implements MiniGameManager {
             this.nbBug -=1;
         }
     }
+    public int getNbBug() {
+        return nbBug;
+    }
 }
