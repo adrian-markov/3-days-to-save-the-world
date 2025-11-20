@@ -18,7 +18,7 @@ public class VirusGame implements MiniGameManager {
         bugs = new ArrayList<Bug>();
         ameliorations = new ArrayList<Amelioration>();
         virusList = new ArrayList<>();
-        nbBug = 90;
+        nbBug = 30;
         createAmelioration();
     }
     public boolean gagner(){
@@ -44,6 +44,16 @@ public class VirusGame implements MiniGameManager {
         for (int i = 0; i < nbBug; i++) {
             bugs.add(new Bug(widthScreen, heighScreen));
         }
+    }
+
+    public List<Bug> updateCreationBug(int newNbBug, float widthScreen, float heighScreen){
+        List<Bug> newBugs = new ArrayList<>();
+        for (int i = 0; i < newNbBug; i++) {
+            Bug bug = new Bug(widthScreen, heighScreen);
+            bugs.add(bug);
+            newBugs.add(bug);
+        }
+        return newBugs;
     }
     public void createAmelioration() {
         ameliorations.addAll(
@@ -76,5 +86,9 @@ public class VirusGame implements MiniGameManager {
     }
     public int getNbBug() {
         return nbBug;
+    }
+
+    public void addNbBug(int nbBug) {
+        this.nbBug += nbBug;
     }
 }

@@ -124,6 +124,8 @@ public class GdxVirusGameRender extends VirusGameRender {
             batch.begin();
             fontSmallSmall.draw(batch,amelioration.getAmelioration().getTitre(),worldWidth*2f-100,worldHeight*2f+110-equartTexte);
             fontSmallSmall.draw(batch,amelioration.getAmelioration().getDescription(),worldWidth*2f-100,worldHeight*2f+90-equartTexte);
+            fontSmallSmall.draw(batch,"cout : "+amelioration.getAmelioration().getCout(),worldWidth*2f+50,worldHeight*2f+110-equartTexte);
+
             equartCube+=21;
             equartTexte+=70;
             batch.end();
@@ -136,8 +138,17 @@ public class GdxVirusGameRender extends VirusGameRender {
             Vector3 souris = new Vector3(Gdx.input.getX(), Gdx.input.getY(), 0);
             viewport.unproject(souris);
             if (!amelioration.isBought() && (souris.x >= posX && souris.x <= (posX+ width)) && (souris.y >= posY && souris.y <= (posY+ height))) {
-                pLayerVirusGame.acheterAmelioration(amelioration);
-                System.out.println("Acheter");
+                if(pLayerVirusGame.getScoreBug()>=amelioration.getCout()) {
+                    List<Bug> newBugs = pLayerVirusGame.acheterAmelioration(amelioration, virusGame, viewport.getWorldWidth() - 115, viewport.getWorldHeight()-50);
+                    if(amelioration.getajoutBug()>0) {
+                        for (Bug bug : newBugs) {
+                            virusList.add(new GdxVirusRender(bug));
+                        }
+                    }
+                    System.out.println("Acheter");
+                }else{
+                    System.out.println("trop cher");
+                }
             }
 
         }

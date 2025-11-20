@@ -37,8 +37,6 @@ public class GdxVirusRender {
             bug.isClicked();
             player.clique(bug);
             virusGame.removeVirus();
-            System.out.println("Score : "+player.getScoreBug());
-            System.out.println("Nb bug : "+virusGame.getNbBug());
         }
     }
 

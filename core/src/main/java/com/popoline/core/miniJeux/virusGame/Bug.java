@@ -9,11 +9,12 @@ public class Bug {
     private static int valeur;
     private static float vitesseAffichage;
     private Random rand;
-
-    public Bug(float widthScreen, float heighScreen) {
-        rand = new Random();
+    static {
         valeur = 1;
         vitesseAffichage = 200;
+    }
+    public Bug(float widthScreen, float heighScreen) {
+        rand = new Random();
         posX = rand.nextFloat() * widthScreen;
         posY = rand.nextFloat() * heighScreen;
     }

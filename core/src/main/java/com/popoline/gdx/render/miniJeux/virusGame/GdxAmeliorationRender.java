@@ -48,10 +48,10 @@ public class GdxAmeliorationRender{
 
     }
 
-    public void Acheter(float posXSouris, float posYSouris, PLayerVirusGame player , Amelioration amelioration){
+    public void Acheter(float posXSouris, float posYSouris, PLayerVirusGame player , Amelioration amelioration, VirusGame virusGame){
         if (!amelioration.isBought() && (posXSouris >= x && posXSouris <= (y + 20)) && (posYSouris >= x && posYSouris <= y )) {
             amelioration.setIsBought(true);
-            player.acheterAmelioration(amelioration);
+            player.acheterAmelioration(amelioration, virusGame, 1,2);
         }
     }
 
