@@ -16,6 +16,7 @@ import com.popoline.core.miniJeux.virusGame.Amelioration;
 import com.popoline.core.miniJeux.virusGame.Bug;
 import com.popoline.core.miniJeux.virusGame.PLayerVirusGame;
 import com.popoline.core.miniJeux.virusGame.VirusGame;
+import com.popoline.gdx.render.GdxOfficeRender;
 import com.popoline.globalGraphic.render.miniJeux.virusGame.VirusGameRender;
 
 import java.util.ArrayList;
@@ -100,6 +101,10 @@ public class GdxVirusGameRender extends VirusGameRender {
         float worldWidth = viewport.getWorldWidth();
         float worldHeight = viewport.getWorldHeight();
         virusGame.startGame();
+        if(!virusGame.isRunning()){
+            game.setScreen(new GdxOfficeRender(game));
+            return;
+        }
         camera.update();
         afficherFond(worldWidth, worldHeight);
         afficherMenu(worldWidth,worldHeight);
