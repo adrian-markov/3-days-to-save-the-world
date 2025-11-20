@@ -20,6 +20,7 @@ import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Rectangle;
 
 import com.popoline.core.Office;
+import com.popoline.core.objetsBureau.*;
 import com.popoline.core.ScoreSystem;
 import com.popoline.core.miniJeux.DayManager;
 import com.popoline.core.objetsBureau.CoffeeMachine;
@@ -57,6 +58,7 @@ public class GdxOfficeRender extends OfficeRender {
     private MenuRender menuRender;
     private DayManager dayManager;
     private ScoreSystem  scoreSystem;
+
 
     private int mapWidthInTiles;
     private int mapHeightInTiles;
@@ -129,7 +131,8 @@ public class GdxOfficeRender extends OfficeRender {
         batch = new SpriteBatch();
         font = new BitmapFont();
         layout = new GlyphLayout();
-        //Charegement des écritures
+
+
         Pixmap pm = new Pixmap(1, 1, Pixmap.Format.RGBA8888);
         pm.setColor(0f, 0f, 0f, 0.7f);
         pm.fill();
@@ -142,6 +145,10 @@ public class GdxOfficeRender extends OfficeRender {
 
         if (objectLayer != null) {
             for (MapObject obj : objectLayer.getObjects()) {
+
+                if (!(obj instanceof TiledMapTileMapObject)) {
+                    continue;
+                }
                 if (!(obj instanceof TiledMapTileMapObject)) continue;
 
                 TiledMapTileMapObject tileObj = (TiledMapTileMapObject) obj;
@@ -171,6 +178,12 @@ public class GdxOfficeRender extends OfficeRender {
                         break;
                     case "Eau":
                         objetsInteractifs.add(new Fontaine(x, y));
+                        break;
+                    case "Fridge":
+                        objetsInteractifs.add(new Fridge(x, y));
+                        break;
+                    case "Rick":
+                        objetsInteractifs.add(new Rick(x, y));
                         break;
                     default:
                         System.out.println("Type interactif non géré : " + type);
@@ -232,29 +245,30 @@ public class GdxOfficeRender extends OfficeRender {
 
         playerRenderer.render(batch, delta);
 
+
         if (world.getInteractionTimer() > 0f) {
             String msg = world.getInteractionMessage();
             if (msg != null && !msg.isEmpty()) {
 
-                // largeur max disponible (marges à gauche/droite)
+
                 float margin = 20f;
                 float padding = 10f;
                 float maxTextWidth = camera.viewportWidth - margin * 2f;
 
-                // calcul de la taille réelle du texte (avec wrap si nécessaire)
+
                 layout.setText(font, msg, Color.WHITE, maxTextWidth, Align.left, true);
                 float boxWidth = layout.width + padding * 2f;
                 float boxHeight = layout.height + padding * 2f;
 
-                // position de la boîte : centrée horizontalement, en bas de l'écran
+
                 float boxX = camera.position.x - camera.viewportWidth / 2f + (camera.viewportWidth - boxWidth) / 2f;
                 float boxY = camera.position.y - camera.viewportHeight / 2f + margin;
 
-                // dessiner le fond semi-transparent
+
                 batch.setColor(1f, 1f, 1f, 1f);
                 batch.draw(dialogBg, boxX, boxY, boxWidth, boxHeight);
 
-                // dessiner le texte
+
                 font.setColor(Color.WHITE);
                 font.draw(batch, layout,
                     boxX + padding,
@@ -297,7 +311,7 @@ public class GdxOfficeRender extends OfficeRender {
         batch.begin();
 
         for (MapObject obj : objectLayer.getObjects()) {
-            // Si c’est un TiledMapTileMapObject, on dessine sa texture
+
             if (obj instanceof TiledMapTileMapObject) {
                 TiledMapTileMapObject tileObj = (TiledMapTileMapObject) obj;
                 String type = tileObj.getTile().getProperties().get("type", String.class);
@@ -318,12 +332,11 @@ public class GdxOfficeRender extends OfficeRender {
                     System.out.println("⚠️ Pas de texture pour le type : " + type);
                 }
 
-                // Et on récupère les rectangles de collision du tile (dans le tileset)
+
                 MapObjects collisions = tileObj.getTile().getObjects();
                 for (MapObject subObj : collisions) {
                     if (subObj instanceof RectangleMapObject) {
                         Rectangle rect = ((RectangleMapObject) subObj).getRectangle();
-                        // On ajuste la position du rectangle au placement du tile
                         rect = new Rectangle(rect.x + x, rect.y + y, rect.width, rect.height);
                         world.addCollision(rect.x, rect.y, rect.width, rect.height);
                     }

@@ -16,7 +16,10 @@ public class Office {
     private final DayManager dayManager = new DayManager();
     private final List<Rect> collisions;
 
-    // Pour l’affichage du message en jeu
+    // Tuto / missions
+    private final Tuto tuto;
+
+    // pour l’affichage du message en jeu
     private String interactionMessage = "";
     private float interactionTimer = 0f; // en secondes
 
@@ -25,6 +28,7 @@ public class Office {
         this.input = input;
         this.player = new Player(16, 40);
         this.collisions = new ArrayList<>();
+        this.tuto = new Tuto();      // ✅ gestion des missions déportée ici
     }
 
     public void update(float delta) {
@@ -47,6 +51,18 @@ public class Office {
                 interactionMessage = objet.getMessage();
                 interactionTimer = 2f; // afficher pendant 2 secondes
                 lastInteracted = objet; // Met à jour le dernier objet interactif
+                // reset de l'ancien message
+                interactionMessage = "";
+                interactionTimer = 0f;
+
+                // on laisse l'objet gérer l'interaction avec accès au monde
+                objet.interaction(this);
+
+                // fallback : si l'objet n'a pas défini de message via startInteraction(),
+                // on garde l'ancien comportement qui affiche getMessage()
+                if (interactionMessage == null || interactionMessage.isEmpty()) {
+                    startInteraction(objet.getMessage()); // utilise la durée par défaut
+                }
             }
         }
 
@@ -66,21 +82,23 @@ public class Office {
         }
     }
 
-    public void addCollision(float x, float y, float width, float height){
+    public void addCollision(float x, float y, float width, float height) {
         collisions.add(new Rect(x, y, width, height));
     }
 
-    public void endDay(){
+    public void endDay() {
         dayManager.passDay();
         dayManager.crashDayMission();
     }
 
     public static class Rect {
         public float x, y, width, height;
-        public Rect(float x, float y, float width, float height){
+
+        public Rect(float x, float y, float width, float height) {
             this.x = x; this.y = y; this.width = width; this.height = height;
         }
-        public boolean overlaps(Rect other){
+
+        public boolean overlaps(Rect other) {
             return x < other.x + other.width && x + width > other.x &&
                 y < other.y + other.height && y + height > other.y;
         }
@@ -91,6 +109,18 @@ public class Office {
     }
 
     // Getters pour le rendu
+
+
+    public void startInteraction(String msg) {
+        // tu peux changer ici la durée par défaut
+        startInteraction(msg, 4f); // ex: 4 secondes
+    }
+
+    public void startInteraction(String msg, float duration) {
+        this.interactionMessage = (msg != null) ? msg : "";
+        this.interactionTimer = duration;
+    }
+
     public String getInteractionMessage() {
         return interactionMessage;
     }
@@ -106,5 +136,10 @@ public class Office {
 
     public void setLastInteracted(InteractiveObject obj) {
         lastInteracted = obj;
+    }
+
+
+    public Tuto getTuto() {
+        return tuto;
     }
 }
