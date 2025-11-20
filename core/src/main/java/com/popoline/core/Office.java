@@ -104,7 +104,7 @@ public class Office {
         return player;
     }
 
-    // --- API pour l'affichage des messages d'interaction ---
+
 
     public void startInteraction(String msg) {
         // tu peux changer ici la durée par défaut
@@ -124,7 +124,7 @@ public class Office {
         return interactionTimer;
     }
 
-    // --- Accès au tuto / missions ---
+
     public Tuto getTuto() {
         return tuto;
     }
