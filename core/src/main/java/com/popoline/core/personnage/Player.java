@@ -1,6 +1,7 @@
 package com.popoline.core.personnage;
 
 import com.popoline.core.objetsBureau.InteractiveObject;
+import com.popoline.core.Office;
 
 public class Player {
     private float x, y;
@@ -36,10 +37,10 @@ public class Player {
     }
 
     // ⬇⬇⬇ ICI le changement important
-    public boolean interact(InteractiveObject objet, boolean buttonEIsClick){
+    public boolean interact(InteractiveObject objet, boolean buttonEIsClick, Office world){
         if (objet.isPlayerClose(x, y) && buttonEIsClick) {
-            objet.interaction();      // console
-            return true;              // interaction réussie
+            objet.interaction(world);
+            return true;
         }
         return false;
     }

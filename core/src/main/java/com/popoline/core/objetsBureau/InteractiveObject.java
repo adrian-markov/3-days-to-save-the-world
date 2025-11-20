@@ -18,7 +18,7 @@ public abstract class InteractiveObject {
 
 
     public void interaction(Office world) {
-        interaction();
+        world.startInteraction(message);
     }
 
     public boolean isPlayerClose(float playerX, float playerY) {

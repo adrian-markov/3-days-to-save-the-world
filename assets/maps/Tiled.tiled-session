@@ -3,7 +3,7 @@
         "height": 4300,
         "width": 2
     },
-    "activeFile": "mapsbureau.tmx",
+    "activeFile": "objet.tsx",
     "expandedProjectPaths": [
         "."
     ],
@@ -57,8 +57,8 @@
             "scale": 2,
             "selectedLayer": 2,
             "viewCenter": {
-                "x": 885.5,
-                "y": 119.75
+                "x": 560.5,
+                "y": 82.75
             }
         },
         "objet.tsx": {
@@ -97,10 +97,10 @@
     "property.type": "object",
     "recentFiles": [
         "Tileset.tsx",
-        "objet.tsx",
         "Bureau1.tsx",
         "entree.tsx",
         "mapsbureau.tmx",
+        "objet.tsx",
         "bureau.tsx",
         "bureau directeur.tsx",
         "fridge.tsx",

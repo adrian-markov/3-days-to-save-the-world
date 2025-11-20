@@ -4,6 +4,7 @@ import com.popoline.globalGraphic.input.InputController;
 import com.popoline.core.miniJeux.DayManager;
 import com.popoline.core.objetsBureau.InteractiveObject;
 import com.popoline.core.personnage.Player;
+import com.popoline.core.Office;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -46,22 +47,16 @@ public class Office {
 
         // Interactions
         for (InteractiveObject objet : objects) {
-            boolean interacted = player.interact(objet, input.isEPressed());
+            boolean interacted = player.interact(objet, input.isEPressed(), this);
             if (interacted) {
-                interactionMessage = objet.getMessage();
-                interactionTimer = 2f; // afficher pendant 2 secondes
                 lastInteracted = objet; // Met à jour le dernier objet interactif
-                // reset de l'ancien message
-                interactionMessage = "";
-                interactionTimer = 0f;
 
-                // on laisse l'objet gérer l'interaction avec accès au monde
+                // Laisse l'objet gérer son interaction (message ou menu)
                 objet.interaction(this);
 
-                // fallback : si l'objet n'a pas défini de message via startInteraction(),
-                // on garde l'ancien comportement qui affiche getMessage()
+                // fallback : si l'objet n'a pas défini de message via startInteraction()
                 if (interactionMessage == null || interactionMessage.isEmpty()) {
-                    startInteraction(objet.getMessage()); // utilise la durée par défaut
+                    startInteraction(objet.getMessage());
                 }
             }
         }

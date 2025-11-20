@@ -99,7 +99,7 @@ public class GdxOfficeRender extends OfficeRender {
         texturesObjects = new HashMap<>();
         texturesObjects.put("CoffeeMachine", new Texture(Gdx.files.internal("maps/objets/coffee machine.png")));
         texturesObjects.put("Desk", new Texture(Gdx.files.internal("maps/objets/desk.png")));
-        texturesObjects.put("MyDesk", new Texture(Gdx.files.internal("maps/objets/deskface.png")));
+        texturesObjects.put("MyDesk", new Texture(Gdx.files.internal("maps/objets/mydesk.png")));
         texturesObjects.put("Deskj", new Texture(Gdx.files.internal("maps/objets/deskj.png")));
         texturesObjects.put("Deskjr", new Texture(Gdx.files.internal("maps/objets/deskjr.png")));
         texturesObjects.put("Deskface", new Texture(Gdx.files.internal("maps/objets/deskface.png")));
@@ -162,8 +162,6 @@ public class GdxOfficeRender extends OfficeRender {
 
                 float x = tileObj.getX();
                 float y = tileObj.getY();
-
-                System.out.println("Création objet interactif : type=" + type + " x=" + x + " y=" + y);
 
                 if (type == null) {
                     continue;
@@ -325,7 +323,6 @@ public class GdxOfficeRender extends OfficeRender {
                 float height = tileObj.getProperties().containsKey("height")
                     ? tileObj.getProperties().get("height", Float.class)
                     : tileHeight;
-
                 if (texture != null) {
                     batch.draw(texture, x, y, width, height);
                 } else {
