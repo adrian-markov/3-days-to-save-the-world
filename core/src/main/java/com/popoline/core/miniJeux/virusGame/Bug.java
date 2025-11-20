@@ -18,6 +18,9 @@ public class Bug {
         posY = rand.nextFloat() * heighScreen;
     }
 
+    public void isClicked(){
+        isClear = true;
+    }
     public float getPosX() {
         return posX;
     }
@@ -29,15 +32,6 @@ public class Bug {
     public boolean isClear() {
         return isClear;
     }
-
-    public void setClear(boolean clear) {
-        isClear = clear;
-    }
-
-    public static int getValeur() {
-        return valeur;
-    }
-
     public static void setValeur(int valeur) {
         Bug.valeur = valeur;
     }
@@ -50,4 +44,7 @@ public class Bug {
         Bug.vitesseAffichage = vitesseAffichage;
     }
 
+    public static int getValeur() {
+        return valeur;
+    }
 }

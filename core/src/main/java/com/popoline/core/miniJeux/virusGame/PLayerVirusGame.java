@@ -4,8 +4,8 @@ public class PLayerVirusGame {
     private int scoreBug;
 
     public void clique(Bug bug){
-        bug.isClear();
-        this.scoreBug += bug.getValeur();
+        bug.isClicked();
+        this.scoreBug += Bug.getValeur();
     }
 
     public void acheterAmelioration(Amelioration amelioration){

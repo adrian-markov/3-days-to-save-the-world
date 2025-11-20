@@ -33,6 +33,8 @@ public class VirusGame implements MiniGameManager {
         if (player.getScoreBug() > 2000){
             endGame();
         };
+        System.out.println("score : "+player.getScoreBug());
+        System.out.println("nbVirus : "+this.nbBug);
     }
 
     @Override
@@ -68,5 +70,10 @@ public class VirusGame implements MiniGameManager {
 
     public List<Bug> getBugs() {
         return bugs;
+    }
+    public void removeVirus() {
+        if(nbBug>0){
+            this.nbBug -=1;
+        }
     }
 }

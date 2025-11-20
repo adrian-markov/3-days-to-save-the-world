@@ -69,7 +69,7 @@ public class GdxOfficeRender extends OfficeRender {
 
 
     public GdxOfficeRender(Game game) {
-        this.game = this.game;
+        this.game = game;
         createOffice();
     }
 
