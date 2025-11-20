@@ -235,7 +235,30 @@ public class GdxOfficeRender extends OfficeRender {
         if (world.getInteractionTimer() > 0f) {
             String msg = world.getInteractionMessage();
             if (msg != null && !msg.isEmpty()) {
-                drawDialogue(msg);
+
+                // largeur max disponible (marges à gauche/droite)
+                float margin = 20f;
+                float padding = 10f;
+                float maxTextWidth = camera.viewportWidth - margin * 2f;
+
+                // calcul de la taille réelle du texte (avec wrap si nécessaire)
+                layout.setText(font, msg, Color.WHITE, maxTextWidth, Align.left, true);
+                float boxWidth = layout.width + padding * 2f;
+                float boxHeight = layout.height + padding * 2f;
+
+                // position de la boîte : centrée horizontalement, en bas de l'écran
+                float boxX = camera.position.x - camera.viewportWidth / 2f + (camera.viewportWidth - boxWidth) / 2f;
+                float boxY = camera.position.y - camera.viewportHeight / 2f + margin;
+
+                // dessiner le fond semi-transparent
+                batch.setColor(1f, 1f, 1f, 1f);
+                batch.draw(dialogBg, boxX, boxY, boxWidth, boxHeight);
+
+                // dessiner le texte
+                font.setColor(Color.WHITE);
+                font.draw(batch, layout,
+                    boxX + padding,
+                    boxY + boxHeight - padding); // texte en haut de la boîte
             }
         }
 
@@ -259,35 +282,6 @@ public class GdxOfficeRender extends OfficeRender {
 
         batch.end();
 
-        menuRender.afficherMenu(Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
-    }
-                // largeur max disponible (marges à gauche/droite)
-                float margin = 20f;
-                float padding = 10f;
-                float maxTextWidth = camera.viewportWidth - margin * 2f;
-
-                layout.setText(font, msg, Color.WHITE, maxTextWidth, Align.left, true);
-                float boxWidth = layout.width + padding * 2f;
-                float boxHeight = layout.height + padding * 2f;
-
-                // position de la boîte : centrée horizontalement, en bas de l'écran
-                float boxX = camera.position.x - camera.viewportWidth / 2f + (camera.viewportWidth - boxWidth) / 2f;
-                float boxY = camera.position.y - camera.viewportHeight / 2f + margin;
-
-                // dessiner le fond semi-transparent
-                batch.setColor(1f, 1f, 1f, 1f);
-                batch.draw(dialogBg, boxX, boxY, boxWidth, boxHeight);
-
-                // dessiner le texte
-                font.setColor(Color.WHITE);
-                font.draw(batch, layout,
-                    boxX + padding,
-                    boxY + boxHeight - padding); // texte en haut de la boîte
-            }
-        }
-
-        batch.end();
-        //Dessiner le menu
         menuRender.afficherMenu();
     }
 
