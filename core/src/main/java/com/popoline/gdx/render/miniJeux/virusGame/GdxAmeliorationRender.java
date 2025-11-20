@@ -1,19 +1,16 @@
 package com.popoline.gdx.render.miniJeux.virusGame;
 
-import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.popoline.core.miniJeux.virusGame.Amelioration;
 import com.popoline.core.miniJeux.virusGame.PLayerVirusGame;
 import com.popoline.core.miniJeux.virusGame.VirusGame;
+import com.popoline.globalGraphic.render.miniJeux.virusGame.AmeliorationRender;
 
-import java.awt.*;
-
-public class GdxAmeliorationRender{
+public class GdxAmeliorationRender extends AmeliorationRender {
     private ShapeRenderer fondNoir;
     private Amelioration amelioration;
     private float x,y;
@@ -30,7 +27,7 @@ public class GdxAmeliorationRender{
         this.amelioration = amelioration;
         fondNoir = new ShapeRenderer();
     }
-
+    @Override
     public void afficherAmelioration(OrthographicCamera camera, float x, float y, SpriteBatch batch){
         this.x = x;
         this.y = y;
@@ -47,22 +44,22 @@ public class GdxAmeliorationRender{
         fontSmallSmall.draw(batch,amelioration.getDescription(),x-89,y-55);
 
     }
-
+    @Override
     public void Acheter(float posXSouris, float posYSouris, PLayerVirusGame player , Amelioration amelioration, VirusGame virusGame){
         if (!amelioration.isBought() && (posXSouris >= x && posXSouris <= (y + 20)) && (posYSouris >= x && posYSouris <= y )) {
             amelioration.setIsBought(true);
             player.acheterAmelioration(amelioration, virusGame, 1,2);
         }
     }
-
+    @Override
     public void dispose(){
         fondNoir.dispose();
         fontSmall.dispose();
         fontLarge.dispose();
         fontSmallSmall.dispose();
     }
-
-    public Amelioration getAmelioration(){
+@Override
+public Amelioration getAmelioration(){
         return amelioration;
     }
 }

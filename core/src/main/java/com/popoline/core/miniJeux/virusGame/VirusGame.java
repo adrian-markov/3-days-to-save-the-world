@@ -18,7 +18,7 @@ public class VirusGame implements MiniGameManager {
         bugs = new ArrayList<Bug>();
         ameliorations = new ArrayList<Amelioration>();
         virusList = new ArrayList<>();
-        nbBug = 30;
+        nbBug = 60;
         createAmelioration();
     }
     public boolean gagner(){
