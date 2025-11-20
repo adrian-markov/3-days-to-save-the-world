@@ -40,6 +40,7 @@ public class GdxVirusGameRender extends VirusGameRender {
     private  BitmapFont fontSmall;
     private  BitmapFont fontSmallSmall;
     private SpriteBatch batch;
+    private float boostVitesse;
     public GdxVirusGameRender(Game game) {
         this.game = game;
         create();
@@ -47,6 +48,7 @@ public class GdxVirusGameRender extends VirusGameRender {
 
     @Override
     public void create() {
+        this.boostVitesse = 1f;
         batch = new SpriteBatch();
         camera = new OrthographicCamera();
         viewport = new FitViewport(VIRTUAL_WIDTH, VIRTUAL_HEIGHT, camera);
@@ -145,6 +147,9 @@ public class GdxVirusGameRender extends VirusGameRender {
                             virusList.add(new GdxVirusRender(bug));
                         }
                     }
+                    if(amelioration.getBonusVitesse()>0){
+                        boostVitesse /= amelioration.getBonusVitesse();
+                    }
                     System.out.println("Acheter");
                 }else{
                     System.out.println("trop cher");
@@ -168,11 +173,13 @@ public class GdxVirusGameRender extends VirusGameRender {
 
     public void afficherVirus(float delta){
         timer += delta;
-        if (timer >= 1f && currentVirusIndex < virusList.size()) {
+        if (timer >= boostVitesse && currentVirusIndex < virusList.size()) {
             currentVirusList.add(virusList.get(currentVirusIndex));
             currentVirusIndex++;
             timer = 0f;
         }
+        System.out.println(boostVitesse);
+
 
         if (Gdx.input.justTouched()) {
             Vector3 souris = new Vector3(Gdx.input.getX(), Gdx.input.getY(), 0);
