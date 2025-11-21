@@ -16,19 +16,22 @@ public class Office {
     private final DayManager dayManager = new DayManager();
     private final List<Rect> collisions;
 
-    // Tuto / missions
+
     private final Tuto tuto;
 
-    // pour l’affichage du message en jeu
+
     private String interactionMessage = "";
     private float interactionTimer = 0f; // en secondes
+
+
+    private boolean deskCustomizationActive = false;
 
     public Office(InputController input, List<InteractiveObject> objets) {
         this.objects = objets;
         this.input = input;
         this.player = new Player(16, 40);
         this.collisions = new ArrayList<>();
-        this.tuto = new Tuto();      // ✅ gestion des missions déportée ici
+        this.tuto = new Tuto();      // gestion des missions
     }
 
     public void update(float delta) {
@@ -49,24 +52,25 @@ public class Office {
             boolean interacted = player.interact(objet, input.isEPressed());
             if (interacted) {
                 interactionMessage = objet.getMessage();
-                interactionTimer = 2f; // afficher pendant 2 secondes
-                lastInteracted = objet; // Met à jour le dernier objet interactif
-                // reset de l'ancien message
+                interactionTimer = 2f;
+                lastInteracted = objet;
+
+
                 interactionMessage = "";
                 interactionTimer = 0f;
 
-                // on laisse l'objet gérer l'interaction avec accès au monde
+
                 objet.interaction(this);
 
-                // fallback : si l'objet n'a pas défini de message via startInteraction(),
-                // on garde l'ancien comportement qui affiche getMessage()
+
+
                 if (interactionMessage == null || interactionMessage.isEmpty()) {
-                    startInteraction(objet.getMessage()); // utilise la durée par défaut
+                    startInteraction(objet.getMessage()); // durée par défaut
                 }
             }
         }
 
-        // Collisions
+
         Rect playerRect = new Rect(player.getX(), player.getY(), 20, 3);
         for (Rect rect : collisions){
             if (playerRect.overlaps(rect)){
@@ -75,7 +79,7 @@ public class Office {
             }
         }
 
-        // Décrémenter le timer
+
         if (interactionTimer > 0f) {
             interactionTimer -= delta;
             if (interactionTimer < 0f) interactionTimer = 0f;
@@ -108,12 +112,13 @@ public class Office {
         return player;
     }
 
-    // Getters pour le rendu
+
+
 
 
     public void startInteraction(String msg) {
-        // tu peux changer ici la durée par défaut
-        startInteraction(msg, 4f); // ex: 4 secondes
+
+        startInteraction(msg, 4f);
     }
 
     public void startInteraction(String msg, float duration) {
@@ -129,7 +134,7 @@ public class Office {
         return interactionTimer;
     }
 
-    // Getter et setter pour le dernier objet interacté
+
     public InteractiveObject getLastInteracted() {
         return lastInteracted;
     }
@@ -139,7 +144,25 @@ public class Office {
     }
 
 
+    public void clearLastInteracted() {
+        this.lastInteracted = null;
+    }
+
+
     public Tuto getTuto() {
         return tuto;
+    }
+
+
+    public void startDeskCustomization() {
+        deskCustomizationActive = true;
+    }
+
+    public void stopDeskCustomization() {
+        deskCustomizationActive = false;
+    }
+
+    public boolean isDeskCustomizationActive() {
+        return deskCustomizationActive;
     }
 }

@@ -57,14 +57,14 @@
             "scale": 2,
             "selectedLayer": 2,
             "viewCenter": {
-                "x": 885.5,
+                "x": 559.25,
                 "y": 119.75
             }
         },
         "objet.tsx": {
             "dynamicWrapping": true,
             "scaleInDock": 1,
-            "scaleInEditor": 3
+            "scaleInEditor": 0.33
         },
         "tileset2.tsx": {
             "dynamicWrapping": false,
@@ -94,7 +94,7 @@
         "Bureau1.tsx"
     ],
     "project": "Tiled.tiled-project",
-    "property.type": "object",
+    "property.type": "string",
     "recentFiles": [
         "Tileset.tsx",
         "objet.tsx",

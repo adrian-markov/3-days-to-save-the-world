@@ -4,8 +4,12 @@ import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.OrthographicCamera;
+import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.graphics.g2d.*;
+import com.badlogic.gdx.graphics.g2d.BitmapFont;
+import com.badlogic.gdx.graphics.g2d.BitmapFontCache;
+import com.badlogic.gdx.graphics.g2d.GlyphLayout;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.maps.MapLayer;
 import com.badlogic.gdx.maps.MapObject;
 import com.badlogic.gdx.maps.MapObjects;
@@ -18,29 +22,30 @@ import com.badlogic.gdx.maps.tiled.objects.TiledMapTileMapObject;
 import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Rectangle;
+import com.badlogic.gdx.utils.Align;
 
 import com.popoline.core.Office;
-import com.popoline.core.objetsBureau.*;
 import com.popoline.core.ScoreSystem;
+import com.popoline.core.Tuto;
 import com.popoline.core.miniJeux.DayManager;
 import com.popoline.core.objetsBureau.CoffeeMachine;
 import com.popoline.core.objetsBureau.Fontaine;
+import com.popoline.core.objetsBureau.Fridge;
 import com.popoline.core.objetsBureau.InteractiveObject;
 import com.popoline.core.objetsBureau.MonBureau;
+import com.popoline.core.objetsBureau.Rick;
 import com.popoline.core.personnage.Player;
 import com.popoline.gdx.input.GdxInputController;
 import com.popoline.globalGraphic.render.MenuRender;
 import com.popoline.globalGraphic.render.OfficeRender;
 import com.popoline.globalGraphic.render.PlayerRender;
-import com.badlogic.gdx.graphics.Pixmap;
-import com.badlogic.gdx.graphics.g2d.GlyphLayout;
-import com.badlogic.gdx.utils.Align;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
 public class GdxOfficeRender extends OfficeRender {
+
     private TiledMap map;
     private OrthogonalTiledMapRenderer renderer;
     private OrthographicCamera camera;
@@ -57,8 +62,7 @@ public class GdxOfficeRender extends OfficeRender {
     private Texture dialogBg;
     private MenuRender menuRender;
     private DayManager dayManager;
-    private ScoreSystem  scoreSystem;
-
+    private ScoreSystem scoreSystem;
 
     private int mapWidthInTiles;
     private int mapHeightInTiles;
@@ -67,7 +71,6 @@ public class GdxOfficeRender extends OfficeRender {
     private float mapPixelWidth;
     private float mapPixelHeight;
     private Game game;
-
 
     private boolean showMiniGameMenu = false;
 
@@ -78,7 +81,6 @@ public class GdxOfficeRender extends OfficeRender {
 
     @Override
     public void createOffice() {
-        // Chargement de la map
         try {
             map = new TmxMapLoader().load("maps/mapsbureau.tmx");
         } catch (Exception e) {
@@ -95,7 +97,7 @@ public class GdxOfficeRender extends OfficeRender {
         mapPixelWidth = mapWidthInTiles * tileWidth;
         mapPixelHeight = mapHeightInTiles * tileHeight;
 
-        // Configuration des objets (textures)
+        // --- TEXTURES ---
         texturesObjects = new HashMap<>();
         texturesObjects.put("CoffeeMachine", new Texture(Gdx.files.internal("maps/objets/coffee machine.png")));
         texturesObjects.put("Desk", new Texture(Gdx.files.internal("maps/objets/desk.png")));
@@ -120,18 +122,33 @@ public class GdxOfficeRender extends OfficeRender {
         texturesObjects.put("Flower2", new Texture(Gdx.files.internal("maps/objets/flower2.png")));
         texturesObjects.put("Bureauboss", new Texture(Gdx.files.internal("maps/objets/bureauboss.png")));
         texturesObjects.put("Sexycanap", new Texture(Gdx.files.internal("maps/objets/sexy canap.png")));
-        texturesObjects.put("TableRonde",new Texture(Gdx.files.internal("maps/objets/tableRonde.png")));
+        texturesObjects.put("TableRonde", new Texture(Gdx.files.internal("maps/objets/tableRonde.png")));
 
-        // Configuration de la caméra
+
+        texturesObjects.put("MyDesk_BLUE_false",
+            new Texture(Gdx.files.internal("maps/objets/desk_blue.png")));
+        texturesObjects.put("MyDesk_BLUE_true",
+            new Texture(Gdx.files.internal("maps/objets/desk_blue_plant.png")));
+
+        texturesObjects.put("MyDesk_GREEN_false",
+            new Texture(Gdx.files.internal("maps/objets/desk_green.png")));
+        texturesObjects.put("MyDesk_GREEN_true",
+            new Texture(Gdx.files.internal("maps/objets/desk_green_plant.png")));
+
+        texturesObjects.put("MyDesk_YELLOW_false",
+            new Texture(Gdx.files.internal("maps/objets/desk_yellow.png")));
+        texturesObjects.put("MyDesk_YELLOW_true",
+            new Texture(Gdx.files.internal("maps/objets/desk_yellow_plant.png")));
+
+        // --- CAMERA ---
         camera = new OrthographicCamera();
         camera.setToOrtho(false, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
         camera.update();
 
-        // Chargement du player & rendu
+        // --- RENDERING ---
         batch = new SpriteBatch();
         font = new BitmapFont();
         layout = new GlyphLayout();
-
 
         Pixmap pm = new Pixmap(1, 1, Pixmap.Format.RGBA8888);
         pm.setColor(0f, 0f, 0f, 0.7f);
@@ -139,23 +156,18 @@ public class GdxOfficeRender extends OfficeRender {
         dialogBg = new Texture(pm);
         pm.dispose();
 
-        // ➜ Ajouter dans une liste d'objets interactifs nos objets du jeu
+        // --- OBJETS INTERACTIFS ---
         List<InteractiveObject> objetsInteractifs = new ArrayList<>();
         MapLayer objectLayer = map.getLayers().get("objets");
 
         if (objectLayer != null) {
             for (MapObject obj : objectLayer.getObjects()) {
 
-                if (!(obj instanceof TiledMapTileMapObject)) {
-                    continue;
-                }
                 if (!(obj instanceof TiledMapTileMapObject)) continue;
 
                 TiledMapTileMapObject tileObj = (TiledMapTileMapObject) obj;
 
-                // 1) Essayer de lire le type sur l'objet
                 String type = obj.getProperties().get("type", String.class);
-                // 2) Si null, essayer sur le tile (comme pour le rendu)
                 if (type == null) {
                     type = tileObj.getTile().getProperties().get("type", String.class);
                 }
@@ -165,9 +177,7 @@ public class GdxOfficeRender extends OfficeRender {
 
                 System.out.println("Création objet interactif : type=" + type + " x=" + x + " y=" + y);
 
-                if (type == null) {
-                    continue;
-                }
+                if (type == null) continue;
 
                 switch (type) {
                     case "CoffeeMachine":
@@ -194,7 +204,6 @@ public class GdxOfficeRender extends OfficeRender {
 
         System.out.println("Nombre d'objets interactifs : " + objetsInteractifs.size());
 
-        // Monde du jeu
         world = new Office(new GdxInputController(), objetsInteractifs);
         player = world.getPlayer();
         playerRenderer = new GdxPlayerRender(player);
@@ -211,14 +220,28 @@ public class GdxOfficeRender extends OfficeRender {
         camera.update();
     }
 
+
+    public void onCloseDesk() {
+        world.clearLastInteracted();
+    }
+
+
+    public void openDeskCustomization() {
+        Tuto tuto = world.getTuto();
+        world.startDeskCustomization();
+        world.startInteraction(
+            "Choisis ton bureau : 1=Bleu, 2=Vert, 3=Jaune, P=Plante ON/OFF, Entrée pour valider."
+        );
+    }
+
     @Override
     public void render(float delta) {
         world.update(delta);
-        //Fait en sorte que le perso ne sorte pas de l'écran
+
         float clampedX = MathUtils.clamp(player.getX(), 0, mapPixelWidth - playerRenderer.getWidth());
         float clampedY = MathUtils.clamp(player.getY(), 0, mapPixelHeight - playerRenderer.getHeight());
         player.setPosition(clampedX, clampedY);
-        // Déplacement de la caméra pour suivre le joueur
+
         camera.position.x = MathUtils.clamp(
             player.getX() + playerRenderer.getWidth() / 2f,
             camera.viewportWidth / 2,
@@ -231,65 +254,123 @@ public class GdxOfficeRender extends OfficeRender {
         );
         camera.update();
 
-        // Dessiner la map
         renderer.setView(camera);
         renderer.render();
-        // Dessiner les objets dans la map
         drawObjects();
-        // Dessiner les colisions des murs
         createCollisionWall();
 
-        // Dessiner le joueur + la boîte de dialogue
         batch.setProjectionMatrix(camera.combined);
         batch.begin();
 
         playerRenderer.render(batch, delta);
 
-
+        // --- BOÎTE DE DIALOGUE ---
         if (world.getInteractionTimer() > 0f) {
             String msg = world.getInteractionMessage();
             if (msg != null && !msg.isEmpty()) {
-
 
                 float margin = 20f;
                 float padding = 10f;
                 float maxTextWidth = camera.viewportWidth - margin * 2f;
 
-
                 layout.setText(font, msg, Color.WHITE, maxTextWidth, Align.left, true);
                 float boxWidth = layout.width + padding * 2f;
                 float boxHeight = layout.height + padding * 2f;
 
-
                 float boxX = camera.position.x - camera.viewportWidth / 2f + (camera.viewportWidth - boxWidth) / 2f;
                 float boxY = camera.position.y - camera.viewportHeight / 2f + margin;
-
 
                 batch.setColor(1f, 1f, 1f, 1f);
                 batch.draw(dialogBg, boxX, boxY, boxWidth, boxHeight);
 
-
                 font.setColor(Color.WHITE);
                 font.draw(batch, layout,
                     boxX + padding,
-                    boxY + boxHeight - padding); // texte en haut de la boîte
+                    boxY + boxHeight - padding);
             }
         }
 
-        if (world.getLastInteracted() instanceof MonBureau) {
-            // Activer le menu si pas déjà
-            if (!showMiniGameMenu) showMiniGameMenu = true;
-            if (showMiniGameMenu) {
-                font.setColor(Color.WHITE);
-                font.draw(batch, "1. Jouer à Snake", camera.position.x - 100, camera.position.y + 20);
-                font.draw(batch, "2. Annuler", camera.position.x - 100, camera.position.y - 10);
 
-                if (Gdx.input.isKeyJustPressed(com.badlogic.gdx.Input.Keys.NUM_1)) {
-                    showMiniGameMenu = false;
-                    game.setScreen(new GdxSnakeGameRender(game)); // lancer Snake
-                } else if (Gdx.input.isKeyJustPressed(com.badlogic.gdx.Input.Keys.NUM_2) ||
-                    Gdx.input.isKeyJustPressed(com.badlogic.gdx.Input.Keys.ESCAPE)) {
-                    showMiniGameMenu = false; // annuler
+        if (world.isDeskCustomizationActive()) {
+            Tuto tuto = world.getTuto();
+
+
+            float boxWidth = 300f;
+            float boxHeight = 140f;
+            float boxX = camera.position.x - boxWidth / 2f;
+            float boxY = camera.position.y - boxHeight / 2f + 40f;
+
+            batch.setColor(1f, 1f, 1f, 1f);
+            batch.draw(dialogBg, boxX, boxY, boxWidth, boxHeight);
+
+            float baseX = boxX + 15f;
+            float baseY = boxY + boxHeight - 20f;
+
+            font.setColor(Color.WHITE);
+            font.draw(batch, "PERSONNALISE TON BUREAU", baseX, baseY);
+            font.draw(batch, "1 - Bleu", baseX, baseY - 20);
+            font.draw(batch, "2 - Vert", baseX, baseY - 35);
+            font.draw(batch, "3 - Jaune", baseX, baseY - 50);
+            font.draw(batch, "P - Plante : " + (tuto.isDeskHasPlant() ? "OUI" : "NON"),
+                baseX, baseY - 65);
+            font.draw(batch, "ENTRER - Valider   /   ESC - Annuler",
+                baseX, baseY - 85);
+
+            if (Gdx.input.isKeyJustPressed(com.badlogic.gdx.Input.Keys.NUM_1)) {
+                tuto.setDeskColor(Tuto.DeskColor.BLUE);
+            }
+            if (Gdx.input.isKeyJustPressed(com.badlogic.gdx.Input.Keys.NUM_2)) {
+                tuto.setDeskColor(Tuto.DeskColor.GREEN);
+            }
+            if (Gdx.input.isKeyJustPressed(com.badlogic.gdx.Input.Keys.NUM_3)) {
+                tuto.setDeskColor(Tuto.DeskColor.YELLOW);
+            }
+
+            if (Gdx.input.isKeyJustPressed(com.badlogic.gdx.Input.Keys.P)) {
+                tuto.setDeskHasPlant(!tuto.isDeskHasPlant());
+            }
+
+            if (Gdx.input.isKeyJustPressed(com.badlogic.gdx.Input.Keys.ENTER)) {
+                tuto.setMissionBureauTerminee(true);
+                world.stopDeskCustomization();
+                world.startInteraction("Ton nouveau bureau est installé.");
+            }
+
+            if (Gdx.input.isKeyJustPressed(com.badlogic.gdx.Input.Keys.ESCAPE)) {
+                world.stopDeskCustomization();
+                world.startInteraction("Tu changes d'avis pour l'instant.");
+            }
+        }
+
+
+        if (!world.isDeskCustomizationActive()
+            && world.getLastInteracted() instanceof MonBureau) {
+
+            Tuto tuto = world.getTuto();
+
+
+            if (tuto.isMissionBureauTerminee()) {
+                showMiniGameMenu = false;
+                batch.end();
+                game.setScreen(new GdxDeskRender(game, this));
+                return;
+            } else {
+
+                if (!showMiniGameMenu) showMiniGameMenu = true;
+                if (showMiniGameMenu) {
+                    font.setColor(Color.WHITE);
+                    font.draw(batch, "1. Jouer à Snake", camera.position.x - 100, camera.position.y + 20);
+                    font.draw(batch, "2. Annuler", camera.position.x - 100, camera.position.y - 10);
+
+                    if (Gdx.input.isKeyJustPressed(com.badlogic.gdx.Input.Keys.NUM_1)) {
+                        showMiniGameMenu = false;
+                        batch.end();
+                        game.setScreen(new GdxSnakeGameRender(game));
+                        return;
+                    } else if (Gdx.input.isKeyJustPressed(com.badlogic.gdx.Input.Keys.NUM_2)
+                        || Gdx.input.isKeyJustPressed(com.badlogic.gdx.Input.Keys.ESCAPE)) {
+                        showMiniGameMenu = false;
+                    }
                 }
             }
         }
@@ -314,25 +395,56 @@ public class GdxOfficeRender extends OfficeRender {
 
             if (obj instanceof TiledMapTileMapObject) {
                 TiledMapTileMapObject tileObj = (TiledMapTileMapObject) obj;
-                String type = tileObj.getTile().getProperties().get("type", String.class);
-                Texture texture = texturesObjects.get(type);
+
+                String type = obj.getProperties().get("type", String.class);
+                if (type == null) {
+                    type = tileObj.getTile().getProperties().get("type", String.class);
+                }
+
+                Texture texture;
+
+                if ("MyDesk".equals(type)) {
+                    Tuto tuto = world.getTuto();
+                    Tuto.DeskColor color = tuto.getDeskColor();
+                    boolean hasPlant = tuto.isDeskHasPlant();
+
+                    String key = "MyDesk_" + color.name() + "_" + hasPlant;
+                    texture = texturesObjects.get(key);
+                    if (texture == null) {
+                        texture = texturesObjects.get("MyDesk_BLUE_false");
+                    }
+                } else {
+                    texture = texturesObjects.get(type);
+                }
 
                 float x = tileObj.getX();
                 float y = tileObj.getY();
                 float width = tileObj.getProperties().containsKey("width")
                     ? tileObj.getProperties().get("width", Float.class)
-                    : tileWidth; // fallback si non défini
+                    : tileWidth;
                 float height = tileObj.getProperties().containsKey("height")
                     ? tileObj.getProperties().get("height", Float.class)
                     : tileHeight;
 
                 if (texture != null) {
-                    batch.draw(texture, x, y, width, height);
+
+                    if ("MyDesk".equals(type)) {
+                        float scale = 1.2f;
+                        float texW = texture.getWidth() * scale;
+                        float texH = texture.getHeight() * scale;
+
+                        float drawX = x + (width - texW) / 1.8f;
+                        float drawY = y - (texH - height) * 0.5f;
+
+                        batch.draw(texture, drawX, drawY, texW, texH);
+                    } else {
+                        batch.draw(texture, x, y, width, height);
+                    }
                 } else {
                     System.out.println("⚠️ Pas de texture pour le type : " + type);
                 }
 
-
+                // collisions
                 MapObjects collisions = tileObj.getTile().getObjects();
                 for (MapObject subObj : collisions) {
                     if (subObj instanceof RectangleMapObject) {
@@ -343,6 +455,7 @@ public class GdxOfficeRender extends OfficeRender {
                 }
             }
         }
+
         batch.end();
     }
 
@@ -389,8 +502,12 @@ public class GdxOfficeRender extends OfficeRender {
         for (Texture texture : texturesObjects.values()) texture.dispose();
     }
 
-    @Override public void show() {}
-    @Override public void pause() {}
-    @Override public void resume() {}
-    @Override public void hide() {}
+    @Override
+    public void show() {}
+    @Override
+    public void pause() {}
+    @Override
+    public void resume() {}
+    @Override
+    public void hide() {}
 }

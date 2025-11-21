@@ -2,17 +2,17 @@
 <map version="1.10" tiledversion="1.11.2" orientation="orthogonal" renderorder="right-down" width="81" height="15" tilewidth="16" tileheight="16" infinite="0" nextlayerid="5" nextobjectid="145">
  <tileset firstgid="1" source="Tileset.tsx"/>
  <tileset firstgid="145" source="objet.tsx"/>
- <tileset firstgid="180" source="tileset3.tsx"/>
- <tileset firstgid="216" source="Bureau1.tsx"/>
- <tileset firstgid="252" source="entree.tsx"/>
+ <tileset firstgid="181" source="tileset3.tsx"/>
+ <tileset firstgid="217" source="Bureau1.tsx"/>
+ <tileset firstgid="253" source="entree.tsx"/>
  <layer id="2" name="ground" width="81" height="15">
   <data encoding="base64" compression="zlib">
-   eJztllEKgCAQRFe9/4XqIkVBJ4lK6EMiVNjZMJyPhx/KjDxUdCLibo4XXAZfmEdh1RNzFwBpZo8Ot4tZOdKhHjrUn8OQ8PQXCviKNQisemLuCmBXEPcwfoBVDyqXDrEOgytDh3RokVvjLccg/2UC0atDATrkXeZ72EIu/zZ02ELuCWuCiUI=
+   eJztllEKgCAQRFft/heqixQFnSRKCJEIDXY2jObjobgwKw8VnYi4kzTJuFlK+EINiVWfmDsDyDP/6HA9mJQjHeqhQ/05DBnXJkHK+EodhVWfmLsA2BTEPQwvYNUHlUuHWIedq0OHdGiR+8RbiV6+ywjirw4F6JB3me9hC7n829BhC7k7Ym502A==
   </data>
  </layer>
  <layer id="1" name="background" width="81" height="15">
   <data encoding="base64" compression="zlib">
-   eJzt0zsKwCAQBNDddF4nv978enMET5KjZ0FCBJso2WJhHgw2MsWgRC/mFJcF6jy7cXbWGCSjZJLMP9yzKH9/3PAOV8km2SXHD/csclwG6nRcBgAAvumJLuV+U70tFtnQK+3oU7+Z3lan7BeUNgyp30xvq6j8l6OxXgCw6wbYSgym
+   eJzt0zsKwCAQBNDVdB4nv978enMET5KjZ0FCBJso2WJhHgw2MsWgRC9rUlwWqPPsZrOzxsAZORNn/uGeRvn7sw3vcOVsnJ1z/HBPI2fKQJ3OlAEAgG96oku4X1Vvi4U39EI7+tSvprfVyfsFoQ1D6lfT2yoK/+WorBcA9LoBccgMvw==
   </data>
  </layer>
  <objectgroup id="4" name="objets">
@@ -40,7 +40,11 @@
   <object id="63" gid="160" x="790.625" y="25.375" width="28.5" height="25.625"/>
   <object id="64" gid="160" x="811.5" y="25.375" width="29.125" height="25.5"/>
   <object id="67" gid="164" x="560.667" y="109.333" width="65.6667" height="41.3333"/>
-  <object id="68" gid="166" x="470.333" y="111" width="62.6667" height="43.3333"/>
+  <object id="68" gid="166" x="470.333" y="111" width="62.6667" height="43.3333">
+   <properties>
+    <property name="type" value="MyDesk"/>
+   </properties>
+  </object>
   <object id="69" gid="165" x="381.333" y="112" width="68.3333" height="45"/>
   <object id="76" gid="167" x="275.333" y="225" width="69.6667" height="52"/>
   <object id="78" gid="164" x="275.167" y="111" width="65.6667" height="41.3333"/>
