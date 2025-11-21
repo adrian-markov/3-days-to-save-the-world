@@ -25,6 +25,8 @@ import com.badlogic.gdx.math.Rectangle;
 import com.badlogic.gdx.utils.Align;
 
 import com.popoline.core.Office;
+import com.popoline.core.miniJeux.Introduction;
+import com.popoline.core.objetsBureau.*;
 import com.popoline.core.ScoreSystem;
 import com.popoline.core.Tuto;
 import com.popoline.core.miniJeux.DayManager;
@@ -36,9 +38,17 @@ import com.popoline.core.objetsBureau.MonBureau;
 import com.popoline.core.objetsBureau.Rick;
 import com.popoline.core.personnage.Player;
 import com.popoline.gdx.input.GdxInputController;
+import com.popoline.gdx.render.miniJeux.virusGame.GdxVirusGameRender;
+import com.popoline.gdx.render.miniJeux.virusGame.GdxVirusRender;
+import com.popoline.gdx.render.paramGame.GdxIntroductionRender;
 import com.popoline.globalGraphic.render.MenuRender;
 import com.popoline.globalGraphic.render.OfficeRender;
 import com.popoline.globalGraphic.render.PlayerRender;
+import com.badlogic.gdx.graphics.Pixmap;
+import com.badlogic.gdx.graphics.g2d.GlyphLayout;
+import com.badlogic.gdx.utils.Align;
+import com.popoline.globalGraphic.render.miniJeux.virusGame.VirusGameRender;
+import com.popoline.globalGraphic.render.paramGame.IntroductionRender;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -175,9 +185,9 @@ public class GdxOfficeRender extends OfficeRender {
                 float x = tileObj.getX();
                 float y = tileObj.getY();
 
-                System.out.println("Création objet interactif : type=" + type + " x=" + x + " y=" + y);
-
-                if (type == null) continue;
+                if (type == null) {
+                    continue;
+                }
 
                 switch (type) {
                     case "CoffeeMachine":
@@ -196,7 +206,6 @@ public class GdxOfficeRender extends OfficeRender {
                         objetsInteractifs.add(new Rick(x, y));
                         break;
                     default:
-                        System.out.println("Type interactif non géré : " + type);
                         break;
                 }
             }
@@ -287,7 +296,8 @@ public class GdxOfficeRender extends OfficeRender {
                 font.setColor(Color.WHITE);
                 font.draw(batch, layout,
                     boxX + padding,
-                    boxY + boxHeight - padding);
+                    boxY + boxHeight - padding
+                );
             }
         }
 
@@ -315,7 +325,8 @@ public class GdxOfficeRender extends OfficeRender {
             font.draw(batch, "P - Plante : " + (tuto.isDeskHasPlant() ? "OUI" : "NON"),
                 baseX, baseY - 65);
             font.draw(batch, "ENTRER - Valider   /   ESC - Annuler",
-                baseX, baseY - 85);
+                baseX, baseY - 85
+            );
 
             if (Gdx.input.isKeyJustPressed(com.badlogic.gdx.Input.Keys.NUM_1)) {
                 tuto.setDeskColor(Tuto.DeskColor.BLUE);
@@ -353,7 +364,8 @@ public class GdxOfficeRender extends OfficeRender {
             if (tuto.isMissionBureauTerminee()) {
                 showMiniGameMenu = false;
                 batch.end();
-                game.setScreen(new GdxDeskRender(game, this));
+                game.setScreen(new GdxDeskRender(game, this)
+                );
                 return;
             } else {
 
@@ -362,22 +374,11 @@ public class GdxOfficeRender extends OfficeRender {
                     font.setColor(Color.WHITE);
                     font.draw(batch, "1. Jouer à Snake", camera.position.x - 100, camera.position.y + 20);
                     font.draw(batch, "2. Annuler", camera.position.x - 100, camera.position.y - 10);
-
-                    if (Gdx.input.isKeyJustPressed(com.badlogic.gdx.Input.Keys.NUM_1)) {
-                        showMiniGameMenu = false;
-                        batch.end();
-                        game.setScreen(new GdxSnakeGameRender(game));
-                        return;
-                    } else if (Gdx.input.isKeyJustPressed(com.badlogic.gdx.Input.Keys.NUM_2)
-                        || Gdx.input.isKeyJustPressed(com.badlogic.gdx.Input.Keys.ESCAPE)) {
-                        showMiniGameMenu = false;
-                    }
                 }
             }
         }
 
         batch.end();
-
         menuRender.afficherMenu();
     }
 
@@ -503,12 +504,8 @@ public class GdxOfficeRender extends OfficeRender {
         for (Texture texture : texturesObjects.values()) texture.dispose();
     }
 
-    @Override
-    public void show() {}
-    @Override
-    public void pause() {}
-    @Override
-    public void resume() {}
-    @Override
-    public void hide() {}
+    @Override public void show() {}
+    @Override public void pause() {}
+    @Override public void resume() {}
+    @Override public void hide() {}
 }

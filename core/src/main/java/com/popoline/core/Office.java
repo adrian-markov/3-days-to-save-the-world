@@ -18,10 +18,8 @@ public class Office {
 
     private final Tuto tuto;
 
-    // pour l’affichage du message en jeu
     private String interactionMessage = "";
-    private float interactionTimer = 0f; // en secondes
-
+    private float interactionTimer = 0f;
     private boolean deskCustomizationActive = false;
 
     public Office(InputController input, List<InteractiveObject> objets) {
@@ -29,7 +27,7 @@ public class Office {
         this.input = input;
         this.player = new Player(16, 40);
         this.collisions = new ArrayList<>();
-        this.tuto = new Tuto(); // gestion des missions
+        this.tuto = new Tuto();
     }
 
     public void update(float delta) {
@@ -47,35 +45,28 @@ public class Office {
 
         // Interactions
         for (InteractiveObject objet : objects) {
-            // 🔧 CORRECTION : on passe aussi l'Office courant à Player.interact
             boolean interacted = player.interact(objet, input.isEPressed(), this);
-
             if (interacted) {
-                // message par défaut : 2 secondes
                 interactionMessage = objet.getMessage();
                 interactionTimer = 2f;
                 lastInteracted = objet;
 
-                // Laisse l'objet gérer son interaction (message ou menu)
                 objet.interaction(this);
-
-                // fallback : si l'objet n'a pas défini de message via startInteraction()
                 if (interactionMessage == null || interactionMessage.isEmpty()) {
-                    startInteraction(objet.getMessage()); // durée par défaut (4f)
+                    startInteraction(objet.getMessage());
                 }
             }
         }
 
         // Collisions
         Rect playerRect = new Rect(player.getX(), player.getY(), 20, 3);
-        for (Rect rect : collisions) {
-            if (playerRect.overlaps(rect)) {
+        for (Rect rect : collisions){
+            if (playerRect.overlaps(rect)){
                 player.setPosition(oldX, oldY);
                 break;
             }
         }
 
-        // Décrémenter le timer
         if (interactionTimer > 0f) {
             interactionTimer -= delta;
             if (interactionTimer < 0f) interactionTimer = 0f;
@@ -110,6 +101,7 @@ public class Office {
     public Player getPlayer() {
         return player;
     }
+
 
     public void startInteraction(String msg) {
         startInteraction(msg, 4f);

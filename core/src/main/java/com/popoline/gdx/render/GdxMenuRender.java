@@ -116,9 +116,9 @@ public class GdxMenuRender extends MenuRender {
         fontLarge.draw(batch, "Missions", camera.position.x - 32, camera.viewportHeight - 110);
         for (int i = 0; i < dayManager.getMissions().size(); i++) {
             if (dayManager.getMissions().get(i).getDay() == dayManager.getDay()) {
-                fontSmall.draw(batch, dayManager.getMissions().get(i).getMissionName(), camera.position.x - (float) this.feuille.getWidth() / 2 + 10, posMissionY);
+                fontSmall.draw(batch, ">>"+dayManager.getMissions().get(i).getMissionName()+"<<", camera.position.x - (float) this.feuille.getWidth() / 2 + 10, posMissionY);
                 posMissionY-=10;
-                fontSmall.draw(batch, "-> "+dayManager.getMissions().get(i).getMissionDescription(), camera.position.x - (float) this.feuille.getWidth() / 2 + 10, posMissionY);
+                fontSmall.draw(batch, dayManager.getMissions().get(i).getMissionDescription(), camera.position.x - (float) this.feuille.getWidth() / 2 + 10, posMissionY);
                 posMissionY -= 20;
             }
         }

@@ -1,7 +1,9 @@
 package com.popoline.core.miniJeux.virusGame;
 
 import com.popoline.core.ScoreSystem;
+import com.popoline.core.miniJeux.Introduction;
 import com.popoline.core.miniJeux.MiniGameManager;
+import com.popoline.core.miniJeux.Mission;
 import com.popoline.gdx.render.miniJeux.virusGame.GdxVirusRender;
 
 import java.util.ArrayList;
@@ -14,6 +16,7 @@ public class VirusGame implements MiniGameManager {
     private List<Amelioration> ameliorations;
     private List<GdxVirusRender> virusList ;
     private boolean running;
+    private Introduction  introduction;
 
     public VirusGame() {
         player = new PLayerVirusGame();
@@ -22,6 +25,21 @@ public class VirusGame implements MiniGameManager {
         virusList = new ArrayList<>();
         nbBug = 60;
         createAmelioration();
+        introduction = new Introduction(
+            "Virus Game",
+            "Vous devrez cliquer sur les virus en utilisant \n" +
+                "stratégiquement les différentes améliorations.\n" +
+                "Si vous réussisez à éliminé tous les bugs,\n"+
+                "les militaires \"pourront continuer leur opérations\n"+
+                "Par contre si le score de bug arrive à 2000, les\n" +
+                " servers seront détruit et les aliens pourront \n" +
+                "continuer leur invations\n" +
+                "\n" +
+                "Appuyer sur ESPACE pour jouer\n" +
+                "Appuyer sur ECHAP pour quitter",
+            null
+        );
+
     }
 
     @Override
@@ -96,5 +114,9 @@ public class VirusGame implements MiniGameManager {
 
     public boolean isRunning() {
         return running;
+    }
+
+    public Introduction getIntroduction() {
+        return introduction;
     }
 }

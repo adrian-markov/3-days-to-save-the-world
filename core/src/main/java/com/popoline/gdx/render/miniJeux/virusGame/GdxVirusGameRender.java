@@ -2,6 +2,7 @@ package com.popoline.gdx.render.miniJeux.virusGame;
 
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
@@ -12,17 +13,18 @@ import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
+import com.popoline.core.miniJeux.Introduction;
 import com.popoline.core.miniJeux.virusGame.Amelioration;
 import com.popoline.core.miniJeux.virusGame.Bug;
 import com.popoline.core.miniJeux.virusGame.PLayerVirusGame;
 import com.popoline.core.miniJeux.virusGame.VirusGame;
 import com.popoline.gdx.render.GdxOfficeRender;
+import com.popoline.gdx.render.paramGame.GdxIntroductionRender;
 import com.popoline.globalGraphic.render.miniJeux.virusGame.VirusGameRender;
+import com.popoline.globalGraphic.render.paramGame.IntroductionRender;
 
 import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.List;
-import java.util.concurrent.TimeUnit;
 
 public class GdxVirusGameRender extends VirusGameRender {
     private VirusGame virusGame;
@@ -35,15 +37,18 @@ public class GdxVirusGameRender extends VirusGameRender {
     private ShapeRenderer shapeRenderer;
     private float timer = 0f;
     private int currentVirusIndex = 0;
-    private static final float VIRTUAL_WIDTH = 256f;
-    private static final float VIRTUAL_HEIGHT = 144f;
+    private static final float VIRTUAL_WIDTH = 512f;
+    private static final float VIRTUAL_HEIGHT = 288f;
     private BitmapFont fontLarge;
     private  BitmapFont fontSmall;
     private  BitmapFont fontSmallSmall;
     private SpriteBatch batch;
     private float boostVitesse;
-    public GdxVirusGameRender(Game game) {
+    private IntroductionRender introductionRender;
+    private Screen office;
+    public GdxVirusGameRender(Game game, Screen office) {
         this.game = game;
+        this.office = office;
         create();
     }
 
@@ -58,7 +63,7 @@ public class GdxVirusGameRender extends VirusGameRender {
         camera.position.set(VIRTUAL_WIDTH / 2f, VIRTUAL_HEIGHT / 2f, 0);
         camera.update();
         virusGame = new VirusGame();
-        virusGame.createBug(viewport.getWorldWidth() - 115, viewport.getWorldHeight()-50);
+        virusGame.createBug(viewport.getWorldWidth()-215, viewport.getWorldHeight()-50);
         shapeRenderer = new ShapeRenderer();
 
         FreeTypeFontGenerator generator = new FreeTypeFontGenerator(Gdx.files.internal("fonts/Minecraft.ttf"));
@@ -83,6 +88,7 @@ public class GdxVirusGameRender extends VirusGameRender {
         fontLarge.setColor(Color.BLACK);
         fontSmall.setColor(Color.BLACK);
         fontSmallSmall.setColor(Color.BLACK);
+
         virusList = new ArrayList<>();
         currentVirusList = new ArrayList<>();
         for (Bug bug : virusGame.getBugs()) {
@@ -92,51 +98,60 @@ public class GdxVirusGameRender extends VirusGameRender {
         for (Amelioration amelioration : virusGame.getAmeliorations()) {
             ameliorationList.add(new GdxAmeliorationRender(amelioration, fontSmall, fontLarge));
         }
-
+        this.introductionRender = new GdxIntroductionRender(virusGame.getIntroduction(),batch);
 
     }
 
     @Override
     public void render(float delta) {
-        float worldWidth = viewport.getWorldWidth();
-        float worldHeight = viewport.getWorldHeight();
-        virusGame.startGame();
-        if(!virusGame.isRunning()){
-            game.setScreen(new GdxOfficeRender(game));
+        if(virusGame.getIntroduction().isStartGame()) {
+            float worldWidth = viewport.getWorldWidth();
+            float worldHeight = viewport.getWorldHeight();
+            virusGame.startGame();
+            if (!virusGame.isRunning()) {
+                game.setScreen(office);
+                return;
+            }
+            camera.update();
+            afficherFond(worldWidth, worldHeight);
+            afficherMenu(worldWidth, worldHeight);
+            afficherVirus(delta);
+        } else if (virusGame.getIntroduction().isQuitter()) {
+            game.setScreen(office);
             return;
+        }else {
+            introductionRender.afficherIntro();
         }
-        camera.update();
-        afficherFond(worldWidth, worldHeight);
-        afficherMenu(worldWidth,worldHeight);
-        afficherVirus(delta);
     }
 
     public void afficherMenu(float worldWidth, float worldHeight) {
         ShapeRenderer fondNoir= new ShapeRenderer();
         int equartCube = 0;
         int equartTexte = 0;
+        batch.setProjectionMatrix(camera.combined);
         batch.begin();
-        fontSmall.draw(batch,"Nb bugs : "+virusGame.getNbBug(),worldWidth*2f-100,worldHeight*2f+180);
-        fontSmall.draw(batch,"Score bug : "+virusGame.getPlayer().getScoreBug(),worldWidth*2f-100,worldHeight*2f+150);
+        fontSmall.draw(batch,"Nb bugs : "+virusGame.getNbBug(),worldWidth-195,worldHeight-11);
+        fontSmall.draw(batch,"Score bug : "+virusGame.getPlayer().getScoreBug(),worldWidth-195,worldHeight-42);
         batch.end();
         for (GdxAmeliorationRender amelioration : ameliorationList) {
             fondNoir.setProjectionMatrix(camera.combined);
             fondNoir.begin(ShapeRenderer.ShapeType.Line);
             fondNoir.setColor(Color.BLACK);
-            fondNoir.rect(worldWidth-99,worldHeight-37-equartCube,98,20);
+            fondNoir.rect(worldWidth-199,worldHeight-90-equartCube,198,40);
             fondNoir.end();
 
 
-            cliquerAmelioration(amelioration.getAmelioration(), virusGame.getPlayer(),worldWidth-99, worldHeight-37-equartCube, 98, 20);
+            cliquerAmelioration(amelioration.getAmelioration(), virusGame.getPlayer(),worldWidth-199, worldHeight-90-equartCube, 198, 40);
+            batch.setProjectionMatrix(camera.combined);
             batch.begin();
-            fontSmallSmall.draw(batch,amelioration.getAmelioration().getTitre(),worldWidth*2f-100,worldHeight*2f+110-equartTexte);
-            fontSmallSmall.draw(batch,amelioration.getAmelioration().getDescription(),worldWidth*2f-100,worldHeight*2f+90-equartTexte);
-            fontSmallSmall.draw(batch,"cout : "+amelioration.getAmelioration().getCout(),worldWidth*2f+50,worldHeight*2f+110-equartTexte);
+            fontSmallSmall.draw(batch,amelioration.getAmelioration().getTitre(),worldWidth-195,worldHeight-60-equartTexte);
+            fontSmallSmall.draw(batch,amelioration.getAmelioration().getDescription(),worldWidth-195,worldHeight-80-equartTexte);
+            fontSmallSmall.draw(batch,"cout : "+amelioration.getAmelioration().getCout(),worldWidth-55,worldHeight-70-equartTexte);
             if(amelioration.getAmelioration().isBought()){
-                fontLarge.draw(batch,"Sold Out", worldWidth*2f-90,worldHeight*2f+100-equartTexte);
+                fontLarge.draw(batch,"Sold Out", worldWidth-190,worldHeight-73-equartTexte);
             }
-            equartCube+=21;
-            equartTexte+=70;
+            equartCube+=45;
+            equartTexte+=45;
 
             batch.end();
 
@@ -149,7 +164,7 @@ public class GdxVirusGameRender extends VirusGameRender {
             viewport.unproject(souris);
             if (!amelioration.isBought() && (souris.x >= posX && souris.x <= (posX+ width)) && (souris.y >= posY && souris.y <= (posY+ height))) {
                 if(pLayerVirusGame.getScoreBug()>=amelioration.getCout()) {
-                    List<Bug> newBugs = pLayerVirusGame.acheterAmelioration(amelioration, virusGame, viewport.getWorldWidth() - 115, viewport.getWorldHeight()-50);
+                    List<Bug> newBugs = pLayerVirusGame.acheterAmelioration(amelioration, virusGame, viewport.getWorldWidth() - 215, viewport.getWorldHeight()-50);
                     if(amelioration.getajoutBug()>0) {
                         for (Bug bug : newBugs) {
                             virusList.add(new GdxVirusRender(bug));
@@ -175,7 +190,7 @@ public class GdxVirusGameRender extends VirusGameRender {
 
         shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
         shapeRenderer.setColor(Color.OLIVE);
-        shapeRenderer.rect(0, 0, worldWidth - 100, worldHeight);
+        shapeRenderer.rect(0, 0, worldWidth - 200, worldHeight);
         shapeRenderer.end();
     }
 
@@ -219,6 +234,10 @@ public class GdxVirusGameRender extends VirusGameRender {
             ameliorationRender.dispose();
         }
         batch.dispose();
+    }
+    @Override
+    public VirusGame getVirusGame() {
+        return virusGame;
     }
 
     @Override public void show() {}
