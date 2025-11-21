@@ -10,6 +10,7 @@ import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.popoline.core.miniJeux.DayManager;
 
 
 public class GdxDeskRender extends ScreenAdapter {
@@ -22,10 +23,12 @@ public class GdxDeskRender extends ScreenAdapter {
     private Texture desktopTexture;
     private Texture menuBg;       // fond du menu
     private BitmapFont font;
+    private DayManager dayManager;
 
-    public GdxDeskRender(Game game, GdxOfficeRender officeScreen) {
+    public GdxDeskRender(Game game, GdxOfficeRender officeScreen, DayManager dayManager) {
         this.game = game;
         this.officeScreen = officeScreen;
+        this.dayManager = dayManager;
 
         camera = new OrthographicCamera();
         camera.setToOrtho(false, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
@@ -83,6 +86,11 @@ public class GdxDeskRender extends ScreenAdapter {
 
         if (Gdx.input.isKeyJustPressed(Input.Keys.NUM_1)
             || Gdx.input.isKeyJustPressed(Input.Keys.NUMPAD_1)) {
+            game.setScreen(new GdxSnakeGameRender(game, this));
+        }
+
+        if (Gdx.input.isKeyJustPressed(Input.Keys.NUM_2)) {
+            dayManager.passDay();
             game.setScreen(new GdxSnakeGameRender(game, this));
         }
 

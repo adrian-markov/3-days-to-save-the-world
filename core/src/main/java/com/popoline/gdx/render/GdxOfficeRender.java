@@ -167,7 +167,6 @@ public class GdxOfficeRender extends OfficeRender {
         dialogBg = new Texture(pm);
         pm.dispose();
 
-        // ➜ Ajouter dans une liste d'objets interactifs nos objets du jeu
         List<InteractiveObject> objetsInteractifs = new ArrayList<>();
         MapLayer objectLayer = map.getLayers().get("objets");
 
@@ -214,7 +213,6 @@ public class GdxOfficeRender extends OfficeRender {
             }
         }
 
-        System.out.println("Nombre d'objets interactifs : " + objetsInteractifs.size());
 
         // Monde du jeu
         world = new Office(new GdxInputController(), objetsInteractifs);
@@ -367,17 +365,9 @@ public class GdxOfficeRender extends OfficeRender {
             if (tuto.isMissionBureauTerminee()) {
                 showMiniGameMenu = false;
                 batch.end();
-                game.setScreen(new GdxDeskRender(game, this)
+                game.setScreen(new GdxDeskRender(game, this, dayManager)
                 );
                 return;
-            } else {
-
-                if (!showMiniGameMenu) showMiniGameMenu = true;
-                if (showMiniGameMenu) {
-                    font.setColor(Color.WHITE);
-                    font.draw(batch, "1. Jouer à Snake", camera.position.x - 100, camera.position.y + 20);
-                    font.draw(batch, "2. Annuler", camera.position.x - 100, camera.position.y - 10);
-                }
             }
         }
         batch.end();

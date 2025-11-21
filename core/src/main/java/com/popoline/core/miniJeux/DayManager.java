@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class DayManager {
-    private static int day = 2;
+    private static int day = 1;
     private List<Mission> missions;
 
     public DayManager() {
