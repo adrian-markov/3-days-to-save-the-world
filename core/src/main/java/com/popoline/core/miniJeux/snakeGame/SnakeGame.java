@@ -3,6 +3,9 @@ package com.popoline.core.miniJeux.snakeGame;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.math.MathUtils;
+import com.popoline.core.miniJeux.Introduction;
+import com.popoline.gdx.render.paramGame.GdxIntroductionRender;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -19,10 +22,21 @@ public class SnakeGame {
     private float moveDelay = 0.5f;
     private boolean gameOver = false;
     private boolean won = false;
+    private Introduction introduction;
 
     public SnakeGame(int width, int height) {
         this.gridWidth = width;
         this.gridHeight = height;
+        introduction = new Introduction(
+            "Snake Game",
+            "Bienvenue dans Snake !\n" +
+                "Mangez 5 pommes pour passer au niveau suivant \n" +
+                "Utilisez les flèches pour déplacer le serpent\n" +
+                "\n"+
+                "Appuyer sur ESPACE pour jouer\n" +
+                "Appuyer sur ECHAP pour quitter",
+            null
+        );
         initGame();
     }
 
@@ -133,6 +147,8 @@ public class SnakeGame {
     public int getApplesEaten() {return applesEaten; }
     public boolean isGameOver() { return gameOver; }
     public boolean isWon() { return won; }
-
+    public Introduction getIntroduction(){
+        return this.introduction;
+    }
     public enum Direction { UP, DOWN, LEFT, RIGHT }
 }

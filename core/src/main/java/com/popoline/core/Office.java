@@ -29,7 +29,7 @@ public class Office {
         this.input = input;
         this.player = new Player(16, 40);
         this.collisions = new ArrayList<>();
-        this.tuto = new Tuto();      // ✅ gestion des missions déportée ici
+        this.tuto = new Tuto();
     }
 
     public void update(float delta) {
