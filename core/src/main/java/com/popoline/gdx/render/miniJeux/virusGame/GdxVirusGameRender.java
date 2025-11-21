@@ -132,9 +132,12 @@ public class GdxVirusGameRender extends VirusGameRender {
             fontSmallSmall.draw(batch,amelioration.getAmelioration().getTitre(),worldWidth*2f-100,worldHeight*2f+110-equartTexte);
             fontSmallSmall.draw(batch,amelioration.getAmelioration().getDescription(),worldWidth*2f-100,worldHeight*2f+90-equartTexte);
             fontSmallSmall.draw(batch,"cout : "+amelioration.getAmelioration().getCout(),worldWidth*2f+50,worldHeight*2f+110-equartTexte);
-
+            if(amelioration.getAmelioration().isBought()){
+                fontLarge.draw(batch,"Sold Out", worldWidth*2f-90,worldHeight*2f+100-equartTexte);
+            }
             equartCube+=21;
             equartTexte+=70;
+
             batch.end();
 
         }
