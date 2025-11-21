@@ -34,7 +34,7 @@ public class GdxCarteIdentiteRender extends CarteIdentiteRender {
         font = generator.generateFont(parameter);
         generator.dispose();
     }
-
+    @Override
     public void drawIdentityCard(){
         batch.draw(textureCarte,30,20);
         batch.draw(texturePhoto,130,45);
@@ -42,7 +42,7 @@ public class GdxCarteIdentiteRender extends CarteIdentiteRender {
         font.draw(batch, personnage.getIdentityCard().getExpiraton(), 30, 75);
         font.draw(batch,personnage.getIdentityCard().getBirthdate(), 30, 50);
     }
-
+    @Override
     public void dispose(){
         batch.dispose();
         font.dispose();
