@@ -43,7 +43,6 @@ import com.popoline.gdx.render.miniJeux.filtrageGame.GdxFiltrageGameRender;
 import com.popoline.gdx.render.miniJeux.memoryGame.GdxMemoryGameMenu;
 import com.popoline.gdx.render.miniJeux.memoryGame.GdxMemoryGameRender;
 import com.popoline.gdx.render.miniJeux.snakeGame.GdxSnakeGameRender;
-import com.popoline.gdx.render.miniJeux.filtrageGame.GdxFiltrageGameRender;
 import com.popoline.gdx.render.miniJeux.virusGame.GdxVirusGameRender;
 import com.popoline.gdx.render.miniJeux.virusGame.GdxVirusRender;
 import com.popoline.gdx.render.paramGame.GdxIntroductionRender;
