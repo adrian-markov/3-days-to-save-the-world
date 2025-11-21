@@ -55,39 +55,6 @@ public class GdxSnakeGameRender implements Screen {
             Gdx.gl.glClearColor(0.3f, 0.3f, 0.3f, 1f);
             Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
 
-//            if (showInstructions) {
-//                // Fond noir pour instructions
-//                shapeRenderer.begin(ShapeType.Filled);
-//                shapeRenderer.setColor(Color.BLACK);
-//                shapeRenderer.rect(0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
-//                shapeRenderer.end();
-//
-//                font.getData().setScale(4f);
-//                font.setColor(Color.WHITE);
-//                String[] instructions = {
-//                    "Bienvenue dans Snake !",
-//                    "Mangez 5 pommes pour passer au niveau suivant",
-//                    "Utilisez les flèches pour déplacer le serpent",
-//                    "Appuyez sur ENTER pour commencer"
-//                };
-//
-//                GlyphLayout layout = new GlyphLayout();
-//                float totalHeight = instructions.length * 100; // approximation ligne haute
-//                float startY = Gdx.graphics.getHeight() / 2f + totalHeight / 2f;
-//
-//                batch.begin();
-//                for (String line : instructions) {
-//                    layout.setText(font, line);
-//                    float textWidth = layout.width;
-//                    font.draw(batch, line, (Gdx.graphics.getWidth() - textWidth) / 2f, startY);
-//                    startY -= 100;
-//                }
-//                batch.end();
-//
-//                if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER)) {
-//                    showInstructions = false;
-//                }
-
             if (!gameOver) {
                 snakeGame.update(delta);
 
