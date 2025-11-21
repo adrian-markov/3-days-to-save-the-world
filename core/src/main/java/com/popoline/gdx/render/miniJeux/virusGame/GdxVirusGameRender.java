@@ -217,6 +217,11 @@ public class GdxVirusGameRender extends VirusGameRender {
     }
 
     @Override
+    public VirusGame getVirusGame() {
+        return virusGame;
+    }
+
+    @Override
     public void resize(int width, int height) {
         viewport.update(width, height);
     }

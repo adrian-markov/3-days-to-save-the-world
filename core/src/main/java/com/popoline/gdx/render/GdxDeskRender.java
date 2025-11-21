@@ -11,6 +11,9 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.popoline.core.miniJeux.DayManager;
+import com.popoline.core.personnage.Player;
+import com.popoline.gdx.render.miniJeux.snakeGame.GdxSnakeGameRender;
+import com.popoline.core.personnage.Player;
 
 
 public class GdxDeskRender extends ScreenAdapter {
@@ -24,6 +27,8 @@ public class GdxDeskRender extends ScreenAdapter {
     private Texture menuBg;       // fond du menu
     private BitmapFont font;
     private DayManager dayManager;
+    private GdxOfficeRender officeRender;
+    private boolean startSnake = false;
 
     public GdxDeskRender(Game game, GdxOfficeRender officeScreen, DayManager dayManager) {
         this.game = game;
@@ -78,28 +83,28 @@ public class GdxDeskRender extends ScreenAdapter {
 
         font.draw(batch, "MENU BUREAU", baseX, baseY);
         font.draw(batch, "1 - Jouer a Snake", baseX, baseY - 20);
-        font.draw(batch, "P - Personnaliser le bureau", baseX, baseY - 35);
-        font.draw(batch, "ESC - Retour au bureau", baseX, baseY - 50);
+        font.draw(batch, "3 - Personnaliser le bureau", baseX, baseY -35);
+        font.draw(batch, "4 - Aller à la maison", baseX, baseY - 50);
+        font.draw(batch, "ESC - Retour au bureau", baseX, baseY - 65);
 
         batch.end();
 
 
         if (Gdx.input.isKeyJustPressed(Input.Keys.NUM_1)
             || Gdx.input.isKeyJustPressed(Input.Keys.NUMPAD_1)) {
-            game.setScreen(new GdxSnakeGameRender(game, this));
+            // On passe le bureau existant pour y revenir après le jeu
+            game.setScreen(new GdxSnakeGameRender(game, officeScreen));
         }
 
-        if (Gdx.input.isKeyJustPressed(Input.Keys.NUM_2)) {
-            dayManager.passDay();
-            game.setScreen(new GdxSnakeGameRender(game, this));
-        }
-
-
-        if (Gdx.input.isKeyJustPressed(Input.Keys.P)) {
+        if (Gdx.input.isKeyJustPressed(Input.Keys.NUM_3)) {
             officeScreen.openDeskCustomization();
             game.setScreen(officeScreen);
         }
 
+        if (Gdx.input.isKeyJustPressed(Input.Keys.NUM_4)) {
+            officeScreen.getWorld().getPlayer().setPosition(30, 40);
+            dayManager.passDay();
+        }
 
         if (Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)) {
             officeScreen.onCloseDesk();

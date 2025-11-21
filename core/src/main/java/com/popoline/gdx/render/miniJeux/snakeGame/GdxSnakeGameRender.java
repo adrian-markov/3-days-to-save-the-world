@@ -1,4 +1,4 @@
-package com.popoline.gdx.render;
+package com.popoline.gdx.render.miniJeux.snakeGame;
 
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
@@ -13,12 +13,15 @@ import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer.ShapeType;
 import com.badlogic.gdx.Input;
 import com.popoline.core.miniJeux.snakeGame.SnakeGame;
+import com.popoline.core.miniJeux.Introduction;
+import com.popoline.gdx.render.GdxOfficeRender;
 import com.popoline.gdx.render.paramGame.GdxIntroductionRender;
 import com.popoline.globalGraphic.render.paramGame.IntroductionRender;
 
 public class GdxSnakeGameRender implements Screen {
 
     private final Game game;
+    private final GdxOfficeRender officeScreen; // On garde le bureau pour revenir
     private SpriteBatch batch;
     private SnakeGame snakeGame;
     private ShapeRenderer shapeRenderer;
@@ -30,20 +33,30 @@ public class GdxSnakeGameRender implements Screen {
     private Texture snakeTexture;
     private Texture foodTexture;
     private BitmapFont font;
+    private Introduction intro;
 
-    public GdxSnakeGameRender(Game game, Screen office) {
+    public GdxSnakeGameRender(Game game, GdxOfficeRender officeScreen) {
         this.game = game;
-        this.office = office;
+        this.officeScreen = officeScreen;
+
         batch = new SpriteBatch();
         shapeRenderer = new ShapeRenderer();
-        snakeGame = new SnakeGame(20, 15); // 20x15 cases
+        snakeGame = new SnakeGame(20, 15);
+
         font = new BitmapFont();
         font.getData().setScale(2f);
         font.setColor(Color.WHITE);
 
         snakeTexture = new Texture("maps/objets/snakeblock.png");
         foodTexture = new Texture("maps/objets/food.png");
-        this.introductionRender = new GdxIntroductionRender(snakeGame.getIntroduction(),batch);
+
+        intro = new Introduction(
+            "Snake Game",
+            "Mangez 5 pommes pour passer au niveau suivant.\n" +
+                "Utilisez les flèches pour déplacer le serpent.\n" +
+                "Appuyez sur ENTER pour commencer",
+            null
+        );
     }
 
     @Override
@@ -51,11 +64,40 @@ public class GdxSnakeGameRender implements Screen {
 
     @Override
     public void render(float delta) {
-        if(snakeGame.getIntroduction().isStartGame()) {
-            Gdx.gl.glClearColor(0.3f, 0.3f, 0.3f, 1f);
-            Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
-            if (!gameOver) {
-                snakeGame.update(delta);
+
+        Gdx.gl.glClearColor(0.3f, 0.3f, 0.3f, 1f);
+        Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
+
+        if (showInstructions) {
+            // Fond noir pour instructions
+            shapeRenderer.begin(ShapeType.Filled);
+            shapeRenderer.setColor(Color.BLACK);
+            shapeRenderer.rect(0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+            shapeRenderer.end();
+
+            batch.begin();
+            font.getData().setScale(4f);
+            font.setColor(Color.WHITE);
+
+            GlyphLayout layout = new GlyphLayout();
+            float startY = Gdx.graphics.getHeight() / 2f + 100;
+
+            String[] lines = intro.getGameRules().split("\n");
+            for (String line : lines) {
+                layout.setText(font, line);
+                font.draw(batch, line, (Gdx.graphics.getWidth() - layout.width) / 2f, startY);
+                startY -= 80;
+            }
+            batch.end();
+
+            if (Gdx.input.isKeyJustPressed(Input.Keys.ENTER)) {
+                showInstructions = false;
+            }
+            return;
+        }
+
+        if (!gameOver) {
+            snakeGame.update(delta);
 
                 float blockSizeX = Gdx.graphics.getWidth() / (float) snakeGame.getGridWidth();
                 float blockSizeY = Gdx.graphics.getHeight() / (float) snakeGame.getGridHeight();
@@ -86,29 +128,33 @@ public class GdxSnakeGameRender implements Screen {
                     gameOver = true;
                 }
 
-                shapeRenderer.begin(ShapeType.Line);
-                shapeRenderer.setColor(Color.RED);
-                shapeRenderer.rect(offsetX, offsetY, snakeGame.getGridWidth() * blockSize, snakeGame.getGridHeight() * blockSize);
-                shapeRenderer.end();
+            shapeRenderer.begin(ShapeType.Line);
+            shapeRenderer.setColor(Color.RED);
+            shapeRenderer.rect(offsetX, offsetY, snakeGame.getGridWidth() * blockSize, snakeGame.getGridHeight() * blockSize);
+            shapeRenderer.end();
+        } else {
+            showEndScreen();
+        }
+    }
 
-            } else {
+    private void showEndScreen() {
+        float w = Gdx.graphics.getWidth();
+        float h = Gdx.graphics.getHeight();
 
-                batch.begin();
-                String endMsg = snakeGame.isWon() ? "Vous avez gagné !" : "Game Over !";
-                font.getData().setScale(2f);
-                font.draw(batch, endMsg, Gdx.graphics.getWidth() / 2f - 100, Gdx.graphics.getHeight() / 2f + 20);
-                font.draw(batch, "Appuyez sur ESCAPE pour revenir au bureau", Gdx.graphics.getWidth() / 2f - 180, Gdx.graphics.getHeight() / 2f - 20);
-                batch.end();
+        shapeRenderer.begin(ShapeType.Filled);
+        shapeRenderer.setColor(0, 0, 0, 0.7f);
+        shapeRenderer.rect(0, 0, w, h);
+        shapeRenderer.end();
 
-                if (Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)) {
-                    game.setScreen(new GdxOfficeRender(game));
-                }
-            }
-        }else if (snakeGame.getIntroduction().isQuitter()) {
-            game.setScreen(office);
-            return;
-        }else {
-            introductionRender.afficherIntro();
+        batch.begin();
+        font.getData().setScale(2f);
+        String message = snakeGame.isWon() ? "Vous avez gagné !" : "Game Over !";
+        font.draw(batch, message, w / 2f - 100, h / 2f + 20);
+        font.draw(batch, "Appuyez sur ESCAPE pour revenir au bureau", w / 2f - 180, h / 2f - 20);
+        batch.end();
+
+        if (Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)) {
+            game.setScreen(officeScreen); // Retour au bureau existant
         }
     }
 

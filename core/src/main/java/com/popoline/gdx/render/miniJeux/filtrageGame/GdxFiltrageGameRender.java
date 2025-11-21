@@ -160,6 +160,30 @@ public class GdxFiltrageGameRender extends FiltrageGameRender {
                 lineChoiceRender.drawLine();
             }
         } else if (filtrageGame.getIntroduction().isQuitter()) {
+            game.setScreen(office);
+            return;
+        }else {
+            introductionRender.afficherIntro();
+        }
+            batch.begin();
+            if (filtrageGame.isFouiller()) {
+                listObjetRender.drawObjects();
+            } else if (filtrageGame.isQuestioning()) {
+                font.draw(batch, filtrageGame.getCurrentResonse(), 1, 30);
+            } else if (filtrageGame.isLookingId()) {
+                carteRender.drawIdentityCard();
+            } else {
+                font.draw(batch, "Qui êtes-vous?", 5, 35);
+                font.draw(batch, "Carte d'identité", 100, 35);
+                font.draw(batch, "Fouiller", 200, 35);
+                font.draw(batch, "Accepter", 70, 15);
+                font.draw(batch, "Refuser", 130, 15);
+            }
+            batch.end();
+            if (!filtrageGame.isFouiller() && !filtrageGame.isQuestioning()) {
+                lineChoiceRender.drawLine();
+            }
+        } else if (filtrageGame.getIntroduction().isQuitter()) {
         game.setScreen(office);
         return;
     }else {
