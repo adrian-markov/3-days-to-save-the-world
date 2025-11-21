@@ -1,9 +1,9 @@
 package com.popoline.core.miniJeux.filtrageGame;
 
 import com.popoline.core.ScoreSystem;
+import com.popoline.core.miniJeux.Introduction;
 import com.popoline.core.miniJeux.MiniGameManager;
 import com.popoline.globalGraphic.input.InputController;
-import com.popoline.globalGraphic.render.miniJeux.filtrageGame.LineChoiceRender;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -16,7 +16,6 @@ public class FiltrageGame implements MiniGameManager {
     private boolean finishGame;
     private ChoixQuestion choixQuestion;
     private InputController input;
-    private LineChoiceRender rectangle;
     private int positionChoix;
     private int numPerso = 0;
     private boolean selected;
@@ -24,9 +23,25 @@ public class FiltrageGame implements MiniGameManager {
     private boolean isQuestioning = false;
     private boolean isLookingId = false;
     private String currentResponce;
+    private Introduction introduction;
 
     public FiltrageGame(InputController input) {
         this.input = input;
+        introduction = new Introduction(
+            "Filtrage Game",
+            "Une serie de personnes vont passer \n" +
+                "devant vous et vous devrez choisir si \n" +
+                " ils sont humains ou aliens, et les laissez\n" +
+                "passer en fonction\n"+
+                "Utiliser les fleches pour choisir une option\n" +
+                "Utiliser l'ANTI-SPACE pour retourner en arrière\n" +
+                "et la touche ENTREE pour selectionner\n"+
+                "ps : Les aliens sont peut être pas si \n" +
+                "mechant...\n"+
+                "Appuyer sur ESPACE pour jouer\n" +
+                "Appuyer sur ECHAP pour quitter",
+            null
+        );
         startGame();
     }
 
@@ -240,5 +255,9 @@ public class FiltrageGame implements MiniGameManager {
     }
     public boolean isLookingId(){
         return isLookingId;
+    }
+
+    public Introduction getIntroduction() {
+        return introduction;
     }
 }
