@@ -104,14 +104,12 @@ public class GdxVirusGameRender extends VirusGameRender {
 
     @Override
     public void render(float delta) {
-        System.out.println(virusGame.getIntroduction().isStartGame());
-        System.out.println(virusGame.getIntroduction().isQuitter());
         if(virusGame.getIntroduction().isStartGame()) {
             float worldWidth = viewport.getWorldWidth();
             float worldHeight = viewport.getWorldHeight();
             virusGame.startGame();
             if (!virusGame.isRunning()) {
-                game.setScreen(new GdxOfficeRender(game));
+                game.setScreen(office);
                 return;
             }
             camera.update();

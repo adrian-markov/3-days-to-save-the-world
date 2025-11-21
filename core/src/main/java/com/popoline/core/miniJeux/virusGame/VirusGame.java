@@ -29,10 +29,14 @@ public class VirusGame implements MiniGameManager {
             "Virus Game",
             "Vous devrez cliquer sur les virus en utilisant \n" +
                 "stratégiquement les différentes améliorations.\n" +
-                "Si vous réussisez à éliminé tous les bugs, les militaires\n"+
-                "pourront continuer leur opérations.\n" +
-                "Par contre si le score de bug arrive à 2000, les servers\n" +
-                "seront détruit et les aliens pourront continuer leur invasions",
+                "Si vous réussisez à éliminé tous les bugs,\n"+
+                "les militaires \"pourront continuer leur opérations\n"+
+                "Par contre si le score de bug arrive à 2000, les\n" +
+                " servers seront détruit et les aliens pourront \n" +
+                "continuer leur invations\n" +
+                "\n" +
+                "Appuyer sur ESPACE pour jouer\n" +
+                "Appuyer sur ECHAP pour quitter",
             null
         );
 
