@@ -17,13 +17,10 @@ public class Office {
     private final DayManager dayManager = new DayManager();
     private final List<Rect> collisions;
 
-    // Tuto / missions
     private final Tuto tuto;
 
-    // pour l’affichage du message en jeu
     private String interactionMessage = "";
-    private float interactionTimer = 0f; // en secondes
-
+    private float interactionTimer = 0f;
     public Office(InputController input, List<InteractiveObject> objets) {
         this.objects = objets;
         this.input = input;
@@ -49,12 +46,9 @@ public class Office {
         for (InteractiveObject objet : objects) {
             boolean interacted = player.interact(objet, input.isEPressed(), this);
             if (interacted) {
-                lastInteracted = objet; // Met à jour le dernier objet interactif
+                lastInteracted = objet;
 
-                // Laisse l'objet gérer son interaction (message ou menu)
                 objet.interaction(this);
-
-                // fallback : si l'objet n'a pas défini de message via startInteraction()
                 if (interactionMessage == null || interactionMessage.isEmpty()) {
                     startInteraction(objet.getMessage());
                 }
@@ -70,7 +64,6 @@ public class Office {
             }
         }
 
-        // Décrémenter le timer
         if (interactionTimer > 0f) {
             interactionTimer -= delta;
             if (interactionTimer < 0f) interactionTimer = 0f;
@@ -103,12 +96,9 @@ public class Office {
         return player;
     }
 
-    // Getters pour le rendu
-
 
     public void startInteraction(String msg) {
-        // tu peux changer ici la durée par défaut
-        startInteraction(msg, 4f); // ex: 4 secondes
+        startInteraction(msg, 4f);
     }
 
     public void startInteraction(String msg, float duration) {
