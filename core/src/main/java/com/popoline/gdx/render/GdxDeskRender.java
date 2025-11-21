@@ -83,7 +83,7 @@ public class GdxDeskRender extends ScreenAdapter {
 
         if (Gdx.input.isKeyJustPressed(Input.Keys.NUM_1)
             || Gdx.input.isKeyJustPressed(Input.Keys.NUMPAD_1)) {
-            game.setScreen(new GdxSnakeGameRender(game));
+            game.setScreen(new GdxSnakeGameRender(game, this));
         }
 
 

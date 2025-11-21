@@ -21,7 +21,7 @@ public class Office {
     private String interactionMessage = "";
     private float interactionTimer = 0f;
     private boolean deskCustomizationActive = false;
-
+    private boolean startFiltrageGame = false;
     public Office(InputController input, List<InteractiveObject> objets) {
         this.objects = objets;
         this.input = input;
@@ -112,6 +112,8 @@ public class Office {
         this.interactionTimer = duration;
     }
 
+    public void startFiltrageGame(){startFiltrageGame = true;}
+    public boolean isStartFiltrageGame(){return startFiltrageGame;}
     public String getInteractionMessage() {
         return interactionMessage;
     }

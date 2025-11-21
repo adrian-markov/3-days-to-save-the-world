@@ -36,7 +36,6 @@ public class Player {
         }
     }
 
-    // ⬇⬇⬇ ICI le changement important
     public boolean interact(InteractiveObject objet, boolean buttonEIsClick, Office world){
         if (objet.isPlayerClose(x, y) && buttonEIsClick) {
             objet.interaction(world);

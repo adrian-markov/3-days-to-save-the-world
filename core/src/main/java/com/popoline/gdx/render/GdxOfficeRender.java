@@ -38,6 +38,7 @@ import com.popoline.core.objetsBureau.MonBureau;
 import com.popoline.core.objetsBureau.Rick;
 import com.popoline.core.personnage.Player;
 import com.popoline.gdx.input.GdxInputController;
+import com.popoline.gdx.render.miniJeux.filtrageGame.GdxFiltrageGameRender;
 import com.popoline.gdx.render.miniJeux.virusGame.GdxVirusGameRender;
 import com.popoline.gdx.render.miniJeux.virusGame.GdxVirusRender;
 import com.popoline.gdx.render.paramGame.GdxIntroductionRender;
@@ -205,6 +206,8 @@ public class GdxOfficeRender extends OfficeRender {
                     case "Rick":
                         objetsInteractifs.add(new Rick(x, y));
                         break;
+                    case "TableRonde":
+                        objetsInteractifs.add(new TableRonde(x, y));
                     default:
                         break;
                 }
@@ -377,8 +380,12 @@ public class GdxOfficeRender extends OfficeRender {
                 }
             }
         }
-
         batch.end();
+
+        if(world.getLastInteracted() instanceof TableRonde && dayManager.getDay()==3){
+            game.setScreen(new GdxFiltrageGameRender(game, this));
+            world.setLastInteracted(null);
+        }
         menuRender.afficherMenu();
     }
 

@@ -54,7 +54,6 @@ public class GdxSnakeGameRender implements Screen {
         if(snakeGame.getIntroduction().isStartGame()) {
             Gdx.gl.glClearColor(0.3f, 0.3f, 0.3f, 1f);
             Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
-
             if (!gameOver) {
                 snakeGame.update(delta);
 
