@@ -8,4 +8,10 @@ public abstract class InputController {
     public boolean isEPressed(){return false;};
     public boolean isEnterPressed(){return false;};
     public boolean isBackSpacePressed(){return false;};
+    public boolean isSpacePressed(){return false;};
+    public boolean isEchapPressed(){return false;};
+    public boolean isOneKeyPressed(){return false;};
+    public boolean isTwoKeyPressed(){return false;};
+    public boolean isThreeKeyPressed(){return false;};
+    public boolean isFourKeyPressed(){return false;};
 }

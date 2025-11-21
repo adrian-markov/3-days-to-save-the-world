@@ -20,6 +20,7 @@ import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Rectangle;
 
 import com.popoline.core.Office;
+import com.popoline.core.miniJeux.Introduction;
 import com.popoline.core.objetsBureau.*;
 import com.popoline.core.ScoreSystem;
 import com.popoline.core.miniJeux.DayManager;
@@ -29,12 +30,17 @@ import com.popoline.core.objetsBureau.InteractiveObject;
 import com.popoline.core.objetsBureau.MonBureau;
 import com.popoline.core.personnage.Player;
 import com.popoline.gdx.input.GdxInputController;
+import com.popoline.gdx.render.miniJeux.virusGame.GdxVirusGameRender;
+import com.popoline.gdx.render.miniJeux.virusGame.GdxVirusRender;
+import com.popoline.gdx.render.paramGame.GdxIntroductionRender;
 import com.popoline.globalGraphic.render.MenuRender;
 import com.popoline.globalGraphic.render.OfficeRender;
 import com.popoline.globalGraphic.render.PlayerRender;
 import com.badlogic.gdx.graphics.Pixmap;
 import com.badlogic.gdx.graphics.g2d.GlyphLayout;
 import com.badlogic.gdx.utils.Align;
+import com.popoline.globalGraphic.render.miniJeux.virusGame.VirusGameRender;
+import com.popoline.globalGraphic.render.paramGame.IntroductionRender;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -184,7 +190,6 @@ public class GdxOfficeRender extends OfficeRender {
                         objetsInteractifs.add(new Rick(x, y));
                         break;
                     default:
-                        System.out.println("Type interactif non géré : " + type);
                         break;
                 }
             }
@@ -274,27 +279,36 @@ public class GdxOfficeRender extends OfficeRender {
             }
         }
 
-        if (world.getLastInteracted() instanceof MonBureau) {
-            // Activer le menu si pas déjà
-            if (!showMiniGameMenu) showMiniGameMenu = true;
-            if (showMiniGameMenu) {
-                font.setColor(Color.WHITE);
-                font.draw(batch, "1. Jouer à Snake", camera.position.x - 100, camera.position.y + 20);
-                font.draw(batch, "2. Annuler", camera.position.x - 100, camera.position.y - 10);
+//        if (world.getLastInteracted() instanceof MonBureau) {
+//            // Activer le menu si pas déjà
+//            if (!showMiniGameMenu) showMiniGameMenu = true;
+//            if (showMiniGameMenu) {
+//                font.setColor(Color.WHITE);
+//                font.draw(batch, "1. Jouer à Snake", camera.position.x - 100, camera.position.y + 20);
+//                font.draw(batch, "2. Annuler", camera.position.x - 100, camera.position.y - 10);
+//
+//                if (Gdx.input.isKeyJustPressed(com.badlogic.gdx.Input.Keys.NUM_1)) {
+//                    showMiniGameMenu = false;
+//                    game.setScreen(new GdxSnakeGameRender(game)); // lancer Snake
+//                } else if (Gdx.input.isKeyJustPressed(com.badlogic.gdx.Input.Keys.NUM_2) ||
+//                    Gdx.input.isKeyJustPressed(com.badlogic.gdx.Input.Keys.ESCAPE)) {
+//                    showMiniGameMenu = false; // annuler
+//                }
+//            }
+//        }
 
-                if (Gdx.input.isKeyJustPressed(com.badlogic.gdx.Input.Keys.NUM_1)) {
-                    showMiniGameMenu = false;
-                    game.setScreen(new GdxSnakeGameRender(game)); // lancer Snake
-                } else if (Gdx.input.isKeyJustPressed(com.badlogic.gdx.Input.Keys.NUM_2) ||
-                    Gdx.input.isKeyJustPressed(com.badlogic.gdx.Input.Keys.ESCAPE)) {
-                    showMiniGameMenu = false; // annuler
-                }
-            }
-        }
+
 
         batch.end();
 
         menuRender.afficherMenu();
+        if (world.getLastInteracted() instanceof MonBureau) {
+            game.setScreen(new GdxVirusGameRender(game, this));
+        }
+    }
+
+    public void startVirusGame(){
+
     }
 
     @Override

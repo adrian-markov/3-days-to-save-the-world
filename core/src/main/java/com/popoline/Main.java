@@ -10,6 +10,6 @@ import com.popoline.gdx.render.GdxSnakeGameRender;
 public class Main extends Game {
     @Override
     public void create() {
-        setScreen((Screen) new GdxOfficeRender(this));
+        setScreen((Screen) new GdxVirusGameRender(this, new GdxOfficeRender(this)));
     }
 }

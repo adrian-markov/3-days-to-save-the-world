@@ -31,4 +31,27 @@ public class GdxInputController extends InputController {
     public boolean isEnterPressed(){
         return Gdx.input.isKeyJustPressed(Input.Keys.ENTER);
     }
+
+    @Override
+    public boolean isSpacePressed() {
+        return Gdx.input.isKeyJustPressed(Input.Keys.SPACE);
+    }
+    @Override
+    public boolean isEchapPressed() {
+        return Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE);
+    }
+
+    @Override
+    public boolean isOneKeyPressed() {
+        return Gdx.input.isKeyJustPressed(Input.Keys.NUM_1);
+    }
+
+    @Override
+    public boolean isTwoKeyPressed() {
+        return Gdx.input.isKeyJustPressed(Input.Keys.NUM_2);
+    }
+    @Override
+    public boolean isThreeKeyPressed() {
+        return Gdx.input.isKeyJustPressed(Input.Keys.NUM_3);
+    }
 }
