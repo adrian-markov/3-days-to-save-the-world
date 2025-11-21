@@ -40,7 +40,11 @@
   <object id="63" gid="160" x="790.625" y="25.375" width="28.5" height="25.625"/>
   <object id="64" gid="160" x="811.5" y="25.375" width="29.125" height="25.5"/>
   <object id="67" gid="164" x="560.667" y="109.333" width="65.6667" height="41.3333"/>
-  <object id="68" gid="166" x="470.333" y="111" width="62.6667" height="43.3333"/>
+  <object id="68" gid="166" x="470.333" y="111" width="62.6667" height="43.3333">
+   <properties>
+    <property name="type" value="MyDesk"/>
+   </properties>
+  </object>
   <object id="69" gid="165" x="381.333" y="112" width="68.3333" height="45"/>
   <object id="78" gid="164" x="275.167" y="111" width="65.6667" height="41.3333"/>
   <object id="80" gid="167" x="469.5" y="223.667" width="73.6667" height="52"/>

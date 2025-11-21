@@ -3,7 +3,7 @@
         "height": 4300,
         "width": 2
     },
-    "activeFile": "objet.tsx",
+    "activeFile": "mapsbureau.tmx",
     "expandedProjectPaths": [
         "."
     ],
@@ -57,14 +57,14 @@
             "scale": 2,
             "selectedLayer": 2,
             "viewCenter": {
-                "x": 560.5,
-                "y": 82.75
+                "x": 559.25,
+                "y": 119.75
             }
         },
         "objet.tsx": {
             "dynamicWrapping": true,
             "scaleInDock": 1,
-            "scaleInEditor": 3
+            "scaleInEditor": 0.33
         },
         "tileset2.tsx": {
             "dynamicWrapping": false,
@@ -94,13 +94,13 @@
         "Bureau1.tsx"
     ],
     "project": "Tiled.tiled-project",
-    "property.type": "object",
+    "property.type": "string",
     "recentFiles": [
         "Tileset.tsx",
+        "objet.tsx",
         "Bureau1.tsx",
         "entree.tsx",
         "mapsbureau.tmx",
-        "objet.tsx",
         "bureau.tsx",
         "bureau directeur.tsx",
         "fridge.tsx",
