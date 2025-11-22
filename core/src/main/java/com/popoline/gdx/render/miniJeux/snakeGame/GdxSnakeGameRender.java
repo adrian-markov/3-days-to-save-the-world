@@ -72,12 +72,12 @@ public class GdxSnakeGameRender implements Screen {
 
     @Override
     public void render(float delta) {
+        snakeGame.update(delta);
 
         Gdx.gl.glClearColor(0.3f, 0.3f, 0.3f, 1f);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
 
         if (showInstructions) {
-            // Fond noir pour instructions
             shapeRenderer.begin(ShapeType.Filled);
             shapeRenderer.setColor(Color.BLACK);
             shapeRenderer.rect(0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
@@ -105,8 +105,6 @@ public class GdxSnakeGameRender implements Screen {
         }
 
         if (!gameOver) {
-            snakeGame.update(delta);
-
             float blockSizeX = Gdx.graphics.getWidth() / (float) snakeGame.getGridWidth();
             float blockSizeY = Gdx.graphics.getHeight() / (float) snakeGame.getGridHeight();
             float blockSize = Math.min(blockSizeX, blockSizeY);
