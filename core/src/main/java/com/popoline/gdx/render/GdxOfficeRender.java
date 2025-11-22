@@ -26,35 +26,21 @@ import com.badlogic.gdx.utils.Align;
 
 import com.popoline.core.Office;
 import com.popoline.core.Tuto;
-import com.popoline.core.miniJeux.Introduction;
 import com.popoline.core.objetsBureau.*;
-import com.popoline.core.ScoreSystem;
-import com.popoline.core.Tuto;
 import com.popoline.core.miniJeux.DayManager;
 import com.popoline.core.objetsBureau.CoffeeMachine;
 import com.popoline.core.objetsBureau.Fontaine;
 import com.popoline.core.objetsBureau.Fridge;
 import com.popoline.core.objetsBureau.InteractiveObject;
 import com.popoline.core.objetsBureau.MonBureau;
-import com.popoline.core.objetsBureau.Rick;
+import com.popoline.core.personageInteractif.*;
 import com.popoline.core.personnage.Player;
 import com.popoline.gdx.input.GdxInputController;
 import com.popoline.gdx.render.miniJeux.filtrageGame.GdxFiltrageGameRender;
-import com.popoline.gdx.render.miniJeux.memoryGame.GdxMemoryGameRender;
-import com.popoline.gdx.render.miniJeux.snakeGame.GdxSnakeGameRender;
-import com.popoline.gdx.render.miniJeux.virusGame.GdxVirusGameRender;
-import com.popoline.gdx.render.miniJeux.virusGame.GdxVirusRender;
-import com.popoline.gdx.render.paramGame.GdxIntroductionRender;
 import com.popoline.globalGraphic.render.MenuRender;
 import com.popoline.globalGraphic.render.OfficeRender;
 import com.popoline.globalGraphic.render.PlayerRender;
-import com.badlogic.gdx.graphics.Pixmap;
-import com.badlogic.gdx.graphics.g2d.GlyphLayout;
-import com.badlogic.gdx.utils.Align;
-import com.popoline.globalGraphic.render.miniJeux.virusGame.VirusGameRender;
-import com.popoline.globalGraphic.render.paramGame.IntroductionRender;
 
-import java.awt.*;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -138,6 +124,12 @@ public class GdxOfficeRender extends OfficeRender {
         texturesObjects.put("Bureauboss", new Texture(Gdx.files.internal("maps/objets/bureauboss.png")));
         texturesObjects.put("Sexycanap", new Texture(Gdx.files.internal("maps/objets/sexy canap.png")));
         texturesObjects.put("TableRonde", new Texture(Gdx.files.internal("maps/objets/tableRonde.png")));
+        texturesObjects.put("Perso1", new Texture(Gdx.files.internal("maps/objets/perso1.png")));
+        texturesObjects.put("Perso2", new Texture(Gdx.files.internal("maps/objets/perso2.png")));
+        texturesObjects.put("Perso3", new Texture(Gdx.files.internal("maps/objets/perso3.png")));
+        texturesObjects.put("Perso4", new Texture(Gdx.files.internal("maps/objets/perso4.png")));
+        texturesObjects.put("Perso5", new Texture(Gdx.files.internal("maps/objets/perso5.png")));
+        texturesObjects.put("Perso6", new Texture(Gdx.files.internal("maps/objets/perso6.png")));
 
         texturesObjects.put("MyDesk_BLUE_false",
             new Texture(Gdx.files.internal("maps/objets/desk_blue.png")));
@@ -211,6 +203,26 @@ public class GdxOfficeRender extends OfficeRender {
                         break;
                     case "TableRonde":
                         objetsInteractifs.add(new TableRonde(x, y));
+                        break;
+                    case "Perso1" :
+                        objetsInteractifs.add(new Perso1(x, y));
+                        break;
+                    case "Perso2" :
+                        objetsInteractifs.add(new Perso2(x, y));
+                        break;
+                    case "Perso3" :
+                        objetsInteractifs.add(new Perso3(x, y));
+                        break;
+                    case "Perso4" :
+                        objetsInteractifs.add(new Perso4(x, y));
+                        break;
+                    case "Perso5" :
+                        objetsInteractifs.add(new Perso5(x, y));
+                        break;
+                    case "Perso6" :
+                        objetsInteractifs.add(new Perso6(x, y));
+                        break;
+
                     default:
                         break;
                 }
