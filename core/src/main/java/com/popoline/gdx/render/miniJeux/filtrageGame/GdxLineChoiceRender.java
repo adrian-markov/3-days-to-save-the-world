@@ -3,13 +3,21 @@ package com.popoline.gdx.render.miniJeux.filtrageGame;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.GL20;
+import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.popoline.globalGraphic.render.miniJeux.filtrageGame.LineChoiceRender;
 
 public class GdxLineChoiceRender extends LineChoiceRender {
     private float x1,y,x2;
+    private OrthographicCamera camera;
+    private static final float VIRTUAL_WIDTH = 256f;
+    private static final float VIRTUAL_HEIGHT = 144f;
     ShapeRenderer shapeRenderer = new ShapeRenderer();
-    public GdxLineChoiceRender() {}
+    public GdxLineChoiceRender() {
+        camera = new OrthographicCamera();
+        camera.position.set(VIRTUAL_WIDTH / 2f, VIRTUAL_HEIGHT / 2f, 0);
+
+    }
 
     @Override
     public void drawLine(){
@@ -25,7 +33,7 @@ public class GdxLineChoiceRender extends LineChoiceRender {
     @Override
     public void placer(int position){
         if(position == 1){
-            this.x1 = 15;
+            this.x1 = 20;
             this.x2 = 220;
             this.y = 80;
         }
