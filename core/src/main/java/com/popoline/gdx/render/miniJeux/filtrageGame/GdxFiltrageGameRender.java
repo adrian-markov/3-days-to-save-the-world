@@ -72,7 +72,7 @@ public class GdxFiltrageGameRender extends FiltrageGameRender {
 
         camera.position.set(VIRTUAL_WIDTH / 2f, VIRTUAL_HEIGHT / 2f, 0);
         camera.update();
-        lineChoiceRender = new GdxLineChoiceRender();
+        lineChoiceRender = new GdxLineChoiceRender(camera);
 
         FreeTypeFontGenerator generator = new FreeTypeFontGenerator(Gdx.files.internal("filtrageGame/font/arial.ttf"));
         FreeTypeFontGenerator.FreeTypeFontParameter parameter = new FreeTypeFontGenerator.FreeTypeFontParameter();
