@@ -167,9 +167,9 @@ public class FiltrageGame implements MiniGameManager {
             true,
             new IdentityCard("Alan Lumix", "filtrageGame/personnageCarteId/perso2.png", LocalDate.of(2031, 4, 10), LocalDate.of(1994, 6, 30)),
             new ArrayList<>(Arrays.asList(
-                new Affaire("Fourchette électrique", "Elle vibre et émet de la lumière bleue. Très discret.", "filtrageGame/objets/pastille.png"),
+                new Affaire("Fourchette électrique", "Elle vibre et émet de la lumière bleue. Très discret.", "filtrageGame/objets/cleUsb.png"),
                 new Affaire("Boîte de piles", "Il dit que c’est son 'en-cas préféré'.", "filtrageGame/objets/pastille.png"),
-                new Affaire("Lunettes à vision thermique", "Il prétend que c’est pour 'mieux lire dans le noir'.", "filtrageGame/objets/pastille.png")
+                new Affaire("Lunettes à vision thermique", "Il prétend que c’est pour 'mieux lire dans le noir'.", "filtrageGame/objets/carnet.png")
             ))
         ));
 
@@ -180,9 +180,8 @@ public class FiltrageGame implements MiniGameManager {
             false,
             new IdentityCard("Clara Tidy", "filtrageGame/personnageCarteId/perso5.png", LocalDate.of(2032, 12, 1), LocalDate.of(1990, 7, 2)),
             new ArrayList<>(Arrays.asList(
-                new Affaire("Lingette désinfectante", "Elle en a un paquet pour chaque poche.", "filtrageGame/objets/pastille.png"),
-                new Affaire("Marqueur", "Chaque objet est étiqueté, même ses étiquettes.", "filtrageGame/objets/pastille.png"),
-                new Affaire("Chronomètre", "Elle mesure combien de temps vous mettez à respirer.", "filtrageGame/objets/pastille.png")
+                new Affaire("Lingette désinfectante", "Elle en a un paquet pour chaque poche.", "filtrageGame/objets/carnet.png"),
+                new Affaire("Marqueur", "Chaque objet est étiqueté, même ses étiquettes.", "filtrageGame/objets/pastille.png")
             ))
         ));
 
@@ -193,10 +192,8 @@ public class FiltrageGame implements MiniGameManager {
             true,
             new IdentityCard("Gerard Plouton", "filtrageGame/personnageCarteId/perso6.png", LocalDate.of(2035, 9, 9), LocalDate.of(1988, 1, 5)),
             new ArrayList<>(Arrays.asList(
-                new Affaire("Guide touristique de la Terre", "Très utilisé, avec des passages sur 'comment saluer un humain'.", "filtrageGame/objets/pastille.png"),
-                new Affaire("Télécommande", "Un seul bouton, marqué 'Retour'.", "filtrageGame/objets/pastille.png"),
-                new Affaire("Bracelet lumineux", "Il dit que c’est un bijou traditionnel... de Bretagne. Lumineuse, la Bretagne.", "filtrageGame/objets/pastille.png"),
-                new Affaire("Carte galactique", "Repliée dans un vieux ticket de métro. Très discret.", "filtrageGame/objets/pastille.png")
+                new Affaire("Guide touristique de la Terre", "Très utilisé, avec des passages sur 'comment saluer un humain'.", "filtrageGame/objets/cleUsb.png"),
+                new Affaire("Télécommande", "Un seul bouton, marqué 'Retour'.", "filtrageGame/objets/pastille.pngcleUsb.png")
             ))
         ));
     }
