@@ -1,6 +1,7 @@
 package com.popoline.gdx.render.miniJeux.memoryGame;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Input;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.Texture;
@@ -18,7 +19,7 @@ import com.popoline.gdx.render.GdxOfficeRender;
 public class GdxMemoryGameRender implements Screen {
 
     private final Game game;
-    private final boolean isMechant;
+    private boolean isMechant;
     private SpriteBatch batch;
     private Texture background;
     private Texture cardBack;
@@ -40,12 +41,14 @@ public class GdxMemoryGameRender implements Screen {
     private BitmapFont finishFont;
 
     private Introduction intro;
-    private boolean showInstructions = true;
     private FinJeu finJeu;
     private GdxOfficeRender gdxOfficeRender;
-    public GdxMemoryGameRender(Game game, boolean isMechant, MiniGameManager manager, GdxOfficeRender officeScreen) {
+
+    private boolean showModeChoice = true;
+    private boolean showInstructions = false;
+
+    public GdxMemoryGameRender(Game game, MiniGameManager manager, GdxOfficeRender officeScreen) {
         this.game = game;
-        this.isMechant = isMechant;
         this.manager = manager;
         this.gdxOfficeRender = officeScreen;
 
@@ -61,13 +64,13 @@ public class GdxMemoryGameRender implements Screen {
         intro = new Introduction(
             "Memory Game",
             "C'est votre deuxième jour\n" +
-            "Voici la tâche confié par votre boss \n" +
+                "Voici la tâche confiée par votre boss \n" +
                 "il est temps de commencer... \n" +
-                "Mais qui as dit qu'on suivre les instructions \n" +
+                "Mais qui a dit qu'on devait suivre les instructions ? \n" +
                 "Objectifs :\n"+
                 "- Retournez les cartes pour former des paires.\n" +
                 "- Vous devez retrouver toutes les paires.\n" +
-                "- PS: n'oubliez pas le but avoir toutes les cartes retourner\n"+
+                "- PS: n'oubliez pas le but : avoir toutes les cartes retournées\n"+
                 "Appuyez sur ESPACE pour commencer",
             null
         );
@@ -120,13 +123,45 @@ public class GdxMemoryGameRender implements Screen {
             }
         }
     }
+    private void debugKeys() {
+        for (int i = 0; i < 256; i++) {
+            if (Gdx.input.isKeyJustPressed(i)) {
+                System.out.println("Key pressed code: " + i + " -> " + Input.Keys.toString(i));
+            }
+        }
+    }
 
     @Override
     public void render(float delta) {
+        debugKeys();
+
         if (!gameFinished) elapsedTime += delta;
 
         Gdx.gl.glClearColor(0.1f, 0.1f, 0.1f, 1);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
+
+        // choix du mode
+        if (showModeChoice) {
+            batch.begin();
+            font.getData().setScale(2.5f);
+            font.draw(batch, "Choisissez votre mode :", Gdx.graphics.getWidth()/2f - 150, Gdx.graphics.getHeight()/2f + 50);
+            font.draw(batch, "Appuyez sur 1 pour Gentil", Gdx.graphics.getWidth()/2f - 150, Gdx.graphics.getHeight()/2f);
+            font.draw(batch, "Appuyez sur 2 pour Méchant", Gdx.graphics.getWidth()/2f - 150, Gdx.graphics.getHeight()/2f - 50);
+            batch.end();
+
+            if (Gdx.input.isKeyJustPressed(Input.Keys.NUM_1)) {
+                isMechant = false;
+                showModeChoice = false;
+                showInstructions = true;
+            }
+            if (Gdx.input.isKeyJustPressed(Input.Keys.NUM_2)) {
+                isMechant = true;
+                showModeChoice = false;
+                showInstructions = true;
+            }
+
+            return;
+        }
 
         if (showInstructions) {
             batch.begin();
@@ -141,7 +176,7 @@ public class GdxMemoryGameRender implements Screen {
             batch.end();
 
             if (Gdx.input.isKeyJustPressed(com.badlogic.gdx.Input.Keys.SPACE)) {
-                showInstructions = false;
+                showInstructions = false; // passe au jeu
             }
             return;
         }
@@ -242,14 +277,14 @@ public class GdxMemoryGameRender implements Screen {
 
         String message = isMechant ?
             "Le seigneur des aliens vous remercie !\n" +
-                "Alien : + 40 " :
+                "Alien : + 20 " :
             "Félicitations ! Vous avez bien envoyé le dossier !\n" +
-                "Humain : + 40";
+                "Humain : + 20";
 
         if(isMechant){
-            finJeu.affecterPoint("mechant",40);
-        }else {
-            finJeu.affecterPoint("gentil",40);
+            finJeu.affecterPoint("mechant",20);
+        } else {
+            finJeu.affecterPoint("gentil",20);
         }
 
         finishFont.draw(batch, message, w/2f - 300, h/2f + 50);
@@ -259,7 +294,6 @@ public class GdxMemoryGameRender implements Screen {
         if (Gdx.input.isKeyJustPressed(com.badlogic.gdx.Input.Keys.ESCAPE)) {
             if (manager != null) manager.endGame();
             game.setScreen(gdxOfficeRender);
-
         }
     }
 
@@ -268,6 +302,7 @@ public class GdxMemoryGameRender implements Screen {
     @Override public void pause() {}
     @Override public void resume() {}
     @Override public void hide() {}
+
     @Override
     public void dispose() {
         batch.dispose();

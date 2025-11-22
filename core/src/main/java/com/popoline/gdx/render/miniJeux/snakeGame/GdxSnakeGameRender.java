@@ -19,6 +19,7 @@ import com.popoline.gdx.render.GdxOfficeRender;
 import com.popoline.gdx.render.paramGame.GdxIntroductionRender;
 import com.popoline.globalGraphic.render.paramGame.FinJeuRender;
 import com.popoline.globalGraphic.render.paramGame.IntroductionRender;
+import com.popoline.core.miniJeux.FinJeu;
 
 public class GdxSnakeGameRender implements Screen {
 
@@ -31,6 +32,8 @@ public class GdxSnakeGameRender implements Screen {
     private boolean gameOver = false;
     private IntroductionRender introductionRender;
     private GdxOfficeRender office;
+    private FinJeu finJeu;
+
 
     private Texture snakeTexture;
     private Texture foodTexture;
@@ -46,6 +49,7 @@ public class GdxSnakeGameRender implements Screen {
         batch = new SpriteBatch();
         shapeRenderer = new ShapeRenderer();
         snakeGame = new SnakeGame(20, 15, scoreSystem);
+        finJeu = new FinJeu(null, officeScreen.getWorld().getScoreSystem());
 
         font = new BitmapFont();
         font.getData().setScale(2f);
@@ -155,12 +159,16 @@ public class GdxSnakeGameRender implements Screen {
         batch.begin();
         font.getData().setScale(2f);
         String message = snakeGame.isWon() ? "Vous avez gagné !" : "Game Over !";
+
+        finJeu.affecterPoint("flemmard", 20);
+
         font.draw(batch, message, w / 2f - 100, h / 2f + 20);
-        font.draw(batch, "Appuyez sur ESCAPE pour revenir au bureau", w / 2f - 180, h / 2f - 20);
+        font.draw(batch, "Flemmard : +20", w / 2f - 100, h / 2f - 20);
+        font.draw(batch, "Appuyez sur ESCAPE pour revenir au bureau", w / 2f - 180, h / 2f - 60);
         batch.end();
 
         if (Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)) {
-            game.setScreen(officeScreen); // Retour au bureau existant
+            game.setScreen(officeScreen);
         }
     }
 
