@@ -22,6 +22,8 @@ public abstract class MenuRender {
     public void barreAlienRender(){}
     public void barreHumainRender(){}
     public void barreFlemmardRender(){}
+
+    public abstract void setOpen(boolean isOpen);
 }
 
 

@@ -12,10 +12,12 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer.ShapeType;
 import com.badlogic.gdx.Input;
+import com.popoline.core.ScoreSystem;
 import com.popoline.core.miniJeux.snakeGame.SnakeGame;
 import com.popoline.core.miniJeux.Introduction;
 import com.popoline.gdx.render.GdxOfficeRender;
 import com.popoline.gdx.render.paramGame.GdxIntroductionRender;
+import com.popoline.globalGraphic.render.paramGame.FinJeuRender;
 import com.popoline.globalGraphic.render.paramGame.IntroductionRender;
 
 public class GdxSnakeGameRender implements Screen {
@@ -28,20 +30,22 @@ public class GdxSnakeGameRender implements Screen {
     private boolean showInstructions = true;
     private boolean gameOver = false;
     private IntroductionRender introductionRender;
-    private Screen office;
+    private GdxOfficeRender office;
 
     private Texture snakeTexture;
     private Texture foodTexture;
     private BitmapFont font;
     private Introduction intro;
+    private FinJeuRender finJeuRender;
+    private ScoreSystem scoreSystem;    public
 
-    public GdxSnakeGameRender(Game game, GdxOfficeRender officeScreen) {
+    GdxSnakeGameRender(Game game, GdxOfficeRender officeScreen) {
         this.game = game;
         this.officeScreen = officeScreen;
-
+        scoreSystem = officeScreen.getWorld().getScoreSystem();
         batch = new SpriteBatch();
         shapeRenderer = new ShapeRenderer();
-        snakeGame = new SnakeGame(20, 15);
+        snakeGame = new SnakeGame(20, 15, scoreSystem);
 
         font = new BitmapFont();
         font.getData().setScale(2f);

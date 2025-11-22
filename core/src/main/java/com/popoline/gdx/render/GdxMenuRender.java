@@ -2,7 +2,6 @@ package com.popoline.gdx.render;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.Color;
-import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
@@ -12,7 +11,6 @@ import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.math.Vector3;
 import com.popoline.core.ScoreSystem;
 import com.popoline.core.miniJeux.DayManager;
-import com.popoline.core.miniJeux.Mission;
 import com.popoline.globalGraphic.render.MenuRender;
 
 public class GdxMenuRender extends MenuRender {
@@ -208,5 +206,9 @@ public class GdxMenuRender extends MenuRender {
         barreFlemmard.setColor(Color.GOLDENROD);
         barreFlemmard.rect(x, y, (float) (scoreSystem.getScoreFlemmard()*0.80), 2);
         barreFlemmard.end();
+    }
+    @Override
+    public void setOpen(boolean isOpen){
+        this.isOpen = isOpen;
     }
 }

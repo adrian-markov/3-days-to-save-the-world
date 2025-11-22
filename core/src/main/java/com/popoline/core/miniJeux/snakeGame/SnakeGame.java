@@ -3,6 +3,8 @@ package com.popoline.core.miniJeux.snakeGame;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Input;
 import com.badlogic.gdx.math.MathUtils;
+import com.popoline.core.ScoreSystem;
+import com.popoline.core.miniJeux.FinJeu;
 import com.popoline.core.miniJeux.Introduction;
 import com.popoline.gdx.render.paramGame.GdxIntroductionRender;
 
@@ -23,8 +25,10 @@ public class SnakeGame {
     private boolean gameOver = false;
     private boolean won = false;
     private Introduction introduction;
+    private FinJeu finJeu;
+    private ScoreSystem scoreSystem;
 
-    public SnakeGame(int width, int height) {
+    public SnakeGame(int width, int height, ScoreSystem scoreSystem) {
         this.gridWidth = width;
         this.gridHeight = height;
         introduction = new Introduction(
@@ -37,7 +41,9 @@ public class SnakeGame {
                 "Appuyer sur ECHAP pour quitter",
             null
         );
+        finJeu = new FinJeu(null, scoreSystem);
         initGame();
+
     }
 
     private void initGame() {
@@ -59,7 +65,10 @@ public class SnakeGame {
     }
 
     public void update(float delta) {
-        if (gameOver || won) return;
+        if (gameOver || won) {
+            finJeu.affecterPoint("flemmard", 80);
+            return;
+        }
 
         moveTimer += delta;
         handleInput(); // gestion des touches

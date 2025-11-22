@@ -54,6 +54,7 @@ import com.badlogic.gdx.utils.Align;
 import com.popoline.globalGraphic.render.miniJeux.virusGame.VirusGameRender;
 import com.popoline.globalGraphic.render.paramGame.IntroductionRender;
 
+import java.awt.*;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -513,8 +514,13 @@ public class GdxOfficeRender extends OfficeRender {
         return world;
     }
 
+    public void setOpenMenu(){
+        menuRender.setOpen(true);
+    }
+
     @Override public void show() {}
     @Override public void pause() {}
     @Override public void resume() {}
     @Override public void hide() {}
+
 }

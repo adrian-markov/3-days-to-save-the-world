@@ -122,6 +122,7 @@ public class GdxDeskRender extends ScreenAdapter {
             officeScreen.getWorld().getPlayer().setPosition(30, 40);
             dayManager.passDay();
             officeScreen.onCloseDesk();
+            officeScreen.setOpenMenu();
             game.setScreen(officeScreen);
 
         }

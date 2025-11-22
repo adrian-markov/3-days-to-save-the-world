@@ -163,4 +163,8 @@ public class Office {
         return scoreSystem;
     }
 
+    public boolean openMenu(){
+        return true;
+    }
+
 }

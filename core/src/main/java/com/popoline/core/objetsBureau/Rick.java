@@ -22,7 +22,6 @@ public class Rick extends InteractiveObject {
 
 
         if (!cafeActive && !cafeDone) {
-            System.out.println("CACA");
             tuto.setMissionCafeActive(true);
             world.startInteraction(
                 "Yo, j'ai une mission pour toi : va prendre un café à la machine, puis reviens me voir."
