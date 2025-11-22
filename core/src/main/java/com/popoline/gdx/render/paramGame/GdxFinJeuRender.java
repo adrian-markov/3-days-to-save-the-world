@@ -31,7 +31,8 @@ public class GdxFinJeuRender extends FinJeuRender {
     private int currentVirusIndex = 0;
     private static final float VIRTUAL_WIDTH = 512f;
     private static final float VIRTUAL_HEIGHT = 288f;
-
+    private int finPoint;
+    private String finType;
     public GdxFinJeuRender(FinJeu finJeu, SpriteBatch batch) {
 
         this.batch = batch;
@@ -64,6 +65,16 @@ public class GdxFinJeuRender extends FinJeuRender {
     }
     @Override
     public void afficherFin(){
+        this.finPoint = finJeu.getPoints();
+        if(finJeu.getType() == "mechant"){
+            finType = "Alien";
+        }
+        if(finJeu.getType() == "gentil"){
+            finType = "Humain";
+        }
+        if (finJeu.getType() == "flemmard"){
+            finType = "Flemmard";
+        }
         finJeu.retourMenu(inputController.isSpacePressed());
         Gdx.gl.glClearColor(1,91,192,1);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
@@ -72,8 +83,18 @@ public class GdxFinJeuRender extends FinJeuRender {
         afficherFond(worldWidth, worldHeight);
         batch.setProjectionMatrix(camera.combined);
         batch.begin();
-        fontLarge.draw(batch,"caca",10,worldHeight-30);
-        fontSmall.draw(batch,"pipi",10,worldHeight-60);
+        fontLarge.draw(batch,"Recapitulatif de la mission",10,worldHeight-30);
+        fontSmall.draw(batch,
+            "Vous venez de terminer votre mission !\n" +
+                "\n" +
+                "Repartition des points : \n" +
+                "\n" +
+                "\n" +
+                finType+" : + "+finPoint+"\n" +
+                "\n" +
+                "\n" +
+                "Appuyer sur ESPACE pour retourner au jeu"
+            ,10,worldHeight-60);
         batch.end();
     };
     public void afficherFond(float worldWidth, float worldHeight){

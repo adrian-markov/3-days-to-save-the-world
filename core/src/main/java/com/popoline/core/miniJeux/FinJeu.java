@@ -33,4 +33,12 @@ public class FinJeu {
     public boolean isQuitter() {
         return quitter;
     }
+
+    public int getPoints() {
+        return points;
+    }
+
+    public String getType() {
+        return type;
+    }
 }

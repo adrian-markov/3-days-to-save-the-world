@@ -48,7 +48,7 @@ public class GdxVirusGameRender extends VirusGameRender {
     private SpriteBatch batch;
     private float boostVitesse;
     private IntroductionRender introductionRender;
-    private Screen office;
+    private GdxOfficeRender office;
     private FinJeuRender  finJeuRender;
     private ScoreSystem scoreSystem;
     public GdxVirusGameRender(Game game, GdxOfficeRender office) {
@@ -114,12 +114,16 @@ public class GdxVirusGameRender extends VirusGameRender {
             float worldWidth = viewport.getWorldWidth();
             float worldHeight = viewport.getWorldHeight();
             virusGame.startGame();
+
+
             if (!virusGame.isRunning()) {
                 finJeuRender.afficherFin();
                 if(virusGame.getFinJeu().isQuitter()) {
                     game.setScreen(office);
+                    office.onCloseDesk();
                     return;
                 }
+                return;
             }
             camera.update();
             afficherFond(worldWidth, worldHeight);
@@ -127,6 +131,7 @@ public class GdxVirusGameRender extends VirusGameRender {
             afficherVirus(delta);
         } else if (virusGame.getIntroduction().isQuitter()) {
             game.setScreen(office);
+            office.onCloseDesk();
             return;
         }else {
             introductionRender.afficherIntro();
@@ -210,8 +215,6 @@ public class GdxVirusGameRender extends VirusGameRender {
             currentVirusIndex++;
             timer = 0f;
         }
-        System.out.println(boostVitesse);
-
 
         if (Gdx.input.justTouched()) {
             Vector3 souris = new Vector3(Gdx.input.getX(), Gdx.input.getY(), 0);
@@ -248,6 +251,9 @@ public class GdxVirusGameRender extends VirusGameRender {
             ameliorationRender.dispose();
         }
         batch.dispose();
+        introductionRender.dispose();
+        finJeuRender.dispose();
+
     }
 
     @Override public void show() {}
