@@ -1,6 +1,7 @@
 package com.popoline.core.miniJeux.virusGame;
 
 import com.popoline.core.ScoreSystem;
+import com.popoline.core.miniJeux.FinJeu;
 import com.popoline.core.miniJeux.Introduction;
 import com.popoline.core.miniJeux.MiniGameManager;
 import com.popoline.core.miniJeux.Mission;
@@ -17,8 +18,11 @@ public class VirusGame implements MiniGameManager {
     private List<GdxVirusRender> virusList ;
     private boolean running;
     private Introduction  introduction;
+    private FinJeu finJeu;
+    private ScoreSystem scoreSystem;
 
-    public VirusGame() {
+    public VirusGame(ScoreSystem scoreSystem) {
+        this.scoreSystem = scoreSystem;
         player = new PLayerVirusGame();
         bugs = new ArrayList<Bug>();
         ameliorations = new ArrayList<Amelioration>();
@@ -40,6 +44,8 @@ public class VirusGame implements MiniGameManager {
             null
         );
 
+        finJeu = new FinJeu(null, scoreSystem);
+
     }
 
     @Override
@@ -51,10 +57,10 @@ public class VirusGame implements MiniGameManager {
     @Override
     public void endGame() {
         if(nbBug==0){
-            System.out.println("Humain");
+            finJeu.affecterPoint("gentil", 50);
             running = false;
         } else if (player.getScoreBug()>2000) {
-            System.out.println("Alien");
+            finJeu.affecterPoint("mechant", 50);
             running = false;
         }
     }
@@ -118,5 +124,9 @@ public class VirusGame implements MiniGameManager {
 
     public Introduction getIntroduction() {
         return introduction;
+    }
+
+    public FinJeu getFinJeu() {
+        return finJeu;
     }
 }

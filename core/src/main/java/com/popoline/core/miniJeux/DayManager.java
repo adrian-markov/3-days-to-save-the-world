@@ -1,13 +1,16 @@
 package com.popoline.core.miniJeux;
 
+import com.popoline.core.ScoreSystem;
+
 import java.util.ArrayList;
 import java.util.List;
 
 public class DayManager {
     private static int day = 1;
     private List<Mission> missions;
-
-    public DayManager() { //#STEPH j'ai pas reussi à reduire la taille/bien afficher
+    private ScoreSystem scoreSystem;
+    public DayManager(ScoreSystem scoreSystem) {
+        this.scoreSystem = scoreSystem;
         missions = new ArrayList<>();
         missions.add(new Mission("Parle a Rick",
             "Tu es nouveau dans l'entreprise,\n" +

@@ -76,7 +76,6 @@ public class GdxOfficeRender extends OfficeRender {
     private Texture dialogBg;
     private MenuRender menuRender;
     private DayManager dayManager;
-    private ScoreSystem scoreSystem;
 
     private int mapWidthInTiles;
     private int mapHeightInTiles;
@@ -222,8 +221,8 @@ public class GdxOfficeRender extends OfficeRender {
         world = new Office(new GdxInputController(), objetsInteractifs);
         player = world.getPlayer();
         playerRenderer = new GdxPlayerRender(player);
-        dayManager = new DayManager();
-        scoreSystem = new ScoreSystem();
+        dayManager = new DayManager(world.getScoreSystem());
+
         menuRender = new GdxMenuRender(batch, dayManager, camera);
         tuto = world.getTuto();
     }

@@ -11,9 +11,11 @@ import java.util.List;
 public class Office {
     private InteractiveObject lastInteracted;
     private final Player player;
+    private ScoreSystem scoreSystem;
+
     private final List<InteractiveObject> objects;
     private final InputController input;
-    private final DayManager dayManager = new DayManager();
+    private DayManager dayManager;
     private final List<Rect> collisions;
 
     private final Tuto tuto;
@@ -28,6 +30,8 @@ public class Office {
         this.player = new Player(16, 40);
         this.collisions = new ArrayList<>();
         this.tuto = new Tuto();
+        this.scoreSystem = new ScoreSystem();
+        this.dayManager = new DayManager(scoreSystem);
     }
 
     public void update(float delta) {
@@ -152,6 +156,10 @@ public class Office {
 
     public DayManager getDayManager() {
         return dayManager;
+    }
+
+    public ScoreSystem getScoreSystem() {
+        return scoreSystem;
     }
 
 }
