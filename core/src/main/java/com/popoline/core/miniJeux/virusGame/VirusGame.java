@@ -27,7 +27,7 @@ public class VirusGame implements MiniGameManager {
         bugs = new ArrayList<Bug>();
         ameliorations = new ArrayList<Amelioration>();
         virusList = new ArrayList<>();
-        nbBug = 1;
+        nbBug = 60;
         createAmelioration();
         introduction = new Introduction(
             "Virus Game",
