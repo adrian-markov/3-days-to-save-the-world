@@ -15,6 +15,7 @@ import com.popoline.core.personnage.Player;
 import com.popoline.gdx.render.miniJeux.memoryGame.GdxMemoryGameRender;
 import com.popoline.gdx.render.miniJeux.snakeGame.GdxSnakeGameRender;
 import com.popoline.core.personnage.Player;
+import com.popoline.gdx.render.miniJeux.virusGame.GdxVirusGameRender;
 
 
 public class GdxDeskRender extends ScreenAdapter {
@@ -98,12 +99,16 @@ public class GdxDeskRender extends ScreenAdapter {
         }
 
         if (Gdx.input.isKeyJustPressed(Input.Keys.NUM_4)) {
-            // Lancer le Memory Game uniquement si c'est le jour 2
             if (officeScreen.getWorld().getDayManager().getDay() == 2) {
                 game.setScreen(new GdxMemoryGameRender(game, false, null));
             }
         }
 
+        if (Gdx.input.isKeyJustPressed(Input.Keys.NUM_5)) {
+            if (officeScreen.getWorld().getDayManager().getDay() == 3) {
+                game.setScreen(new GdxVirusGameRender(game, null));
+            }
+        }
 
         if (Gdx.input.isKeyJustPressed(Input.Keys.NUM_1)) {
             officeScreen.openDeskCustomization();
