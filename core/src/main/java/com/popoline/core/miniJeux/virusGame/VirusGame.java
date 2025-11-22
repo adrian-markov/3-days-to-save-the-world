@@ -44,8 +44,8 @@ public class VirusGame implements MiniGameManager {
 
     @Override
     public void startGame() {
-            running = true;
-            endGame();
+        running = true;
+        endGame();
     }
 
     @Override
@@ -77,11 +77,11 @@ public class VirusGame implements MiniGameManager {
     public void createAmelioration() {
         ameliorations.addAll(
             List.of(
-             new Amelioration("Un truc en plus", "valeur bug + 20 & + 50 bugs",0, 20,50,25),
-             new Amelioration("Encore plus de virus", "+200 bugs", 0,0,200,300),
-             new Amelioration("De la vitesse !", "vitesse apparition X2", 2F,0,0, 60),
-             new Amelioration("Toujours plus de bug !", "valeur bugs + 20 & +300 bugs",0,0,300,600),
-             new Amelioration("On va tout casser", "valeur bugs +50 & + 500 bugs", 0,50,500,1000)
+                new Amelioration("Un truc en plus", "valeur bug + 20 & + 50 bugs",0, 20,50,25),
+                new Amelioration("Encore plus de virus", "+200 bugs", 0,0,200,300),
+                new Amelioration("De la vitesse !", "vitesse apparition X2", 2F,0,0, 60),
+                new Amelioration("Toujours plus de bug !", "valeur bugs + 20 & +300 bugs",0,0,300,600),
+                new Amelioration("On va tout casser", "valeur bugs +50 & + 500 bugs", 0,50,500,1000)
             )
         );
     }

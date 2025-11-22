@@ -99,34 +99,34 @@ public class GdxSnakeGameRender implements Screen {
         if (!gameOver) {
             snakeGame.update(delta);
 
-                float blockSizeX = Gdx.graphics.getWidth() / (float) snakeGame.getGridWidth();
-                float blockSizeY = Gdx.graphics.getHeight() / (float) snakeGame.getGridHeight();
-                float blockSize = Math.min(blockSizeX, blockSizeY);
+            float blockSizeX = Gdx.graphics.getWidth() / (float) snakeGame.getGridWidth();
+            float blockSizeY = Gdx.graphics.getHeight() / (float) snakeGame.getGridHeight();
+            float blockSize = Math.min(blockSizeX, blockSizeY);
 
-                float offsetX = (Gdx.graphics.getWidth() - snakeGame.getGridWidth() * blockSize) / 2f;
-                float offsetY = (Gdx.graphics.getHeight() - snakeGame.getGridHeight() * blockSize) / 2f;
+            float offsetX = (Gdx.graphics.getWidth() - snakeGame.getGridWidth() * blockSize) / 2f;
+            float offsetY = (Gdx.graphics.getHeight() - snakeGame.getGridHeight() * blockSize) / 2f;
 
-                shapeRenderer.begin(ShapeType.Filled);
-                shapeRenderer.setColor(0.15f, 0.15f, 0.15f, 1f);
-                shapeRenderer.rect(offsetX, offsetY, snakeGame.getGridWidth() * blockSize, snakeGame.getGridHeight() * blockSize);
-                shapeRenderer.end();
+            shapeRenderer.begin(ShapeType.Filled);
+            shapeRenderer.setColor(0.15f, 0.15f, 0.15f, 1f);
+            shapeRenderer.rect(offsetX, offsetY, snakeGame.getGridWidth() * blockSize, snakeGame.getGridHeight() * blockSize);
+            shapeRenderer.end();
 
-                batch.begin();
-                for (int[] part : snakeGame.getSnake()) {
-                    batch.draw(snakeTexture, offsetX + part[0] * blockSize, offsetY + part[1] * blockSize, blockSize, blockSize);
-                }
-                int[] food = snakeGame.getFood();
-                batch.draw(foodTexture, offsetX + food[0] * blockSize, offsetY + food[1] * blockSize, blockSize, blockSize);
+            batch.begin();
+            for (int[] part : snakeGame.getSnake()) {
+                batch.draw(snakeTexture, offsetX + part[0] * blockSize, offsetY + part[1] * blockSize, blockSize, blockSize);
+            }
+            int[] food = snakeGame.getFood();
+            batch.draw(foodTexture, offsetX + food[0] * blockSize, offsetY + food[1] * blockSize, blockSize, blockSize);
 
-                font.getData().setScale(2f);
-                font.setColor(Color.WHITE);
-                font.draw(batch, "Niveau: " + snakeGame.getLevel(), 20, Gdx.graphics.getHeight() - 20);
-                font.draw(batch, "Pommes: " + snakeGame.getApplesEaten(), 20, Gdx.graphics.getHeight() - 60);
-                batch.end();
+            font.getData().setScale(2f);
+            font.setColor(Color.WHITE);
+            font.draw(batch, "Niveau: " + snakeGame.getLevel(), 20, Gdx.graphics.getHeight() - 20);
+            font.draw(batch, "Pommes: " + snakeGame.getApplesEaten(), 20, Gdx.graphics.getHeight() - 60);
+            batch.end();
 
-                if (snakeGame.isGameOver() || snakeGame.isWon()) {
-                    gameOver = true;
-                }
+            if (snakeGame.isGameOver() || snakeGame.isWon()) {
+                gameOver = true;
+            }
 
             shapeRenderer.begin(ShapeType.Line);
             shapeRenderer.setColor(Color.RED);

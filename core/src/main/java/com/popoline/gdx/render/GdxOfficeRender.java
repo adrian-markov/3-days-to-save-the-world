@@ -40,7 +40,6 @@ import com.popoline.core.objetsBureau.Rick;
 import com.popoline.core.personnage.Player;
 import com.popoline.gdx.input.GdxInputController;
 import com.popoline.gdx.render.miniJeux.filtrageGame.GdxFiltrageGameRender;
-import com.popoline.gdx.render.miniJeux.memoryGame.GdxMemoryGameMenu;
 import com.popoline.gdx.render.miniJeux.memoryGame.GdxMemoryGameRender;
 import com.popoline.gdx.render.miniJeux.snakeGame.GdxSnakeGameRender;
 import com.popoline.gdx.render.miniJeux.virusGame.GdxVirusGameRender;
@@ -373,7 +372,7 @@ public class GdxOfficeRender extends OfficeRender {
                 // Au lieu de lancer directement Snake, on passe par le GdxDeskRender
                 showMiniGameMenu = true;
                 batch.end();
-                 // pour signaler qu'on peut ouvrir le menu
+                // pour signaler qu'on peut ouvrir le menu
                 game.setScreen(new GdxDeskRender(game, this, dayManager));
                 return;
             }

@@ -1,4 +1,4 @@
-package com.popoline.globalGraphic.render.miniJeux;
+package com.popoline.globalGraphic.render.miniJeux.SnakeGameRender;
 
 import com.badlogic.gdx.Screen;
 

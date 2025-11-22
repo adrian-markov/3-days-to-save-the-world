@@ -240,10 +240,6 @@ public class GdxVirusGameRender extends VirusGameRender {
         }
         batch.dispose();
     }
-    @Override
-    public VirusGame getVirusGame() {
-        return virusGame;
-    }
 
     @Override public void show() {}
     @Override public void pause() {}

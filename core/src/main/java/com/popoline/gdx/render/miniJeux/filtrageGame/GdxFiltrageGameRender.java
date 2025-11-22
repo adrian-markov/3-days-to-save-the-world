@@ -23,7 +23,6 @@ import com.popoline.globalGraphic.render.paramGame.IntroductionRender;
 
 import java.util.List;
 
-
 public class GdxFiltrageGameRender extends FiltrageGameRender {
     private SpriteBatch batch;
     private Texture background, table;
@@ -50,8 +49,8 @@ public class GdxFiltrageGameRender extends FiltrageGameRender {
         create();
     }
 
-
-    @Override public void create(){
+    @Override
+    public void create() {
         batch = new SpriteBatch();
         background = new Texture("filtrageGame/fondBureau.png");
         background.setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest);
@@ -83,16 +82,17 @@ public class GdxFiltrageGameRender extends FiltrageGameRender {
         generator.dispose();
 
         currentNumPero = filtrageGame.getNumPerso();
-        this.introductionRender = new GdxIntroductionRender(filtrageGame.getIntroduction(),batch);
-    };
+        this.introductionRender = new GdxIntroductionRender(filtrageGame.getIntroduction(), batch);
+    }
 
-
-    @Override public void resize(int width, int height) {
+    @Override
+    public void resize(int width, int height) {
         viewport.update(width, height);
+    }
 
-    };
-    @Override public void render(float delta) {
-        if(filtrageGame.getIntroduction().isStartGame()) {
+    @Override
+    public void render(float delta) {
+        if (filtrageGame.getIntroduction().isStartGame()) {
             filtrageGame.update();
             if (personnageRender == null) {
                 personnageRender = new GdxPersonnageRender(filtrageGame.getCurrentPersonnage(), batch);
@@ -113,10 +113,12 @@ public class GdxFiltrageGameRender extends FiltrageGameRender {
                     carteRender = new GdxCarteIdentiteRender(batch, filtrageGame.getCurrentPersonnage());
                 }
             }
+
             if (filtrageGame.isFinishGame()) {
                 game.setScreen(new GdxOfficeRender(game));
                 return;
             }
+
             Gdx.gl.glClearColor(0, 0, 0, 1);
             Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
             camera.update();
@@ -137,8 +139,8 @@ public class GdxFiltrageGameRender extends FiltrageGameRender {
             shapeRenderer.setColor(0, 0, 0, 0.6f);
             shapeRenderer.rect(0, 0, VIRTUAL_WIDTH, 40);
             shapeRenderer.end();
-
             Gdx.gl.glDisable(GL20.GL_BLEND);
+
             lineChoiceRender.placer(filtrageGame.getPositionChoix());
 
             batch.begin();
@@ -156,42 +158,21 @@ public class GdxFiltrageGameRender extends FiltrageGameRender {
                 font.draw(batch, "Refuser", 130, 15);
             }
             batch.end();
+
             if (!filtrageGame.isFouiller() && !filtrageGame.isQuestioning()) {
                 lineChoiceRender.drawLine();
             }
+
         } else if (filtrageGame.getIntroduction().isQuitter()) {
             game.setScreen(office);
             return;
-        }else {
+        } else {
             introductionRender.afficherIntro();
         }
-            batch.begin();
-            if (filtrageGame.isFouiller()) {
-                listObjetRender.drawObjects();
-            } else if (filtrageGame.isQuestioning()) {
-                font.draw(batch, filtrageGame.getCurrentResonse(), 1, 30);
-            } else if (filtrageGame.isLookingId()) {
-                carteRender.drawIdentityCard();
-            } else {
-                font.draw(batch, "Qui êtes-vous?", 5, 35);
-                font.draw(batch, "Carte d'identité", 100, 35);
-                font.draw(batch, "Fouiller", 200, 35);
-                font.draw(batch, "Accepter", 70, 15);
-                font.draw(batch, "Refuser", 130, 15);
-            }
-            batch.end();
-            if (!filtrageGame.isFouiller() && !filtrageGame.isQuestioning()) {
-                lineChoiceRender.drawLine();
-            }
-        } else if (filtrageGame.getIntroduction().isQuitter()) {
-        game.setScreen(office);
-        return;
-    }else {
-        introductionRender.afficherIntro();
     }
-    };
 
-    @Override public void dispose() {
+    @Override
+    public void dispose() {
         batch.dispose();
         background.dispose();
         table.dispose();
@@ -200,7 +181,8 @@ public class GdxFiltrageGameRender extends FiltrageGameRender {
         font.dispose();
         listObjetRender.dispose();
         carteRender.dispose();
-    };
+    }
+
     @Override public void show() {}
     @Override public void pause() {}
     @Override public void resume() {}
