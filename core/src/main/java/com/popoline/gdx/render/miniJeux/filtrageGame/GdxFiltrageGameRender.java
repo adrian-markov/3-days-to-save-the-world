@@ -157,6 +157,7 @@ public class GdxFiltrageGameRender extends FiltrageGameRender {
 
             batch.setProjectionMatrix(camera.combined);
             batch.begin();
+            font.draw(batch,filtrageGame.getNbPersoRestant()+" / "+filtrageGame.getNbPero(), 5,140);
             if (filtrageGame.isFouiller()) {
                 listObjetRender.drawObjects();
             } else if (filtrageGame.isQuestioning()) {

@@ -27,6 +27,7 @@ public class FiltrageGame implements MiniGameManager {
     private String currentResponce;
     private Introduction introduction;
     private FinJeu finJeu;
+    private int nbPersoRestant = 1;
     public FiltrageGame(InputController input, ScoreSystem scoreSystem) {
         this.input = input;
         this.scoreSystem = scoreSystem;
@@ -94,6 +95,7 @@ public class FiltrageGame implements MiniGameManager {
                     choixQuestion = new ChoixQuestion();
                     player.setInterview(true);
                     numPerso += 1;
+                    nbPersoRestant+=1;
                 }else {
                     choixQuestion.placerChoix(input.isLeftPressed(), input.isRightPressed());
                     this.positionChoix = choixQuestion.getPosition();
@@ -248,5 +250,13 @@ public class FiltrageGame implements MiniGameManager {
 
     public FinJeu getFinJeu() {
         return finJeu;
+    }
+
+    public int getNbPersoRestant(){
+        return nbPersoRestant;
+    }
+
+    public int getNbPero(){
+        return personnages.size();
     }
 }
