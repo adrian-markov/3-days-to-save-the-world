@@ -12,13 +12,16 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
+import com.popoline.core.ScoreSystem;
 import com.popoline.core.miniJeux.filtrageGame.Affaire;
 import com.popoline.core.miniJeux.filtrageGame.FiltrageGame;
 import com.popoline.gdx.input.GdxInputControllerFiltrageGame;
 import com.popoline.gdx.render.GdxOfficeRender;
+import com.popoline.gdx.render.paramGame.GdxFinJeuRender;
 import com.popoline.gdx.render.paramGame.GdxIntroductionRender;
 import com.popoline.globalGraphic.render.miniJeux.filtrageGame.FiltrageGameRender;
 import com.badlogic.gdx.graphics.g2d.freetype.FreeTypeFontGenerator;
+import com.popoline.globalGraphic.render.paramGame.FinJeuRender;
 import com.popoline.globalGraphic.render.paramGame.IntroductionRender;
 
 import java.util.List;
@@ -41,11 +44,14 @@ public class GdxFiltrageGameRender extends FiltrageGameRender {
     private static final float VIRTUAL_HEIGHT = 144f;
     private IntroductionRender introductionRender;
     private GdxLineChoiceRender lineChoiceRender;
-    private Screen office;
+    private GdxOfficeRender office;
+    private ScoreSystem scoreSystem;
+    private FinJeuRender finJeuRender;
 
-    public GdxFiltrageGameRender(Game game, Screen office) {
+    public GdxFiltrageGameRender(Game game, GdxOfficeRender office) {
         this.office = office;
         this.game = game;
+        this.scoreSystem = office.getWorld().getScoreSystem();
         create();
     }
 
@@ -58,7 +64,7 @@ public class GdxFiltrageGameRender extends FiltrageGameRender {
         table.setFilter(Texture.TextureFilter.Nearest, Texture.TextureFilter.Nearest);
         shapeRenderer = new ShapeRenderer();
 
-        filtrageGame = new FiltrageGame(new GdxInputControllerFiltrageGame());
+        filtrageGame = new FiltrageGame(new GdxInputControllerFiltrageGame(), scoreSystem);
         lineChoiceRender = new GdxLineChoiceRender();
 
         camera = new OrthographicCamera();
@@ -83,6 +89,8 @@ public class GdxFiltrageGameRender extends FiltrageGameRender {
 
         currentNumPero = filtrageGame.getNumPerso();
         this.introductionRender = new GdxIntroductionRender(filtrageGame.getIntroduction(), batch);
+        this.finJeuRender = new GdxFinJeuRender(filtrageGame.getFinJeu(),batch);
+
     }
 
     @Override
@@ -115,16 +123,20 @@ public class GdxFiltrageGameRender extends FiltrageGameRender {
             }
 
             if (filtrageGame.isFinishGame()) {
-                game.setScreen(new GdxOfficeRender(game));
+                finJeuRender.afficherFin();
+                if(filtrageGame.getFinJeu().isQuitter()) {
+                    game.setScreen(office);
+                    office.onCloseDesk();
+                    return;
+                }
                 return;
             }
 
             Gdx.gl.glClearColor(0, 0, 0, 1);
             Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
             camera.update();
-            batch.setProjectionMatrix(camera.combined);
             shapeRenderer.setProjectionMatrix(camera.combined);
-
+            batch.setProjectionMatrix(camera.combined);
             batch.begin();
             batch.draw(background, 0, 0);
             if (personnageRender != null) {
@@ -143,6 +155,7 @@ public class GdxFiltrageGameRender extends FiltrageGameRender {
 
             lineChoiceRender.placer(filtrageGame.getPositionChoix());
 
+            batch.setProjectionMatrix(camera.combined);
             batch.begin();
             if (filtrageGame.isFouiller()) {
                 listObjetRender.drawObjects();
@@ -181,6 +194,8 @@ public class GdxFiltrageGameRender extends FiltrageGameRender {
         font.dispose();
         listObjetRender.dispose();
         carteRender.dispose();
+        finJeuRender.dispose();
+        introductionRender.dispose();
     }
 
     @Override public void show() {}

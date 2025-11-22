@@ -371,7 +371,6 @@ public class GdxOfficeRender extends OfficeRender {
         }
 
         batch.end();
-
         if(world.getLastInteracted() instanceof TableRonde && dayManager.getDay() == 3){
             game.setScreen(new GdxFiltrageGameRender(game, this));
             world.setLastInteracted(null);

@@ -1,5 +1,6 @@
 package com.popoline.core;
 
+import com.popoline.core.objetsBureau.TableRonde;
 import com.popoline.globalGraphic.input.InputController;
 import com.popoline.core.miniJeux.DayManager;
 import com.popoline.core.objetsBureau.InteractiveObject;

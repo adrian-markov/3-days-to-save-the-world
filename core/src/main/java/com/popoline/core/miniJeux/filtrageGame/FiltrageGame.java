@@ -1,6 +1,7 @@
 package com.popoline.core.miniJeux.filtrageGame;
 
 import com.popoline.core.ScoreSystem;
+import com.popoline.core.miniJeux.FinJeu;
 import com.popoline.core.miniJeux.Introduction;
 import com.popoline.core.miniJeux.MiniGameManager;
 import com.popoline.globalGraphic.input.InputController;
@@ -11,7 +12,7 @@ import java.util.Arrays;
 import java.util.List;
 
 public class FiltrageGame implements MiniGameManager {
-    private ScoreSystem scoreSystem = new ScoreSystem();
+    private ScoreSystem scoreSystem;
     private List<Personnage> personnages = new ArrayList<>();
     private PlayerMFiltrage player;
     private boolean finishGame;
@@ -25,9 +26,11 @@ public class FiltrageGame implements MiniGameManager {
     private boolean isLookingId = false;
     private String currentResponce;
     private Introduction introduction;
-
-    public FiltrageGame(InputController input) {
+    private FinJeu finJeu;
+    public FiltrageGame(InputController input, ScoreSystem scoreSystem) {
         this.input = input;
+        this.scoreSystem = scoreSystem;
+
         introduction = new Introduction(
             "Filtrage Game",
             "Une serie de personnes vont passer \n" +
@@ -44,17 +47,19 @@ public class FiltrageGame implements MiniGameManager {
             null
         );
         startGame();
+        finJeu = new FinJeu(null, scoreSystem);
+
     }
 
     public String scoreGagnant(){
         if (player.getPassAlien()>player.getPassHumain()){
-            return "Alien";
+            return "mechant";
         }
         else if (player.getPassAlien()<player.getPassHumain()){
-            return "Humain";
+            return "gentil";
         }
         else{
-            return "Flemmard";
+            return "flemmard";
         }
     }
 
@@ -66,6 +71,15 @@ public class FiltrageGame implements MiniGameManager {
         finishGame = false;
         selected = false;
     }
+
+    @Override
+    public void endGame() {
+        if (finishGame){
+            finJeu.affecterPoint(scoreGagnant(), 30);
+        }
+    }
+
+
 
     public void update() {
         if (!finishGame) {
@@ -108,12 +122,7 @@ public class FiltrageGame implements MiniGameManager {
     }
 
 
-    @Override
-    public void endGame() {
-        if (finishGame){
-            scoreSystem.addScore(scoreGagnant(),30);
-        }
-    }
+
 
     public void creationPersonnages() {
         personnages.add(new Personnage(
@@ -265,5 +274,9 @@ public class FiltrageGame implements MiniGameManager {
 
     public Introduction getIntroduction() {
         return introduction;
+    }
+
+    public FinJeu getFinJeu() {
+        return finJeu;
     }
 }
