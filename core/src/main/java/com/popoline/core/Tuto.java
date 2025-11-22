@@ -6,23 +6,18 @@ public class Tuto {
         BLUE, GREEN, YELLOW
     }
 
-    // Missions
     private boolean missionCafeActive = false;
     private boolean missionCafeTerminee = false;
 
     private boolean missionBureauActive = false;
     private boolean missionBureauTerminee = false;
 
-    // Perso bureau
-    private DeskColor deskColor = DeskColor.BLUE; // valeur par défaut
-    private boolean deskHasPlant = false;         // valeur par défaut
+    private DeskColor deskColor = DeskColor.BLUE;
+    private boolean deskHasPlant = false;
 
     public Tuto() {
-        // ⚠️ NE RIEN FAIRE D'AUTOMATIQUE ICI
-        // pas de random, pas de mission terminée d'office
     }
 
-    // === Missions café ===
     public boolean isMissionCafeActive()      { return missionCafeActive; }
     public boolean isMissionCafeTerminee()   { return missionCafeTerminee; }
 
@@ -37,7 +32,6 @@ public class Tuto {
         }
     }
 
-    // === Missions bureau ===
     public boolean isMissionBureauActive()     { return missionBureauActive; }
     public boolean isMissionBureauTerminee()   { return missionBureauTerminee; }
 
@@ -52,7 +46,6 @@ public class Tuto {
         }
     }
 
-    // === Perso bureau ===
     public DeskColor getDeskColor() {
         return deskColor;
     }

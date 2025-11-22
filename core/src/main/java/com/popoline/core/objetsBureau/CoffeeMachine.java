@@ -15,14 +15,13 @@ public class CoffeeMachine extends InteractiveObject {
 
         Tuto tuto = world.getTuto();
 
-        // Mission café en cours, pas encore validée
         if (tuto.isMissionCafeActive() && !tuto.isMissionCafeTerminee()) {
+
             tuto.setMissionCafeTerminee(true);
             world.startInteraction("Tu prends un bon café bien chaud. Retourne voir Rick !");
             return;
         }
 
-        // Mission café déjà terminée
         if (tuto.isMissionCafeTerminee()) {
             world.startInteraction("Tu as déjà ton café, ça suffit pour l'instant.");
             return;
