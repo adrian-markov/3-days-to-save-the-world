@@ -84,12 +84,12 @@ public class GdxDeskRender extends ScreenAdapter {
         float baseY = boxY + boxHeight - 15f;
 
         font.draw(batch, "MENU BUREAU", baseX, baseY);
-        font.draw(batch, "1 - Personnaliser le bureau", baseX, baseY - 20);
+        font.draw(batch, "3 - Personnaliser le bureau", baseX, baseY - 20);
         font.draw(batch, "2 - Aller à la maison", baseX, baseY -35);
         if(dayManager.getDay()==1) {
-            font.draw(batch, "3 - Lancer Snake - Bloqué ", baseX, baseY - 50);
+            font.draw(batch, "1 - Lancer Snake - Bloqué ", baseX, baseY - 50);
         }else{
-            font.draw(batch, "3 - Lancer Snake ", baseX, baseY - 50);
+            font.draw(batch, "1 - Lancer Snake ", baseX, baseY - 50);
         }
         if(dayManager.getDay() != 2){
             font.draw(batch, "4 - Lancer mission J2 - Bloqué", baseX, baseY -65);
@@ -108,7 +108,7 @@ public class GdxDeskRender extends ScreenAdapter {
         batch.end();
 
 
-        if (Gdx.input.isKeyJustPressed(Input.Keys.NUM_3)
+        if (Gdx.input.isKeyJustPressed(Input.Keys.NUM_1)
             || Gdx.input.isKeyJustPressed(Input.Keys.NUMPAD_1)) {
             if (dayManager.getDay() != 1) {
                 game.setScreen(new GdxSnakeGameRender(game, officeScreen));
@@ -127,7 +127,7 @@ public class GdxDeskRender extends ScreenAdapter {
             }
         }
 
-        if (Gdx.input.isKeyJustPressed(Input.Keys.NUM_1)) {
+        if (Gdx.input.isKeyJustPressed(Input.Keys.NUM_3)) {
             officeScreen.openDeskCustomization();
             game.setScreen(officeScreen);
         }
