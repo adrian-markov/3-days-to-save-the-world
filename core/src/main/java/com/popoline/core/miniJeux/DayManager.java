@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class DayManager {
-    private static int day =3;
+    private static int day =1;
     private List<Mission> missions;
     private ScoreSystem scoreSystem;
     public DayManager(ScoreSystem scoreSystem) {
