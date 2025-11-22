@@ -55,10 +55,10 @@ public class GdxMenuRender extends MenuRender {
         this.barreBlanche = new ShapeRenderer();
         this.camera = camera;
         this.scoreSystem = new ScoreSystem();
-        this.lettreFermee = new Texture("menu/lettreFermee.png");
-        this.lettreOuverte = new Texture("menu/lettreOuverte.png");
+        this.lettreFermee = new Texture("menu/lettreFermee1.png");
+        this.lettreOuverte = new Texture("menu/lettreOuverte1.png");
         this.feuille = new Texture("menu/feuille.png");
-        this.isOpen = true;
+        this.isOpen = false;
         fontLarge.setColor(Color.BLACK);
         fontSmall.setColor(Color.BLACK);
         fontLarge.getData().setScale(0.5f);
@@ -92,7 +92,7 @@ public class GdxMenuRender extends MenuRender {
         if (Gdx.input.justTouched()) {
             Vector3 clickPos = camera.unproject(new Vector3(Gdx.input.getX(), Gdx.input.getY(), 0));
             float lettreX = boxX + 5;
-            float lettreY = 5;
+            float lettreY = boxY-5;
             float lettreWidth = lettreFermee.getWidth();
             float lettreHeight = lettreFermee.getHeight();
             if (clickPos.x >= lettreX && clickPos.x <= lettreX + lettreWidth &&
@@ -103,7 +103,7 @@ public class GdxMenuRender extends MenuRender {
     }
     @Override
     public void menuOuvert() {
-        batch.draw(this.lettreOuverte, boxX + 5, 5);
+        batch.draw(this.lettreOuverte, boxX+5, boxY-20);
         batch.draw(this.feuille, camera.position.x - (float) this.feuille.getWidth() / 2, camera.position.y - (float) this.feuille.getHeight() / 2);
         fontLarge.draw(batch, "Jour: " + dayManager.getDay(), camera.position.x - 28, camera.viewportHeight - 30);
 
@@ -123,7 +123,7 @@ public class GdxMenuRender extends MenuRender {
     }
     @Override
     public void menuFermer(){
-        batch.draw(this.lettreFermee,boxX+5,5);
+        batch.draw(this.lettreFermee,boxX+5,boxY-5);
     }
 
     @Override
