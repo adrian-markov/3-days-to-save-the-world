@@ -113,6 +113,9 @@ public class GdxDeskRender extends ScreenAdapter {
         if (Gdx.input.isKeyJustPressed(Input.Keys.NUM_2)) {
             officeScreen.getWorld().getPlayer().setPosition(30, 40);
             dayManager.passDay();
+            officeScreen.onCloseDesk();
+            game.setScreen(officeScreen);
+
         }
 
         if (Gdx.input.isKeyJustPressed(Input.Keys.ESCAPE)) {
