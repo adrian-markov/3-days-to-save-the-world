@@ -14,7 +14,8 @@ public class DayManager {
         missions = new ArrayList<>();
         missions.add(new Mission("Parle a Rick",
             "Tu es nouveau dans l'entreprise,\n" +
-                "tu as besoin de d'aide !",
+                "tu as besoin de d'aide !\n" +
+                "ps : Il a les cheveux bleu",
             1));
         missions.add(new Mission("Qui est qui?",
             "Direction ton ordinateur \n" +
@@ -27,7 +28,8 @@ public class DayManager {
             2));
         missions.add(new Mission("Les aliens à nos portes",
             "Va à l'entree, tu dois trier les \n" +
-                "arrivants.",
+                "arrivants.\n" +
+                "Interagie avec les tables de l'entree",
             3));
         missions.add(new Mission("Un enorme Virus",
             "Des virus ont envahi les serveurs de \n" +
