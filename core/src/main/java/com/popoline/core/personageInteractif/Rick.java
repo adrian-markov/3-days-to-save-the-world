@@ -1,7 +1,8 @@
-package com.popoline.core.objetsBureau;
+package com.popoline.core.personageInteractif;
 
 import com.popoline.core.Office;
 import com.popoline.core.Tuto;
+import com.popoline.core.objetsBureau.InteractiveObject;
 
 public class Rick extends InteractiveObject {
 

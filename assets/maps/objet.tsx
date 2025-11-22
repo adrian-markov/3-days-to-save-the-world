@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<tileset version="1.10" tiledversion="1.11.2" name="objet" tilewidth="256" tileheight="144" tilecount="24" columns="0">
+<tileset version="1.10" tiledversion="1.11.2" name="objet" tilewidth="256" tileheight="144" tilecount="30" columns="0">
  <grid orientation="orthogonal" width="1" height="1"/>
  <tile id="1" type="Desk">
   <image source="objets/desk.png" width="52" height="35"/>
@@ -134,6 +134,42 @@
   <image source="objets/mydesk.png" width="54" height="43"/>
   <objectgroup draworder="index" id="3">
    <object id="2" x="2" y="0.5" width="49" height="40.5"/>
+  </objectgroup>
+ </tile>
+ <tile id="36" type="Perso6">
+  <image source="objets/perso6.png" width="52" height="53"/>
+  <objectgroup draworder="index" id="2">
+   <object id="1" x="12" y="8.5" width="28" height="35.5"/>
+  </objectgroup>
+ </tile>
+ <tile id="37" type="Perso2">
+  <image source="objets/perso2.png" width="52" height="53"/>
+  <objectgroup draworder="index" id="2">
+   <object id="1" x="14" y="9" width="24" height="34"/>
+  </objectgroup>
+ </tile>
+ <tile id="38" type="Perso3">
+  <image source="objets/perso3.png" width="52" height="53"/>
+  <objectgroup draworder="index" id="2">
+   <object id="1" x="14" y="6" width="24" height="40"/>
+  </objectgroup>
+ </tile>
+ <tile id="39" type="Perso5">
+  <image source="objets/perso5.png" width="52" height="53"/>
+  <objectgroup draworder="index" id="2">
+   <object id="1" x="14" y="7" width="23" height="39"/>
+  </objectgroup>
+ </tile>
+ <tile id="40" type="Perso4">
+  <image source="objets/perso4.png" width="52" height="53"/>
+  <objectgroup draworder="index" id="2">
+   <object id="1" x="15" y="10" width="21" height="33"/>
+  </objectgroup>
+ </tile>
+ <tile id="41" type="Perso1">
+  <image source="objets/perso1.png" width="52" height="53"/>
+  <objectgroup draworder="index" id="2">
+   <object id="1" x="15" y="9" width="22" height="34"/>
   </objectgroup>
  </tile>
 </tileset>
