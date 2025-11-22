@@ -155,6 +155,7 @@ public class GdxMenuRender extends MenuRender {
         barreAlien.begin(ShapeRenderer.ShapeType.Filled);
         barreAlien.setColor(Color.OLIVE);
         barreAlien.rect(x, y, (float) (scoreSystem.getScoreMechant()*0.80), 2);
+
         barreAlien.end();
     }
     @Override
