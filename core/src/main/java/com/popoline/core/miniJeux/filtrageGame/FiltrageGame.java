@@ -151,7 +151,7 @@ public class FiltrageGame implements MiniGameManager {
         personnages.add(new Personnage(
             "Bernard Frite",
             "filtrageGame/personnages/perso1.png",
-            "Oh mince, j’ai encore perdu mon tournevis dans la friteuse...",
+            "Oh mince,j ai perdu mon tournevis...",
             false,
             new IdentityCard("Bernard Frite", "filtrageGame/personnageCarteId/perso1.png", LocalDate.of(2033, 8, 22), LocalDate.of(1972, 3, 19)),
             new ArrayList<>(Arrays.asList(
@@ -163,7 +163,7 @@ public class FiltrageGame implements MiniGameManager {
         personnages.add(new Personnage(
             "Alain Lumix",
             "filtrageGame/personnages/perso2.png",
-            "Bonjour, je suis humain. J’adore manger... euh... des spaghettis, oui, humains aussi.",
+            "Bonjour,je suis humain.J adore manger.",
             true,
             new IdentityCard("Alan Lumix", "filtrageGame/personnageCarteId/perso2.png", LocalDate.of(2031, 4, 10), LocalDate.of(1994, 6, 30)),
             new ArrayList<>(Arrays.asList(
@@ -175,10 +175,10 @@ public class FiltrageGame implements MiniGameManager {
 
         personnages.add(new Personnage(
             "Clara Tidy",
-            "filtrageGame/personnages/perso2.png",
-            "Un bureau bien rangé, c’est un esprit bien rangé. Le vôtre a l’air... désordonné.",
+            "filtrageGame/personnages/perso5.png",
+            "Un bureau rangé est un esprit rangé",
             false,
-            new IdentityCard("Clara Tidy", "filtrageGame/personnageCarteId/perso2.png", LocalDate.of(2032, 12, 1), LocalDate.of(1990, 7, 2)),
+            new IdentityCard("Clara Tidy", "filtrageGame/personnageCarteId/perso5.png", LocalDate.of(2032, 12, 1), LocalDate.of(1990, 7, 2)),
             new ArrayList<>(Arrays.asList(
                 new Affaire("Lingette désinfectante", "Elle en a un paquet pour chaque poche.", "filtrageGame/objets/pastille.png"),
                 new Affaire("Marqueur", "Chaque objet est étiqueté, même ses étiquettes.", "filtrageGame/objets/pastille.png"),
@@ -188,42 +188,15 @@ public class FiltrageGame implements MiniGameManager {
 
         personnages.add(new Personnage(
             "Gérard Pluton",
-            "filtrageGame/personnages/perso2.png",
-            "Oui oui, j’aime les trucs humains comme... les chaises et... les fromages.",
+            "filtrageGame/personnages/perso6.png",
+            "Oui oui, j aime les trucs humains...",
             true,
-            new IdentityCard("Gerard Plouton", "filtrageGame/personnageCarteId/perso2.png", LocalDate.of(2035, 9, 9), LocalDate.of(1988, 1, 5)),
+            new IdentityCard("Gerard Plouton", "filtrageGame/personnageCarteId/perso6.png", LocalDate.of(2035, 9, 9), LocalDate.of(1988, 1, 5)),
             new ArrayList<>(Arrays.asList(
                 new Affaire("Guide touristique de la Terre", "Très utilisé, avec des passages sur 'comment saluer un humain'.", "filtrageGame/objets/pastille.png"),
                 new Affaire("Télécommande", "Un seul bouton, marqué 'Retour'.", "filtrageGame/objets/pastille.png"),
                 new Affaire("Bracelet lumineux", "Il dit que c’est un bijou traditionnel... de Bretagne. Lumineuse, la Bretagne.", "filtrageGame/objets/pastille.png"),
                 new Affaire("Carte galactique", "Repliée dans un vieux ticket de métro. Très discret.", "filtrageGame/objets/pastille.png")
-            ))
-        ));
-
-        personnages.add(new Personnage(
-            "Nadia Verton",
-            "filtrageGame/personnages/perso2.png",
-            "Moi ? Une humaine. J’adore boire de l’eau et... dormir, parfois.",
-            true,
-            new IdentityCard("Nadia Vertonne", "filtrageGame/personnageCarteId/perso2.png", LocalDate.of(2030, 11, 11), LocalDate.of(1995, 3, 22)),
-            new ArrayList<>(Arrays.asList(
-                new Affaire("Boîte d’air comprimé", "Elle dit que c’est son 'snack préféré'.", "filtrageGame/objets/pastille.png"),
-                new Affaire("Gants en argent", "Elle prétend que c’est pour éviter les microbes... ou les radiations.", "filtrageGame/objets/pastille.png"),
-                new Affaire("Petit globe terrestre", "Elle s’en sert comme boussole. Mauvaise idée.", "filtrageGame/objets/pastille.png"),
-                new Affaire("Manuel 'Comment se comporter comme un humain'", "Chapitre 1 : Cligner des yeux. Elle prend des notes.", "filtrageGame/objets/pastille.png")
-            ))
-        ));
-
-        personnages.add(new Personnage(
-            "Kevin Stardust",
-            "filtrageGame/personnages/perso2.png",
-            "La Terre n’est qu’un concert géant, et moi je suis la tête d’affiche, bébé !",
-            false,
-            new IdentityCard("Kevin Stardust", "filtrageGame/personnageCarteId/perso2.png", LocalDate.of(2034, 2, 14), LocalDate.of(2000, 9, 12)),
-            new ArrayList<>(Arrays.asList(
-                new Affaire("Micro doré", "Il chante dedans même quand personne ne l’écoute.", "filtrageGame/objets/pastille.png"),
-                new Affaire("Paillettes", "Beaucoup trop de paillettes.", "filtrageGame/objets/pastille.png"),
-                new Affaire("Lunettes étoilées", "Il dit que ça lui permet de 'voir le groove cosmique'.", "filtrageGame/objets/pastille.png")
             ))
         ));
     }
