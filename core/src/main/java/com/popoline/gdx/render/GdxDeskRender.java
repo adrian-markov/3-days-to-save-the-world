@@ -72,7 +72,7 @@ public class GdxDeskRender extends ScreenAdapter {
 
         float margin = 20f;
         float boxWidth = 260f;
-        float boxHeight = 90f;
+        float boxHeight = 130f;
 
         float boxX = camera.position.x + camera.viewportWidth / 2f - boxWidth - margin;
         float boxY = camera.position.y + camera.viewportHeight / 2f - boxHeight - margin;
