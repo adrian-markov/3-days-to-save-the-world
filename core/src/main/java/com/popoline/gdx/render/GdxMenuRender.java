@@ -117,7 +117,7 @@ public class GdxMenuRender extends MenuRender {
                 fontSmall.draw(batch, ">>"+dayManager.getMissions().get(i).getMissionName()+"<<", camera.position.x - (float) this.feuille.getWidth() / 2 + 10, posMissionY);
                 posMissionY-=10;
                 fontSmall.draw(batch, dayManager.getMissions().get(i).getMissionDescription(), camera.position.x - (float) this.feuille.getWidth() / 2 + 10, posMissionY);
-                posMissionY -= 20;
+                posMissionY -= 40;
             }
         }
     }
