@@ -52,9 +52,13 @@ public class GdxSnakeGameRender implements Screen {
 
         intro = new Introduction(
             "Snake Game",
-            "Mangez 5 pommes pour passer au niveau suivant.\n" +
-                "Utilisez les flèches pour déplacer le serpent.\n" +
-                "Appuyez sur ENTER pour commencer",
+            "Vous en avez assez de travailler !!\n" +
+                "Après tout qui as dit qu'on" + "ne peux pas s'amusé au travail\n"+
+                "Un nouveau jeu viens de sortir le SnakeGame,\n"+
+                "Objectif :\n" +
+                "- Mangez 5 pommes pour passer au niveau suivant.\n" +
+                "- Utilisez les flèches pour déplacer le serpent.\n" +
+                "- Appuyez sur ENTER pour commencer",
             null
         );
     }

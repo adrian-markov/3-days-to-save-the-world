@@ -56,8 +56,14 @@ public class GdxMemoryGameRender implements Screen {
 
         intro = new Introduction(
             "Memory Game",
-            "Retournez les cartes pour former des paires.\n" +
-                "Vous devez retrouver toutes les paires.\n" +
+            "C'est votre deuxième jour\n" +
+            "Voici la tâche confié par votre boss \n" +
+                "il est temps de commencer... \n" +
+                "Mais qui as dit qu'on suivre les instructions \n" +
+                "Objectifs :\n"+
+                "- Retournez les cartes pour former des paires.\n" +
+                "- Vous devez retrouver toutes les paires.\n" +
+                "- PS: n'oubliez pas le but avoir toutes les cartes retourner\n"+
                 "Appuyez sur ESPACE pour commencer",
             null
         );

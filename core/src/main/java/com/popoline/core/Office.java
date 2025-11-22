@@ -149,4 +149,9 @@ public class Office {
     public boolean isDeskCustomizationActive() {
         return deskCustomizationActive;
     }
+
+    public DayManager getDayManager() {
+        return dayManager;
+    }
+
 }

@@ -7,16 +7,20 @@ public class DayManager {
     private static int day = 1;
     private List<Mission> missions;
 
-    public DayManager() {
+    public DayManager() { //#STEPH j'ai pas reussi à reduire la taille/bien afficher
         missions = new ArrayList<>();
         missions.add(new Mission("Parle a Rick",
-            "Tu es nouveau dans l'entreprise, \n" +
+            "Tu es nouveau dans l'entreprise,\n" +
                 "tu as besoin de d'aide !",
             1));
         missions.add(new Mission("Qui est qui?",
-            "Direction ton ordinateur, une liste \n" +
-                "de carte d'alien a ete melange ! \n" +
-                "Range les!",
+            "Direction ton ordinateur \n" +
+                "Des cartes on été melangé!\n"+
+                "appuie sur 3 et au boulot !",
+            2));
+        missions.add(new Mission("Flemmard et fier de l'être!",
+            "Direction ton ordinateur\n" +
+                "appuie sur 4 et amuse-toi !",
             2));
         missions.add(new Mission("Les aliens à nos portes",
             "Va à l'entree, tu dois trier les \n" +
