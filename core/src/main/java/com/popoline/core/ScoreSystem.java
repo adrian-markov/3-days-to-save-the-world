@@ -18,12 +18,21 @@ public class ScoreSystem {
     }
 
     public int getScoreGentil() {
+        if(scoreGentil>100){
+            return 100;
+        }
         return scoreGentil;
     }
     public int getScoreMechant() {
+        if(scoreMechant>100){
+            return 100;
+        }
         return scoreMechant;
     }
     public int getScoreFlemmard() {
+        if(scoreFlemmard>100){
+            scoreFlemmard=100;
+        }
         return scoreFlemmard;
     }
 }

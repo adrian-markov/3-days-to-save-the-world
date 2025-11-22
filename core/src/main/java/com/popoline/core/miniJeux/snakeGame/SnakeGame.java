@@ -66,7 +66,7 @@ public class SnakeGame {
 
     public void update(float delta) {
         if (gameOver || won) {
-            finJeu.affecterPoint("flemmard", 80);
+            finJeu.affecterPoint("flemmard", 20);
             return;
         }
 
