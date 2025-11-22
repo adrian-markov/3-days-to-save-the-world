@@ -376,16 +376,6 @@ public class GdxOfficeRender extends OfficeRender {
             game.setScreen(new GdxFiltrageGameRender(game, this));
             world.setLastInteracted(null);
         }
-
-        if(world.getLastInteracted() instanceof MonBureau && dayManager.getDay() == 2){
-            game.setScreen(new GdxSnakeGameRender(game, this));
-            world.setLastInteracted(null);
-        }
-
-        if(world.getLastInteracted() instanceof MonBureau && dayManager.getDay() == 3){
-            game.setScreen(new GdxVirusGameRender(game, this));
-        }
-
         menuRender.afficherMenu();
     }
 

@@ -10,8 +10,10 @@ import com.badlogic.gdx.utils.Timer;
 import java.util.ArrayList;
 import java.util.Collections;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
+import com.popoline.core.miniJeux.FinJeu;
 import com.popoline.core.miniJeux.MiniGameManager;
 import com.popoline.core.miniJeux.Introduction;
+import com.popoline.gdx.render.GdxOfficeRender;
 
 public class GdxMemoryGameRender implements Screen {
 
@@ -39,11 +41,13 @@ public class GdxMemoryGameRender implements Screen {
 
     private Introduction intro;
     private boolean showInstructions = true;
-
-    public GdxMemoryGameRender(Game game, boolean isMechant, MiniGameManager manager) {
+    private FinJeu finJeu;
+    private GdxOfficeRender gdxOfficeRender;
+    public GdxMemoryGameRender(Game game, boolean isMechant, MiniGameManager manager, GdxOfficeRender officeScreen) {
         this.game = game;
         this.isMechant = isMechant;
         this.manager = manager;
+        this.gdxOfficeRender = officeScreen;
 
         batch = new SpriteBatch();
         font = new BitmapFont();
@@ -67,6 +71,8 @@ public class GdxMemoryGameRender implements Screen {
                 "Appuyez sur ESPACE pour commencer",
             null
         );
+
+        finJeu = new FinJeu(null, officeScreen.getWorld().getScoreSystem());
 
         loadCards();
         shuffleCards();
@@ -235,8 +241,16 @@ public class GdxMemoryGameRender implements Screen {
         batch.setColor(1,1,1,1);
 
         String message = isMechant ?
-            "Le seigneur des aliens vous remercie !" :
-            "Félicitations ! Vous avez bien envoyé le dossier !";
+            "Le seigneur des aliens vous remercie !\n" +
+                "Alien : + 40 " :
+            "Félicitations ! Vous avez bien envoyé le dossier !\n" +
+                "Humain : + 40";
+
+        if(isMechant){
+            finJeu.affecterPoint("mechant",40);
+        }else {
+            finJeu.affecterPoint("gentil",40);
+        }
 
         finishFont.draw(batch, message, w/2f - 300, h/2f + 50);
         finishFont.draw(batch, "Appuyez sur ESCAPE pour revenir", w/2f - 200, h/2f - 50);
