@@ -12,11 +12,9 @@ import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import com.popoline.core.miniJeux.FinJeu;
-import com.popoline.core.miniJeux.Introduction;
 import com.popoline.gdx.input.GdxInputController;
 import com.popoline.globalGraphic.input.InputController;
 import com.popoline.globalGraphic.render.paramGame.FinJeuRender;
-import com.popoline.globalGraphic.render.paramGame.IntroductionRender;
 
 public class GdxFinJeuRender extends FinJeuRender {
     private FinJeu finJeu;
@@ -97,6 +95,7 @@ public class GdxFinJeuRender extends FinJeuRender {
             ,10,worldHeight-60);
         batch.end();
     };
+    @Override
     public void afficherFond(float worldWidth, float worldHeight){
         shapeRenderer.setProjectionMatrix(camera.combined);
         shapeRenderer.begin(ShapeRenderer.ShapeType.Filled);
