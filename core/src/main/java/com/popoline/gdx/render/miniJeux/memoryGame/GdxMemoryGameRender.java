@@ -158,11 +158,11 @@ public class GdxMemoryGameRender implements Screen {
             if (c.revealed || c.matched) batch.draw(c.face, x, y, cardW, cardH);
             else batch.draw(cardBack, x, y, cardW, cardH);
         }
+        batch.end();
 
         if (gameFinished) {
             showEndScreen();
         }
-        batch.end();
 
         if (!gameFinished) handleClick();
     }
@@ -258,6 +258,8 @@ public class GdxMemoryGameRender implements Screen {
 
         if (Gdx.input.isKeyJustPressed(com.badlogic.gdx.Input.Keys.ESCAPE)) {
             if (manager != null) manager.endGame();
+            game.setScreen(gdxOfficeRender);
+
         }
     }
 
