@@ -37,11 +37,7 @@ public class Player {
     }
 
     public boolean interact(InteractiveObject objet, boolean buttonEIsClick, Office world){
-        if (objet.isPlayerClose(x, y) && buttonEIsClick) {
-            objet.interaction(world);
-            return true;
-        }
-        return false;
+        return objet.isPlayerClose(x, y) && buttonEIsClick;
     }
 
     public float getX() {

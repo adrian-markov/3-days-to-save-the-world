@@ -4,7 +4,7 @@ import com.popoline.core.Office;
 
 public abstract class InteractiveObject {
     protected float x, y;
-    protected String message = "Rien à dire la dessus";
+    protected String message = null;
 
     public InteractiveObject(float x, float y) {
         this.x = x;
@@ -18,7 +18,9 @@ public abstract class InteractiveObject {
 
 
     public void interaction(Office world) {
-        world.startInteraction(message);
+        if(message!=null){
+            world.startInteraction(message);
+        }
     }
 
     public boolean isPlayerClose(float playerX, float playerY) {

@@ -85,6 +85,7 @@ public class GdxOfficeRender extends OfficeRender {
     private float mapPixelWidth;
     private float mapPixelHeight;
     private Game game;
+    private Tuto tuto;
 
     private boolean showMiniGameMenu = false;
 
@@ -211,13 +212,11 @@ public class GdxOfficeRender extends OfficeRender {
                     case "TableRonde":
                         objetsInteractifs.add(new TableRonde(x, y));
                     default:
-                        System.out.println("Type interactif non géré : " + type);
                         break;
                 }
             }
         }
 
-        System.out.println("Nombre d'objets interactifs : " + objetsInteractifs.size());
 
         // Monde du jeu
         world = new Office(new GdxInputController(), objetsInteractifs);
@@ -226,6 +225,7 @@ public class GdxOfficeRender extends OfficeRender {
         dayManager = new DayManager();
         scoreSystem = new ScoreSystem();
         menuRender = new GdxMenuRender(batch, dayManager, camera);
+        tuto = world.getTuto();
     }
 
     @Override
@@ -282,7 +282,6 @@ public class GdxOfficeRender extends OfficeRender {
 
         playerRenderer.render(batch, delta);
 
-        // --- BOÎTE DE DIALOGUE ---
         if (world.getInteractionTimer() > 0f) {
             String msg = world.getInteractionMessage();
             if (msg != null && !msg.isEmpty()) {
@@ -311,9 +310,6 @@ public class GdxOfficeRender extends OfficeRender {
 
 
         if (world.isDeskCustomizationActive()) {
-            Tuto tuto = world.getTuto();
-
-
             float boxWidth = 300f;
             float boxHeight = 140f;
             float boxX = camera.position.x - boxWidth / 2f;
@@ -351,9 +347,11 @@ public class GdxOfficeRender extends OfficeRender {
             }
 
             if (Gdx.input.isKeyJustPressed(com.badlogic.gdx.Input.Keys.ENTER)) {
+                if(tuto.isMissionBureauActive()){
                 tuto.setMissionBureauTerminee(true);
-                world.stopDeskCustomization();
                 world.startInteraction("Ton nouveau bureau est installé.");
+                }
+                world.stopDeskCustomization();
             }
 
             if (Gdx.input.isKeyJustPressed(com.badlogic.gdx.Input.Keys.ESCAPE)) {
@@ -365,14 +363,9 @@ public class GdxOfficeRender extends OfficeRender {
 
         if (!world.isDeskCustomizationActive()
             && world.getLastInteracted() instanceof MonBureau) {
-
-            Tuto tuto = world.getTuto();
-
             if (tuto.isMissionBureauTerminee()) {
-                // Au lieu de lancer directement Snake, on passe par le GdxDeskRender
                 showMiniGameMenu = true;
                 batch.end();
-                // pour signaler qu'on peut ouvrir le menu
                 game.setScreen(new GdxDeskRender(game, this, dayManager));
                 return;
             }
@@ -388,6 +381,10 @@ public class GdxOfficeRender extends OfficeRender {
         if(world.getLastInteracted() instanceof MonBureau && dayManager.getDay() == 2){
             game.setScreen(new GdxSnakeGameRender(game, this));
             world.setLastInteracted(null);
+        }
+
+        if(world.getLastInteracted() instanceof MonBureau && dayManager.getDay() == 3){
+            game.setScreen(new GdxVirusGameRender(game, this));
         }
 
         menuRender.afficherMenu();
