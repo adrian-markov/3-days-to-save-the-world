@@ -102,7 +102,7 @@ public class GdxDeskRender extends ScreenAdapter {
 
         // --- LOGIQUE DES TOUCHES ---
         if (Gdx.input.isKeyJustPressed(Input.Keys.NUM_3)) {
-            if (dayManager.getDay() == 2) {
+            if (dayManager.getDay() != 1) {
                 game.setScreen(new GdxSnakeGameRender(game, officeScreen));
             }
         }

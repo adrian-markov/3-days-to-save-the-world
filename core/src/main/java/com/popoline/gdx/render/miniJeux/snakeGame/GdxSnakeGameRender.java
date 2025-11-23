@@ -160,10 +160,10 @@ public class GdxSnakeGameRender implements Screen {
         font.getData().setScale(2f);
         String message = snakeGame.isWon() ? "Vous avez gagné !" : "Game Over !";
 
-        finJeu.affecterPoint("flemmard", 20);
+        finJeu.affecterPoint("flemmard", 30);
 
         font.draw(batch, message, w / 2f - 100, h / 2f + 20);
-        font.draw(batch, "Flemmard : +20", w / 2f - 100, h / 2f - 20);
+        font.draw(batch, "Flemmard : +30", w / 2f - 100, h / 2f - 20);
         font.draw(batch, "Appuyez sur ESCAPE pour revenir au bureau", w / 2f - 180, h / 2f - 60);
         batch.end();
 
