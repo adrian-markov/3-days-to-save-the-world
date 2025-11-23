@@ -533,7 +533,13 @@ public class GdxOfficeRender extends OfficeRender {
         menuRender.setOpen(true);
     }
 
-    @Override public void show() {}
+    @Override
+    public void show() {
+        camera.setToOrtho(false, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+        camera.update();
+        resize(Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+    }
+
     @Override public void pause() {}
     @Override public void resume() {}
     @Override public void hide() {}
