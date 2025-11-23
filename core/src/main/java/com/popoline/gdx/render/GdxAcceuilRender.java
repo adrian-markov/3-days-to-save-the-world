@@ -58,7 +58,7 @@ public class GdxAcceuilRender {
         batch.begin();
         float scaleX = viewport.getWorldWidth() / frame.getRegionWidth();
         float scaleY = viewport.getWorldHeight() / frame.getRegionHeight();
-        float scale = Math.min(scaleX, scaleY); // garde le ratio
+        float scale = Math.min(scaleX, scaleY);
 
         float width = frame.getRegionWidth() * scale;
         float height = frame.getRegionHeight() * scale;
