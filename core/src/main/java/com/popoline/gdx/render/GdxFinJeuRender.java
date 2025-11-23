@@ -88,7 +88,7 @@ public class GdxFinJeuRender {
             fontTiny.draw(batch, layout, 0, viewport.getWorldHeight() / 2f-300);
         }
         else {
-            batch.draw(imageFinMechant,viewportWidth/2f-(1024/2),0);
+            batch.draw(imageFinMechant,0,0);
             layout.setText(fontLarge, "Le monde est perdu...", fontLarge.getColor(), viewportWidth, Align.center, true);
             fontLarge.draw(batch, layout, 0, viewport.getWorldHeight() - 100);
             layout.setText(fontSmall, "Vous n'avez pas fait d'effort, rien n'accomplie.\nVoila le resultat... \nLe monde est envahi pas les aliens !\n Et vous nêtes rien...", fontSmall.getColor(), viewportWidth, Align.center, true);
