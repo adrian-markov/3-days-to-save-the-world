@@ -1,33 +1,185 @@
-# JavaSimple
+# 🏢 3 days to save the world    — Jeu 2D en Java
 
-A [libGDX](https://libgdx.com/) project generated with [gdx-liftoff](https://github.com/libgdx/gdx-liftoff).
+**3 days to save the world ** est un jeu en 2D se déroulant dans un bureau.  
+Le joueur incarne un employé qui doit accomplir des missions quotidiennes, interagir avec l’environnement, et faire des choix impactant directement la fin du jeu.
 
-This project was generated with a template including simple application launchers and a main class extending `Game` that sets the first screen.
+Ce projet a été développé en Java avec **libGDX**, **LWJGL3** et **IdealUI**, dans le cadre du module **T-JAV-501**.
 
-## Platforms
+---
 
-- `core`: Main module with the application logic shared by all platforms.
-- `lwjgl3`: Primary desktop platform using LWJGL3; was called 'desktop' in older docs.
+## 📚 Table des matières
 
-## Gradle
+ [Fonctionnalités](#-fonctionnalités)  
+ [Contrôles](#-contrôles)  
+ [Installation & Lancement](#-installation--lancement)  
+ [Tests & Couverture Jacoco](#-tests--couverture-jacoco)  
+ [Structure du projet](#-structure-du-projet)  
+ [Technologies](#-technologies)  
+ [Équipe](#-équipe)  
 
-This project uses [Gradle](https://gradle.org/) to manage dependencies.
-The Gradle wrapper was included, so you can run Gradle tasks using `gradlew.bat` or `./gradlew` commands.
-Useful Gradle tasks and flags:
 
-- `--continue`: when using this flag, errors will not stop the tasks from running.
-- `--daemon`: thanks to this flag, Gradle daemon will be used to run chosen tasks.
-- `--offline`: when using this flag, cached dependency archives will be used.
-- `--refresh-dependencies`: this flag forces validation of all dependencies. Useful for snapshot versions.
-- `build`: builds sources and archives of every project.
-- `cleanEclipse`: removes Eclipse project data.
-- `cleanIdea`: removes IntelliJ project data.
-- `clean`: removes `build` folders, which store compiled classes and built archives.
-- `eclipse`: generates Eclipse project data.
-- `idea`: generates IntelliJ project data.
-- `lwjgl3:jar`: builds application's runnable jar, which can be found at `lwjgl3/build/libs`.
-- `lwjgl3:run`: starts the application.
-- `test`: runs unit tests (if any).
+---
 
-Note that most tasks that are not specific to a single project can be run with `name:` prefix, where the `name` should be replaced with the ID of a specific project.
-For example, `core:clean` removes `build` folder only from the `core` project.
+## ✨ Fonctionnalités
+
+- 👣 Déplacement du joueur dans un environnement 2D  
+- 🗨️ Interactions via la touche **E**  
+- 🗂️ Missions journalières à accomplir  
+- 🔀 Choix du joueur influençant l’histoire et la fin  
+- 🧩 Mini-jeux intégrés :
+  - Filtrage  
+  - Memory  
+  - Snake  
+  - Anti-virus  
+- 🖥️ Interface graphique avec IdealUI  
+- 🗺️ Maps créées avec **Tiled (TMX / TSX)**  
+
+---
+
+## 🎮 Contrôles
+
+| Action                 | Touche                   |
+|------------------------|--------------------------|
+| Se déplacer            | Flèches directionnelles |
+| Interagir              | `E`                      |
+
+---
+
+## 🚀 Installation & Lancement
+
+### 🔧 Prérequis
+
+- Java **17+**
+- Terminal ou IDE (IntelliJ recommandé)
+- Gradle (inclus via `gradlew`)
+
+## 🚀 Lancer le jeu (via le Launcher)
+
+### ✔️ Via IntelliJ (méthode recommandée)
+
+1. Ouvrir le projet dans **IntelliJ IDEA**
+2. Dans l’arborescence, naviguer vers :  
+   `lwjgl3/src/main/java/com.popoline.lwjgl3/`
+3. Ouvrir le fichier **Lwjgl3Launcher.java**
+4. Cliquer sur **Run ▶️** pour lancer le jeu
+
+Le jeu démarre immédiatement via le launcher LWJGL3.
+
+
+---
+
+## 🧪 Tests & Couverture Jacoco
+
+Le projet inclut :
+
+- Tests unitaires (`core/src/test/java/`)
+- Un script pour exécuter les tests
+- Un rapport de couverture généré par **Jacoco**
+
+### ▶️ Lancer les tests
+
+#### Via Gradle :
+
+\`\`\`bash
+./gradlew test
+\`\`\`
+
+#### Via le script Windows :
+
+\`\`\`bash
+run-tests.bat
+\`\`\`
+
+---
+
+## 📊 Générer le rapport de couverture Jacoco
+
+Toujours depuis la racine du projet :
+
+### Windows :
+
+\`\`\`bash
+.\gradlew :core:jacocoTestReport
+\`\`\`
+
+### Linux / Mac :
+
+\`\`\`bash
+./gradlew :core:jacocoTestReport
+\`\`\`
+
+### 📁 Rapport généré ici :
+
+\`\`\`text
+core/build/reports/jacoco/test/html/index.html
+\`\`\`
+
+---
+
+## 🗂 Structure du projet
+
+\`\`\`text
+assets/
+ ├─ accueil/
+ ├─ filtrageGame/
+ ├─ fonts/
+ └─ maps/
+      ├─ objets/
+      ├─ *.tmx
+      └─ *.tsx
+
+core/
+ ├─ build/                     
+ └─ src/
+      ├─ main/java/com.popoline.core/
+      │    ├─ miniJeux/
+      │    │    ├─ filtrageGame/
+      │    │    ├─ memoryGame/
+      │    │    ├─ snakeGame/
+      │    │    └─ virusGame/
+      │    ├─ objetsBureau/
+      │    ├─ personnageInteractif/
+      │    ├─ personnage/
+      │    ├─ gdx/
+      │    ├─ globalGraphic/
+      │    ├─ DayManager.java
+      │    ├─ MiniGameManager.java
+      │    ├─ Mission.java
+      │    ├─ Tuto.java
+      │    └─ Main.java
+      └─ test/java/com.popoline.core/
+           ├─ OfficeTest.java
+           ├─ PlayerTest.java
+           └─ TutoTest.java
+
+lwjgl3/
+ └─ src/main/java/com.popoline.lwjgl3/
+      ├─ Lwjgl3Launcher.java
+      └─ StartupHelper.java
+\`\`\`
+
+---
+
+## 🧰 Technologies
+
+- Java 17  
+- libGDX  
+- LWJGL3  
+- IdealUI  
+- Gradle  
+- JUnit  
+- Jacoco  
+- Tiled (pour les maps)  
+
+
+---
+
+## 👨‍💻 Équipe
+
+Projet réalisé par:
+
+- Appoline Vautrin
+- Stephanie Gadko
+- Adrian Markov
+
+
