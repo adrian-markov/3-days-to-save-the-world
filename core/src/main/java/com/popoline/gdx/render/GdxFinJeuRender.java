@@ -40,8 +40,9 @@ public class GdxFinJeuRender {
         camera.position.set(VIRTUAL_WIDTH / 2f, VIRTUAL_HEIGHT / 2f, 0);
         camera.update();
 
-        imageFinMechant = new Texture("finJeu/alien.png");
+        imageFinMechant = new Texture("finJeu/alienGentil.png");
         imageFinGentil = new Texture("finJeu/humain.png");
+        imageFinFlemmard = new Texture("finJeu/alien.png");
 
         FreeTypeFontGenerator generator = new FreeTypeFontGenerator(Gdx.files.internal("fonts/finJeu3.ttf"));
         FreeTypeFontGenerator.FreeTypeFontParameter paramSmall = new FreeTypeFontGenerator.FreeTypeFontParameter();
@@ -71,7 +72,7 @@ public class GdxFinJeuRender {
         batch.setProjectionMatrix(camera.combined);
         batch.begin();
         if(scoreSystem.getScoreMechant()>scoreSystem.getScoreFlemmard() && scoreSystem.getScoreMechant()>scoreSystem.getScoreGentil()){
-            batch.draw(imageFinGentil,0,0);
+            batch.draw(imageFinMechant,0,0);
             layout.setText(fontLarge, "Les aliens sont \n avec vous!", fontLarge.getColor(), viewportWidth, Align.center, true);
             fontLarge.draw(batch, layout, 0, viewport.getWorldHeight() - 100);
             layout.setText(fontSmall, "Grace a tous vos efforts, les aliens ont pu envahir la terre facilement.\nVous formez une aliance avec eux!", fontSmall.getColor(), viewportWidth, Align.center, true);
@@ -88,7 +89,7 @@ public class GdxFinJeuRender {
             fontTiny.draw(batch, layout, 0, viewport.getWorldHeight() / 2f-300);
         }
         else {
-            batch.draw(imageFinMechant,0,0);
+            batch.draw(imageFinFlemmard,0,0);
             layout.setText(fontLarge, "Le monde est perdu...", fontLarge.getColor(), viewportWidth, Align.center, true);
             fontLarge.draw(batch, layout, 0, viewport.getWorldHeight() - 100);
             layout.setText(fontSmall, "Vous n'avez pas fait d'effort, rien accomplie.\nVoila le resultat... \nLe monde est envahi pas les aliens !\n Et vous n'êtes rien...", fontSmall.getColor(), viewportWidth, Align.center, true);
