@@ -91,7 +91,7 @@ public class GdxFinJeuRender {
             batch.draw(imageFinMechant,0,0);
             layout.setText(fontLarge, "Le monde est perdu...", fontLarge.getColor(), viewportWidth, Align.center, true);
             fontLarge.draw(batch, layout, 0, viewport.getWorldHeight() - 100);
-            layout.setText(fontSmall, "Vous n'avez pas fait d'effort, rien n'accomplie.\nVoila le resultat... \nLe monde est envahi pas les aliens !\n Et vous nêtes rien...", fontSmall.getColor(), viewportWidth, Align.center, true);
+            layout.setText(fontSmall, "Vous n'avez pas fait d'effort, rien accomplie.\nVoila le resultat... \nLe monde est envahi pas les aliens !\n Et vous n'êtes rien...", fontSmall.getColor(), viewportWidth, Align.center, true);
             fontSmall.draw(batch, layout, 0, viewport.getWorldHeight() / 2f+150);
             layout.setText(fontTiny, "Par : \n Stephanie Gadko \n Adrian Markov\n Appoline Vautrin", fontSmall.getColor(), viewportWidth, Align.center, true);
             fontTiny.draw(batch, layout, 0, viewport.getWorldHeight() / 2f-300);
