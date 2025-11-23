@@ -58,7 +58,7 @@ public class GdxMenuRender extends MenuRender {
         this.lettreFermee = new Texture("menu/lettreFermee1.png");
         this.lettreOuverte = new Texture("menu/lettreOuverte1.png");
         this.feuille = new Texture("menu/feuille.png");
-        this.isOpen = false;
+        this.isOpen = true;
         fontLarge.setColor(Color.BLACK);
         fontSmall.setColor(Color.BLACK);
         fontLarge.getData().setScale(0.5f);
