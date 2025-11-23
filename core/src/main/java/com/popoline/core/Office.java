@@ -26,6 +26,7 @@ public class Office {
     private boolean deskCustomizationActive = false;
     private boolean startFiltrageGame = false;
     private boolean commencerJeu = false;
+    private boolean finJeu = false;
     public Office(InputController input, List<InteractiveObject> objets) {
         this.objects = objets;
         this.input = input;
@@ -76,6 +77,10 @@ public class Office {
         if (interactionTimer > 0f) {
             interactionTimer -= delta;
             if (interactionTimer < 0f) interactionTimer = 0f;
+        }
+
+        if(dayManager.getDay() == 4){
+            finJeu = true;
         }
     }
 
@@ -174,5 +179,9 @@ public class Office {
 
     public void setCommencerJeu(boolean commencerJeu) {
         this.commencerJeu = commencerJeu;
+    }
+
+    public boolean isFinJeu() {
+        return finJeu;
     }
 }

@@ -73,9 +73,8 @@ public class GdxOfficeRender extends OfficeRender {
     private float mapPixelHeight;
     private Game game;
     private Tuto tuto;
-
     private GdxAcceuilRender gdxAcceuilRender;
-
+    private GdxFinJeuRender gdxFinJeuRender;
     private boolean showMiniGameMenu = false;
 
     public GdxOfficeRender(Game game) {
@@ -244,6 +243,7 @@ public class GdxOfficeRender extends OfficeRender {
 
         gdxAcceuilRender = new GdxAcceuilRender();
         gdxAcceuilRender.createAcceuilAnimation();
+        gdxFinJeuRender = new GdxFinJeuRender(batch, world.getScoreSystem());
     }
 
     @Override
@@ -271,6 +271,10 @@ public class GdxOfficeRender extends OfficeRender {
 
         world.update(delta);
         if(world.getCommencerJeu()) {
+            if(world.isFinJeu()){
+                gdxFinJeuRender.afficherFin();
+                return;
+            }
             float clampedX = MathUtils.clamp(player.getX(), 0, mapPixelWidth - playerRenderer.getWidth());
             float clampedY = MathUtils.clamp(player.getY(), 0, mapPixelHeight - playerRenderer.getHeight());
             player.setPosition(clampedX, clampedY);
