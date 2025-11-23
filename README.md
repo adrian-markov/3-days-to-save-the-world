@@ -80,15 +80,15 @@ Le projet inclut :
 
 #### Via Gradle :
 
-\`\`\`bash
+```bash
 ./gradlew test
-\`\`\`
+```
 
 #### Via le script Windows :
 
-\`\`\`bash
+```bash
 run-tests.bat
-\`\`\`
+```
 
 ---
 
@@ -98,65 +98,65 @@ Toujours depuis la racine du projet :
 
 ### Windows :
 
-\`\`\`bash
+```bash
 .\gradlew :core:jacocoTestReport
-\`\`\`
+```
 
 ### Linux / Mac :
 
-\`\`\`bash
+```bash
 ./gradlew :core:jacocoTestReport
-\`\`\`
+```
 
 ### 📁 Rapport généré ici :
 
-\`\`\`text
+```text
 core/build/reports/jacoco/test/html/index.html
-\`\`\`
+```
 
 ---
 
 ## 🗂 Structure du projet
 
-\`\`\`text
+```text
 assets/
  ├─ accueil/
  ├─ filtrageGame/
  ├─ fonts/
  └─ maps/
-      ├─ objets/
-      ├─ *.tmx
-      └─ *.tsx
+     ├─ objets/
+     ├─ *.tmx
+     └─ *.tsx
 
 core/
- ├─ build/                     
+ ├─ build/
  └─ src/
-      ├─ main/java/com.popoline.core/
-      │    ├─ miniJeux/
-      │    │    ├─ filtrageGame/
-      │    │    ├─ memoryGame/
-      │    │    ├─ snakeGame/
-      │    │    └─ virusGame/
-      │    ├─ objetsBureau/
-      │    ├─ personnageInteractif/
-      │    ├─ personnage/
-      │    ├─ gdx/
-      │    ├─ globalGraphic/
-      │    ├─ DayManager.java
-      │    ├─ MiniGameManager.java
-      │    ├─ Mission.java
-      │    ├─ Tuto.java
-      │    └─ Main.java
-      └─ test/java/com.popoline.core/
-           ├─ OfficeTest.java
-           ├─ PlayerTest.java
-           └─ TutoTest.java
+     ├─ main/java/com.popoline.core/
+     │   ├─ miniJeux/
+     │   │   ├─ filtrageGame/
+     │   │   ├─ memoryGame/
+     │   │   ├─ snakeGame/
+     │   │   └─ virusGame/
+     │   ├─ objetsBureau/
+     │   ├─ personnageInteractif/
+     │   ├─ personnage/
+     │   ├─ gdx/
+     │   ├─ globalGraphic/
+     │   ├─ DayManager.java
+     │   ├─ MiniGameManager.java
+     │   ├─ Mission.java
+     │   ├─ Tuto.java
+     │   └─ Main.java
+     └─ test/java/com.popoline.core/
+         ├─ OfficeTest.java
+         ├─ PlayerTest.java
+         └─ TutoTest.java
 
 lwjgl3/
  └─ src/main/java/com.popoline.lwjgl3/
-      ├─ Lwjgl3Launcher.java
-      └─ StartupHelper.java
-\`\`\`
+     ├─ Lwjgl3Launcher.java
+     └─ StartupHelper.java
+```
 
 ---
 
