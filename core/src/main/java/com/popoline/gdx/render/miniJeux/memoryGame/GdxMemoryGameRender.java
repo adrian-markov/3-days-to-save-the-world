@@ -277,14 +277,14 @@ public class GdxMemoryGameRender implements Screen {
 
         String message = isMechant ?
             "Le seigneur des aliens vous remercie !\n" +
-                "Alien : + 20 " :
-            "Félicitations ! Vous avez bien envoyé le dossier !\n" +
-                "Humain : + 20";
+                "Alien : + 40 " :
+            "Félicitations ! Vous avez bien envoyé le dossier à votre boss !\n" +
+                "Humain : + 40";
 
         if(isMechant){
-            finJeu.affecterPoint("mechant",20);
+            finJeu.affecterPoint("méchant",40);
         } else {
-            finJeu.affecterPoint("gentil",20);
+            finJeu.affecterPoint("gentil",40);
         }
 
         finishFont.draw(batch, message, w/2f - 300, h/2f + 50);
