@@ -2,6 +2,7 @@ package com.popoline.gdx.render;
 
 import com.badlogic.gdx.Game;
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Input;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Pixmap;
@@ -72,6 +73,8 @@ public class GdxOfficeRender extends OfficeRender {
     private float mapPixelHeight;
     private Game game;
     private Tuto tuto;
+
+    private GdxAcceuilRender gdxAcceuilRender;
 
     private boolean showMiniGameMenu = false;
 
@@ -238,6 +241,9 @@ public class GdxOfficeRender extends OfficeRender {
 
         menuRender = new GdxMenuRender(batch, dayManager, camera);
         tuto = world.getTuto();
+
+        gdxAcceuilRender = new GdxAcceuilRender();
+        gdxAcceuilRender.createAcceuilAnimation();
     }
 
     @Override
@@ -262,133 +268,140 @@ public class GdxOfficeRender extends OfficeRender {
 
     @Override
     public void render(float delta) {
+
         world.update(delta);
+        if(world.getCommencerJeu()) {
+            float clampedX = MathUtils.clamp(player.getX(), 0, mapPixelWidth - playerRenderer.getWidth());
+            float clampedY = MathUtils.clamp(player.getY(), 0, mapPixelHeight - playerRenderer.getHeight());
+            player.setPosition(clampedX, clampedY);
 
-        float clampedX = MathUtils.clamp(player.getX(), 0, mapPixelWidth - playerRenderer.getWidth());
-        float clampedY = MathUtils.clamp(player.getY(), 0, mapPixelHeight - playerRenderer.getHeight());
-        player.setPosition(clampedX, clampedY);
+            camera.position.x = MathUtils.clamp(
+                player.getX() + playerRenderer.getWidth() / 2f,
+                camera.viewportWidth / 2,
+                mapPixelWidth - camera.viewportWidth / 2
+            );
+            camera.position.y = MathUtils.clamp(
+                player.getY() + playerRenderer.getHeight() / 2f,
+                camera.viewportHeight / 2,
+                mapPixelHeight - camera.viewportHeight / 2
+            );
+            camera.update();
 
-        camera.position.x = MathUtils.clamp(
-            player.getX() + playerRenderer.getWidth() / 2f,
-            camera.viewportWidth / 2,
-            mapPixelWidth - camera.viewportWidth / 2
-        );
-        camera.position.y = MathUtils.clamp(
-            player.getY() + playerRenderer.getHeight() / 2f,
-            camera.viewportHeight / 2,
-            mapPixelHeight - camera.viewportHeight / 2
-        );
-        camera.update();
+            // Dessiner la map
+            renderer.setView(camera);
+            renderer.render();
+            // Dessiner les objets dans la map
+            drawObjects();
+            // Dessiner les colisions des murs
+            createCollisionWall();
 
-        // Dessiner la map
-        renderer.setView(camera);
-        renderer.render();
-        // Dessiner les objets dans la map
-        drawObjects();
-        // Dessiner les colisions des murs
-        createCollisionWall();
+            // Dessiner le joueur + la boîte de dialogue
+            batch.setProjectionMatrix(camera.combined);
+            batch.begin();
 
-        // Dessiner le joueur + la boîte de dialogue
-        batch.setProjectionMatrix(camera.combined);
-        batch.begin();
+            playerRenderer.render(batch, delta);
 
-        playerRenderer.render(batch, delta);
+            if (world.getInteractionTimer() > 0f) {
+                String msg = world.getInteractionMessage();
+                if (msg != null && !msg.isEmpty()) {
 
-        if (world.getInteractionTimer() > 0f) {
-            String msg = world.getInteractionMessage();
-            if (msg != null && !msg.isEmpty()) {
+                    float margin = 20f;
+                    float padding = 10f;
+                    float maxTextWidth = camera.viewportWidth - margin * 2f;
 
-                float margin = 20f;
-                float padding = 10f;
-                float maxTextWidth = camera.viewportWidth - margin * 2f;
+                    layout.setText(font, msg, Color.WHITE, maxTextWidth, Align.left, true);
+                    float boxWidth = layout.width + padding * 2f;
+                    float boxHeight = layout.height + padding * 2f;
 
-                layout.setText(font, msg, Color.WHITE, maxTextWidth, Align.left, true);
-                float boxWidth = layout.width + padding * 2f;
-                float boxHeight = layout.height + padding * 2f;
+                    float boxX = camera.position.x - camera.viewportWidth / 2f + (camera.viewportWidth - boxWidth) / 2f;
+                    float boxY = camera.position.y - camera.viewportHeight / 2f + margin;
 
-                float boxX = camera.position.x - camera.viewportWidth / 2f + (camera.viewportWidth - boxWidth) / 2f;
-                float boxY = camera.position.y - camera.viewportHeight / 2f + margin;
+                    batch.setColor(1f, 1f, 1f, 1f);
+                    batch.draw(dialogBg, boxX, boxY, boxWidth, boxHeight);
+
+                    font.setColor(Color.WHITE);
+                    font.draw(batch, layout,
+                        boxX + padding,
+                        boxY + boxHeight - padding
+                    );
+                }
+            }
+
+
+            if (world.isDeskCustomizationActive()) {
+                float boxWidth = 300f;
+                float boxHeight = 140f;
+                float boxX = camera.position.x - boxWidth / 2f;
+                float boxY = camera.position.y - boxHeight / 2f + 40f;
 
                 batch.setColor(1f, 1f, 1f, 1f);
                 batch.draw(dialogBg, boxX, boxY, boxWidth, boxHeight);
 
+                float baseX = boxX + 15f;
+                float baseY = boxY + boxHeight - 20f;
+
                 font.setColor(Color.WHITE);
-                font.draw(batch, layout,
-                    boxX + padding,
-                    boxY + boxHeight - padding
+                font.draw(batch, "PERSONNALISE TON BUREAU", baseX, baseY);
+                font.draw(batch, "1 - Bleu", baseX, baseY - 20);
+                font.draw(batch, "2 - Vert", baseX, baseY - 35);
+                font.draw(batch, "3 - Jaune", baseX, baseY - 50);
+                font.draw(batch, "P - Plante : " + (tuto.isDeskHasPlant() ? "OUI" : "NON"),
+                    baseX, baseY - 65);
+                font.draw(batch, "ENTRER - Valider   /   ESC - Annuler",
+                    baseX, baseY - 85
                 );
-            }
-        }
 
-
-        if (world.isDeskCustomizationActive()) {
-            float boxWidth = 300f;
-            float boxHeight = 140f;
-            float boxX = camera.position.x - boxWidth / 2f;
-            float boxY = camera.position.y - boxHeight / 2f + 40f;
-
-            batch.setColor(1f, 1f, 1f, 1f);
-            batch.draw(dialogBg, boxX, boxY, boxWidth, boxHeight);
-
-            float baseX = boxX + 15f;
-            float baseY = boxY + boxHeight - 20f;
-
-            font.setColor(Color.WHITE);
-            font.draw(batch, "PERSONNALISE TON BUREAU", baseX, baseY);
-            font.draw(batch, "1 - Bleu", baseX, baseY - 20);
-            font.draw(batch, "2 - Vert", baseX, baseY - 35);
-            font.draw(batch, "3 - Jaune", baseX, baseY - 50);
-            font.draw(batch, "P - Plante : " + (tuto.isDeskHasPlant() ? "OUI" : "NON"),
-                baseX, baseY - 65);
-            font.draw(batch, "ENTRER - Valider   /   ESC - Annuler",
-                baseX, baseY - 85
-            );
-
-            if (Gdx.input.isKeyJustPressed(com.badlogic.gdx.Input.Keys.NUM_1)) {
-                tuto.setDeskColor(Tuto.DeskColor.BLUE);
-            }
-            if (Gdx.input.isKeyJustPressed(com.badlogic.gdx.Input.Keys.NUM_2)) {
-                tuto.setDeskColor(Tuto.DeskColor.GREEN);
-            }
-            if (Gdx.input.isKeyJustPressed(com.badlogic.gdx.Input.Keys.NUM_3)) {
-                tuto.setDeskColor(Tuto.DeskColor.YELLOW);
-            }
-
-            if (Gdx.input.isKeyJustPressed(com.badlogic.gdx.Input.Keys.P)) {
-                tuto.setDeskHasPlant(!tuto.isDeskHasPlant());
-            }
-
-            if (Gdx.input.isKeyJustPressed(com.badlogic.gdx.Input.Keys.ENTER)) {
-                if(tuto.isMissionBureauActive()){
-                tuto.setMissionBureauTerminee(true);
-                world.startInteraction("Ton nouveau bureau est installé.");
+                if (Gdx.input.isKeyJustPressed(com.badlogic.gdx.Input.Keys.NUM_1)) {
+                    tuto.setDeskColor(Tuto.DeskColor.BLUE);
                 }
-                world.stopDeskCustomization();
+                if (Gdx.input.isKeyJustPressed(com.badlogic.gdx.Input.Keys.NUM_2)) {
+                    tuto.setDeskColor(Tuto.DeskColor.GREEN);
+                }
+                if (Gdx.input.isKeyJustPressed(com.badlogic.gdx.Input.Keys.NUM_3)) {
+                    tuto.setDeskColor(Tuto.DeskColor.YELLOW);
+                }
+
+                if (Gdx.input.isKeyJustPressed(com.badlogic.gdx.Input.Keys.P)) {
+                    tuto.setDeskHasPlant(!tuto.isDeskHasPlant());
+                }
+
+                if (Gdx.input.isKeyJustPressed(com.badlogic.gdx.Input.Keys.ENTER)) {
+                    if (tuto.isMissionBureauActive()) {
+                        tuto.setMissionBureauTerminee(true);
+                        world.startInteraction("Ton nouveau bureau est installé.");
+                    }
+                    world.stopDeskCustomization();
+                }
+
+                if (Gdx.input.isKeyJustPressed(com.badlogic.gdx.Input.Keys.ESCAPE)) {
+                    world.stopDeskCustomization();
+                    world.startInteraction("Tu changes d'avis pour l'instant.");
+                }
             }
 
-            if (Gdx.input.isKeyJustPressed(com.badlogic.gdx.Input.Keys.ESCAPE)) {
-                world.stopDeskCustomization();
-                world.startInteraction("Tu changes d'avis pour l'instant.");
+
+            if (!world.isDeskCustomizationActive()
+                && world.getLastInteracted() instanceof MonBureau) {
+                if (tuto.isMissionBureauTerminee()) {
+                    showMiniGameMenu = true;
+                    batch.end();
+                    game.setScreen(new GdxDeskRender(game, this, dayManager));
+                    return;
+                }
+            }
+
+            batch.end();
+            if (world.getLastInteracted() instanceof TableRonde && dayManager.getDay() == 3) {
+                game.setScreen(new GdxFiltrageGameRender(game, this));
+                world.setLastInteracted(null);
+            }
+            menuRender.afficherMenu();
+        }else{
+            gdxAcceuilRender.lancerAnimation(batch,delta);
+            if(Gdx.input.isKeyJustPressed(Input.Keys.SPACE)){
+                world.setCommencerJeu(true);
             }
         }
-
-
-        if (!world.isDeskCustomizationActive()
-            && world.getLastInteracted() instanceof MonBureau) {
-            if (tuto.isMissionBureauTerminee()) {
-                showMiniGameMenu = true;
-                batch.end();
-                game.setScreen(new GdxDeskRender(game, this, dayManager));
-                return;
-            }
-        }
-
-        batch.end();
-        if(world.getLastInteracted() instanceof TableRonde && dayManager.getDay() == 3){
-            game.setScreen(new GdxFiltrageGameRender(game, this));
-            world.setLastInteracted(null);
-        }
-        menuRender.afficherMenu();
     }
 
     @Override

@@ -25,6 +25,7 @@ public class Office {
     private float interactionTimer = 0f;
     private boolean deskCustomizationActive = false;
     private boolean startFiltrageGame = false;
+    private boolean commencerJeu = false;
     public Office(InputController input, List<InteractiveObject> objets) {
         this.objects = objets;
         this.input = input;
@@ -167,4 +168,11 @@ public class Office {
         return true;
     }
 
+    public boolean getCommencerJeu() {
+        return commencerJeu;
+    }
+
+    public void setCommencerJeu(boolean commencerJeu) {
+        this.commencerJeu = commencerJeu;
+    }
 }
