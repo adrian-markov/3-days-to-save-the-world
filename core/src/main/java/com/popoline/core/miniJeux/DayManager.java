@@ -33,7 +33,8 @@ public class DayManager {
             3));
         missions.add(new Mission("Un enorme Virus",
             "Des virus ont envahi les serveurs de \n" +
-                "l'entreprise, va regler ça.\n" +
+                "l'entreprise, va regler ça. Sinon tu \n" +
+                "peux aussi aller jouer à Snake...\n" +
                 "Direction ton ordinateur appuie sur 5",
             3));
     }

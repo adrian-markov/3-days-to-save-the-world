@@ -57,10 +57,10 @@ public class VirusGame implements MiniGameManager {
     @Override
     public void endGame() {
         if(nbBug==0){
-            finJeu.affecterPoint("gentil", 50);
+            finJeu.affecterPoint("gentil", 30);
             running = false;
         } else if (player.getScoreBug()>2000) {
-            finJeu.affecterPoint("mechant", 50);
+            finJeu.affecterPoint("mechant", 30);
             running = false;
         }
     }

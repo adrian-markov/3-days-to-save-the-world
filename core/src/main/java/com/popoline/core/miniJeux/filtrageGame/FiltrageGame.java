@@ -37,7 +37,7 @@ public class FiltrageGame implements MiniGameManager {
             "Une serie de personnes vont passer \n" +
                 "devant vous et vous devrez choisir si \n" +
                 " ils sont humains ou aliens, et les laissez\n" +
-                "passer en fonction\n"+
+                "passer en fonction si t'as pas la flemme...\n"+
                 "Utiliser les fleches pour choisir une option\n" +
                 "Utiliser l'ANTI-SPACE pour retourner en arrière\n" +
                 "et la touche ENTREE pour selectionner\n"+
