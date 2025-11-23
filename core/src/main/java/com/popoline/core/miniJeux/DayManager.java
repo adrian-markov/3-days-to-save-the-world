@@ -15,7 +15,7 @@ public class DayManager {
         missions.add(new Mission("Parle a Rick",
             "Tu es nouveau dans l'entreprise,\n" +
                 "tu as besoin de d'aide !\n" +
-                "ps : Il a les cheveux bleu",
+                "ps : Il a les cheveux bleus",
             1));
         missions.add(new Mission("Qui est qui?",
             "Direction ton ordinateur \n" +
