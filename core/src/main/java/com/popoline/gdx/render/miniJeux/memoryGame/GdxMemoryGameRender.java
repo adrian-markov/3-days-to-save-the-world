@@ -113,7 +113,7 @@ public class GdxMemoryGameRender implements Screen {
         float totalWidth = cols * cardW + (cols - 1) * spacing;
         float totalHeight = rows * cardH + (rows - 1) * spacing;
         float startX = (Gdx.graphics.getWidth() - totalWidth) / 2f;
-        float startY = (Gdx.graphics.getHeight() + totalHeight) / 2f - 300;
+        float startY = (Gdx.graphics.getHeight() + totalHeight) / 2f - 250;
 
         for (int r = 0; r < rows; r++) {
             for (int c = 0; c < cols; c++) {
